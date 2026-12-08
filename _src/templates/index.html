@@ -94,22 +94,22 @@
 <div class="app"><img src="{{ ua('assets/img/cineraw-icon.svg') }}" alt="" width="44" height="44">CineRAW</div>
 <h2 id="h-raw">{{ T('Quay như máy cine, bằng chiếc máy trong túi', 'Shoot like a cine camera, with the phone in your pocket') }}</h2>
 <ul class="ticks">
-<li>{{ T('<b>RAW 16-bit</b> lấy thẳng từ cảm biến, chưa làm nét, chưa khử nhiễu', '<b>16-bit RAW</b> straight from the sensor, no sharpening or noise reduction') }}</li>
-<li>{{ T('<b>H.265 10-bit Log</b> và <b>HLG</b> cho chỉnh màu và HDR', '<b>H.265 10-bit Log</b> and <b>HLG</b> for grading and HDR') }}</li>
-<li>{{ T('<b>Chỉnh tay</b> ISO, màn trập 180°, cân bằng trắng, lấy nét', '<b>Manual</b> ISO, 180° shutter, white balance, focus') }}</li>
-<li>{{ T('<b>Waveform, false color, focus peaking</b> và LUT khi quay Log', '<b>Waveform, false colour, focus peaking</b> and LUT preview on Log') }}</li>
+<li>{{ T('<b>DirectLog 10-bit</b>: CineRAW tự xử lý RAW của cảm biến thành Log thật, có khử noise riêng', '<b>10-bit DirectLog</b>: CineRAW develops the sensor RAW into real Log, with its own noise reduction') }}</li>
+<li>{{ T('<b>RAW CinemaDNG</b>, H.265 Log hoặc HLG; S-Log3, LogC, V-Log, F-Log2', '<b>CinemaDNG RAW</b>, H.265 Log or HLG; S-Log3, LogC, V-Log, F-Log2') }}</li>
+<li>{{ T('<b>Chỉnh tay</b> ISO, màn trập 180°, WB; lấy nét khuôn mặt, mắt, bám chủ thể', '<b>Manual</b> ISO, 180° shutter, WB; face, eye and subject tracking AF') }}</li>
+<li>{{ T('<b>Thang M.M., false color, zebra, peaking, waveform</b> và LUT khi quay Log', '<b>M.M. meter, false colour, zebra, peaking, waveform</b> and LUTs on Log') }}</li>
 </ul>
-<a class="go" href="{{ u('apps/cineraw/index.html') }}">{{ T('Mọi tính năng của CineRAW', 'Everything in CineRAW') }}</a>
+<p style="display:flex;gap:22px;flex-wrap:wrap"><a class="go" href="{{ u('apps/cineraw/index.html') }}">{{ T('Mọi tính năng của CineRAW', 'Everything in CineRAW') }}</a><a class="go" href="{{ u('cineraw/index.html') }}">{{ T('Hướng dẫn sử dụng', 'User guide') }}</a></p>
 </div>
 <div class="menu-card" aria-label="{{ T('Thiết lập ghi hình của CineRAW', 'CineRAW recording settings') }}">
 <div class="mh"><span>{{ T('Ghi hình', 'Record') }}</span><b>● REC</b></div>
-<div class="row sel"><span>{{ T('Định dạng', 'Format') }}</span><div>H.265 10-bit Log</div></div>
-<div class="row"><span>{{ T('Khác', 'Also') }}</span><div>RAW 16-bit · 10-bit HLG · Rec.709</div></div>
-<div class="row"><span>{{ T('Vùng ghi', 'Area') }}</span><div>FULL · DCI 4K · UHD · 2.7K · FHD</div></div>
-<div class="row"><span>{{ T('Khung hình', 'Frame rate') }}</span><div>24 · 25 · 30 · 48 · 50 · 60p</div></div>
-<div class="row"><span>{{ T('Âm thanh', 'Audio') }}</span><div>WAV 48 kHz</div></div>
-<div class="row"><span>{{ T('Nút REC', 'REC key') }}</span><div>{{ T('Màn hình · nút âm lượng · nút chụp', 'Screen · volume keys · shutter key') }}</div></div>
-<div class="mf">{{ T('RAW và 10-bit tuỳ phần cứng từng máy. Mục Kiểm tra máy trong app báo rõ máy bạn làm được gì.', 'RAW and 10-bit depend on your phone. Device check in the app shows exactly what yours can do.') }}</div>
+<div class="row sel"><span>{{ T('Định dạng', 'Format') }}</span><div>DLog · DirectLog 10-bit</div></div>
+<div class="row"><span>{{ T('Khác', 'Also') }}</span><div>RAW CinemaDNG · H.265 / H.264 · HLG · APV 4:2:2</div></div>
+<div class="row"><span>{{ T('Đường cong', 'Curve') }}</span><div>S-Log3 · LogC3 · LogC4 · V-Log · F-Log2</div></div>
+<div class="row"><span>{{ T('Vùng ghi', 'Area') }}</span><div>FULL · DCI 4K · UHD · 2.7K · FHD · FHD·BIN</div></div>
+<div class="row"><span>{{ T('Chế độ', 'Mode') }}</span><div>{{ T('Tự động · Chỉnh tay · S&amp;Q · Time-lapse', 'Auto · Manual · S&amp;Q · Time-lapse') }}</div></div>
+<div class="row"><span>{{ T('Lưu', 'Save to') }}</span><div>{{ T('Máy · ổ SSD ngoài', 'Phone · external SSD') }}</div></div>
+<div class="mf">{{ T('RAW và DirectLog 10-bit chạy tốt nhất trên máy chip Snapdragon 8 Gen 1 trở lên. Mục Kiểm tra máy trong app báo rõ máy bạn làm được gì.', 'RAW and 10-bit DirectLog work best on Snapdragon 8 Gen 1 or newer. Device check in the app shows exactly what yours can do.') }}</div>
 </div>
 </div>
 </section>
@@ -323,7 +323,7 @@
 <div><h2 id="h-faq">{{ T('Hỏi đáp', 'Questions') }}</h2><p class="lead" style="margin-top:16px">{{ T('Chưa thấy câu bạn cần? Gửi email cho chúng tôi.', 'Not here? Send us an email.') }}</p></div>
 <div class="qa">
 <details open><summary>{{ T('Khi nào các app có trên Google Play?', 'When will the apps be on Google Play?') }}</summary><p>{{ T('CineRAW và CineHue sẽ lên trước, sau đợt thử nghiệm kín 14 ngày mà Google yêu cầu. CineMonitor và CinePicture đang được hoàn thiện. Tham gia CineApps Crew để biết ngày mở đầu tiên.', 'CineRAW and CineHue come first, after the 14-day closed test Google requires. CineMonitor and CinePicture are still being finished. Join CineApps Crew to hear the dates first.') }}</p></details>
-<details><summary>{{ T('Máy của tôi có quay RAW được không?', 'Can my phone shoot RAW?') }}</summary><p>{{ T('Tuỳ phần cứng. RAW cần máy cho ứng dụng đọc dữ liệu cảm biến qua Camera2; 10-bit và HLG cũng tuỳ máy. Mục Kiểm tra máy trong CineRAW báo rõ ngay khi mở app.', 'It depends on the hardware. RAW needs a phone that exposes sensor data to apps through Camera2; 10-bit and HLG vary too. Device check in CineRAW tells you as soon as you open it.') }}</p></details>
+<details><summary>{{ T('Máy của tôi có quay RAW được không?', 'Can my phone shoot RAW?') }}</summary><p>{{ T('Chạy tốt nhất trên máy chip Snapdragon 8 Gen 1 trở lên như Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5. Máy tầm trung thường quay được Log và DirectLog 8-bit. Một số máy giá rẻ và vài dòng Oppo, Realme, Vivo khoá camera với app bên ngoài. Cần Android 9 trở lên. Xem <a href="' ~ u('cineraw/index.html') ~ '#supported-phones">danh sách đầy đủ</a>.', 'Best on Snapdragon 8 Gen 1 or newer, such as Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+ and Sony Xperia 1/5. Mid-range phones usually do Log and 8-bit DirectLog. Some budget phones and some Oppo, Realme and Vivo models lock the camera for third-party apps. Android 9 or later is required. See the <a href="' ~ u('cineraw/index.html') ~ '#supported-phones">full list</a>.') }}</p></details>
 <details><summary>{{ T('Có bản cho iPhone không?', 'Is there an iPhone version?') }}</summary><p>{{ T('Chưa. CineApps hiện chỉ làm cho Android.', 'Not yet. CineApps currently builds for Android only.') }}</p></details>
 <details><summary>{{ T('Mua Pro rồi đổi máy thì sao?', 'I bought Pro. What if I change phones?') }}</summary><p>{{ T('Pro gắn với tài khoản Google. Cài app trên máy mới bằng cùng tài khoản là Pro được khôi phục; trong CineRAW còn có nút Khôi phục giao dịch ở Cài đặt để kiểm tra lại.', 'Pro is tied to your Google account. Install on the new phone with the same account and Pro comes back; CineRAW also has a Restore purchase button in Settings to check again.') }}</p></details>
 <details><summary>{{ T('Tôi có được hoàn tiền không?', 'Can I get a refund?') }}</summary><p>{{ T('Trong 48 giờ đầu, bạn có thể yêu cầu hoàn tiền ngay trên Google Play. Sau đó, nếu Pro không hoạt động trên máy của bạn, gửi email trong 14 ngày kể từ ngày mua. Chi tiết ở trang chính sách hoàn tiền.', 'Within the first 48 hours you can request a refund on Google Play. After that, if Pro does not work on your phone, email us within 14 days of purchase. Details are on the refund policy page.') }}</p></details>

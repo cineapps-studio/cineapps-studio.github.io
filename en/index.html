@@ -29,6 +29,7 @@
 <a href="../en/index.html#flow">Workflow</a>
 <a href="../en/index.html#pricing">Pricing</a>
 <a href="../en/index.html#crew">Community</a>
+<a href="../en/cineraw/index.html">Guide</a>
 <a href="../en/index.html#faq">FAQ</a>
 <a class="lang" href="../index.html" hreflang="vi">Tiếng Việt</a></nav>
 </div>
@@ -92,7 +93,7 @@
 <svg class="scene" viewBox="0 0 1200 502" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated CineRAW viewfinder: dusk by a river, a person filming the skyline with a phone on a gimbal"><g class="sg"><use href="#scn" width="1200" height="502"/></g></svg>
 <div class="hud" aria-hidden="true">
 <div class="tl"><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span></div>
-<div class="tr"><div>DCI 4K · 24p</div><div id="vfmode" style="margin-top:.5em;opacity:.85">10-bit Log · LUT 709</div></div>
+<div class="tr"><div>DCI 4K · 24p</div><div id="vfmode" style="margin-top:.5em;opacity:.85">DLog 10-bit · LUT 709</div></div>
 <div class="legend"></div>
 <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
 <div class="bl"><span>ISO 400</span><span>180° 1/48</span><span>5600K</span><span>AF-C</span></div>
@@ -136,7 +137,7 @@
 <img class="ic" src="../assets/img/cineraw-icon.svg" alt="" width="80" height="80">
 <span class="verb">Shoot</span>
 <h3>CineRAW</h3>
-<p>16-bit RAW, 10-bit Log and HLG, full manual control, waveform, false colour, focus peaking.</p>
+<p>10-bit DirectLog, CinemaDNG RAW, manual control, false colour, zebra, peaking, LUTs.</p>
 <span class="pill test"><i></i>Closed testing soon</span>
 <span class="more">Learn more</span>
 </a>
@@ -196,22 +197,22 @@
 <div class="app"><img src="../assets/img/cineraw-icon.svg" alt="" width="44" height="44">CineRAW</div>
 <h2 id="h-raw">Shoot like a cine camera, with the phone in your pocket</h2>
 <ul class="ticks">
-<li><b>16-bit RAW</b> straight from the sensor, no sharpening or noise reduction</li>
-<li><b>H.265 10-bit Log</b> and <b>HLG</b> for grading and HDR</li>
-<li><b>Manual</b> ISO, 180° shutter, white balance, focus</li>
-<li><b>Waveform, false colour, focus peaking</b> and LUT preview on Log</li>
+<li><b>10-bit DirectLog</b>: CineRAW develops the sensor RAW into real Log, with its own noise reduction</li>
+<li><b>CinemaDNG RAW</b>, H.265 Log or HLG; S-Log3, LogC, V-Log, F-Log2</li>
+<li><b>Manual</b> ISO, 180° shutter, WB; face, eye and subject tracking AF</li>
+<li><b>M.M. meter, false colour, zebra, peaking, waveform</b> and LUTs on Log</li>
 </ul>
-<a class="go" href="../en/apps/cineraw/index.html">Everything in CineRAW</a>
+<p style="display:flex;gap:22px;flex-wrap:wrap"><a class="go" href="../en/apps/cineraw/index.html">Everything in CineRAW</a><a class="go" href="../en/cineraw/index.html">User guide</a></p>
 </div>
 <div class="menu-card" aria-label="CineRAW recording settings">
 <div class="mh"><span>Record</span><b>● REC</b></div>
-<div class="row sel"><span>Format</span><div>H.265 10-bit Log</div></div>
-<div class="row"><span>Also</span><div>RAW 16-bit · 10-bit HLG · Rec.709</div></div>
-<div class="row"><span>Area</span><div>FULL · DCI 4K · UHD · 2.7K · FHD</div></div>
-<div class="row"><span>Frame rate</span><div>24 · 25 · 30 · 48 · 50 · 60p</div></div>
-<div class="row"><span>Audio</span><div>WAV 48 kHz</div></div>
-<div class="row"><span>REC key</span><div>Screen · volume keys · shutter key</div></div>
-<div class="mf">RAW and 10-bit depend on your phone. Device check in the app shows exactly what yours can do.</div>
+<div class="row sel"><span>Format</span><div>DLog · DirectLog 10-bit</div></div>
+<div class="row"><span>Also</span><div>RAW CinemaDNG · H.265 / H.264 · HLG · APV 4:2:2</div></div>
+<div class="row"><span>Curve</span><div>S-Log3 · LogC3 · LogC4 · V-Log · F-Log2</div></div>
+<div class="row"><span>Area</span><div>FULL · DCI 4K · UHD · 2.7K · FHD · FHD·BIN</div></div>
+<div class="row"><span>Mode</span><div>Auto · Manual · S&amp;amp;Q · Time-lapse</div></div>
+<div class="row"><span>Save to</span><div>Phone · external SSD</div></div>
+<div class="mf">RAW and 10-bit DirectLog work best on Snapdragon 8 Gen 1 or newer. Device check in the app shows exactly what yours can do.</div>
 </div>
 </div>
 </section>
@@ -509,7 +510,7 @@
 <div><h2 id="h-faq">Questions</h2><p class="lead" style="margin-top:16px">Not here? Send us an email.</p></div>
 <div class="qa">
 <details open><summary>When will the apps be on Google Play?</summary><p>CineRAW and CineHue come first, after the 14-day closed test Google requires. CineMonitor and CinePicture are still being finished. Join CineApps Crew to hear the dates first.</p></details>
-<details><summary>Can my phone shoot RAW?</summary><p>It depends on the hardware. RAW needs a phone that exposes sensor data to apps through Camera2; 10-bit and HLG vary too. Device check in CineRAW tells you as soon as you open it.</p></details>
+<details><summary>Can my phone shoot RAW?</summary><p>Best on Snapdragon 8 Gen 1 or newer, such as Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+ and Sony Xperia 1/5. Mid-range phones usually do Log and 8-bit DirectLog. Some budget phones and some Oppo, Realme and Vivo models lock the camera for third-party apps. Android 9 or later is required. See the <a href="../en/cineraw/index.html#supported-phones">full list</a>.</p></details>
 <details><summary>Is there an iPhone version?</summary><p>Not yet. CineApps currently builds for Android only.</p></details>
 <details><summary>I bought Pro. What if I change phones?</summary><p>Pro is tied to your Google account. Install on the new phone with the same account and Pro comes back; CineRAW also has a Restore purchase button in Settings to check again.</p></details>
 <details><summary>Can I get a refund?</summary><p>Within the first 48 hours you can request a refund on Google Play. After that, if Pro does not work on your phone, email us within 14 days of purchase. Details are on the refund policy page.</p></details>
@@ -547,6 +548,7 @@
 <div>
 <h4>Support</h4>
 <ul>
+<li><a href="../en/cineraw/index.html">CineRAW guide</a></li>
 <li><a href="../en/index.html#faq">FAQ</a></li>
 <li><a href="../en/refund/index.html">Refund policy</a></li>
 <li><a href="../privacy/index.html#en">Privacy policy</a></li>

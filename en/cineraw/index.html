@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineRAW user guide · CineApps</title>
+<meta name="claude:search" content="User guide for the CineRAW app by CineApps: 17 sections from supported phones, quick start, recording formats and Log exposure to grading in DaVinci Resolve and troubleshooting. Dark page with a contents list on the left, like a camera manual.">
+<meta name="description" content="CineRAW user guide: supported phones, RAW, DirectLog and Log, exposure, focus, colour and LUTs, grading in DaVinci Resolve and Premiere Pro.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="canonical" href="https://cinestudioapps.github.io/en/cineraw/">
+<link rel="alternate" hreflang="vi" href="../../cineraw/index.html">
+<link rel="icon" href="../../assets/img/cineapps-icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CineApps">
+<meta property="og:title" content="CineRAW user guide · CineApps">
+<meta property="og:description" content="CineRAW user guide: supported phones, RAW, DirectLog and Log, exposure, focus, colour and LUTs, grading in DaVinci Resolve and Premiere Pro.">
+<meta property="og:image" content="https://cinestudioapps.github.io/assets/img/og.png">
+<link rel="preload" href="../../assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="">
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../../en/index.html"><img src="../../assets/img/cineapps-icon.svg" alt="" width="34" height="34">CineApps</a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+<nav class="nav" id="nav">
+<a href="../../en/index.html#apps">Apps</a>
+<a href="../../en/index.html#flow">Workflow</a>
+<a href="../../en/index.html#pricing">Pricing</a>
+<a href="../../en/index.html#crew">Community</a>
+<a href="../../en/cineraw/index.html">Guide</a>
+<a href="../../en/index.html#faq">FAQ</a>
+<a class="lang" href="../../cineraw/index.html" hreflang="vi">Tiếng Việt</a></nav>
+</div>
+</header>
+<main>
+<style>
+.ghero{padding:clamp(36px,5vw,64px) var(--gut) clamp(28px,4vw,48px);background:radial-gradient(80% 90% at 90% 0,#ff453a33 0,transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
+.ghero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ghero img{width:clamp(64px,8vw,96px);height:auto;border-radius:26%}
+.ghero h1{font-size:clamp(34px,5vw,60px)}
+.ghero p{color:var(--soft);margin-top:10px;max-width:62ch}
+.glay{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;padding:clamp(32px,4vw,56px) var(--gut) 80px}
+.toc{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.toc b{display:block;font:600 14px/1 var(--text);color:var(--dim);margin:2px 6px 12px}
+.toc ol{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:2px}
+.toc li{counter-increment:t}
+.toc a{display:flex;gap:10px;padding:7px 8px;border-radius:9px;text-decoration:none;color:var(--soft);font-size:14.5px;line-height:1.35}
+.toc a::before{content:counter(t);min-width:1.4em;color:var(--raw);font:600 13px/1.5 var(--display)}
+.toc a:hover{background:var(--card2);color:var(--ink)}
+.gc section{border-top:1px solid var(--line);padding:30px 0 10px;scroll-margin-top:84px}
+.gc section:first-child{border-top:0;padding-top:0}
+.gc h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:14px}
+.gc ul,.gc ol{padding-left:22px;margin:0 0 14px;color:var(--soft);display:grid;gap:9px;max-width:74ch}
+.gc li::marker{color:var(--raw)}
+.gc dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px 20px;margin:0 0 14px;max-width:80ch}
+.gc dt{font:600 16px/1.5 var(--display);color:var(--ink)}
+.gc dd{margin:0;color:var(--soft)}
+.warn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:#ff453a14;border:1px solid #ff453a55;border-radius:16px;padding:16px 18px;margin:6px 0 18px;max-width:80ch}
+.warn b{color:var(--raw);font:700 20px/1.2 var(--display)}
+.warn p{color:var(--ink)}
+.qa3 dt{font:600 17px/1.4 var(--text);color:var(--ink);margin-top:16px}
+.qa3 dd{margin:6px 0 0;color:var(--soft)}
+.qa3{display:block;max-width:74ch}
+@media (max-width:900px){.glay{grid-template-columns:1fr}.toc{position:static;max-height:none}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.toc ol{grid-template-columns:1fr}.gc dl{grid-template-columns:1fr;gap:2px 0}.gc dd{margin-bottom:10px}}
+</style>
+<section class="ghero c-raw" aria-labelledby="h1">
+<div class="wrap">
+<img src="../../assets/img/cineraw-icon.svg" alt="" width="96" height="96">
+<div>
+<h1 id="h1">CineRAW user guide</h1>
+<p>Everything in the app’s own guide (Settings › User guide), plus supported phones and Premiere Pro. <a href="../../en/apps/cineraw/index.html">About CineRAW</a></p>
+</div>
+</div>
+</section>
+<div class="glay wrap" style="max-width:calc(var(--wrap) + 2 * var(--gut))">
+<nav class="toc" aria-label="Contents"><b>Contents</b><ol>
+<li><a href="#supported-phones">Supported phones</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#the-recording-screen">The recording screen</a></li><li><a href="#touch-gestures">Touch &amp; gestures</a></li><li><a href="#recording-formats">Recording formats</a></li><li><a href="#modes-auto-manual-slow-motion-time-lapse">Modes: Auto, Manual, slow motion, time-lapse</a></li><li><a href="#exposure-for-log">Exposure for Log</a></li><li><a href="#focus">Focus</a></li><li><a href="#white-balance">White balance</a></li><li><a href="#colour-input-output-lut">Colour: input → output → LUT</a></li><li><a href="#lenses-zoom">Lenses &amp; zoom</a></li><li><a href="#sound">Sound</a></li><li><a href="#storage-files-metadata">Storage, files &amp; metadata</a></li><li><a href="#grading-in-davinci-resolve">Grading in DaVinci Resolve</a></li><li><a href="#editing-in-adobe-premiere-pro">Editing in Adobe Premiere Pro</a></li><li><a href="#before-an-important-take">Before an important take</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol></nav>
+<div class="gc">
+<section id="supported-phones"><h2>Supported phones</h2>
+<ul><li>Best (RAW, 10-bit DirectLog, Log): flagships with Snapdragon 8 Gen 1 or newer — Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5.</li><li>Mid-range phones: usually Log and 8-bit DirectLog. 4K RAW may drop frames on slower storage — use DirectLog or H.265.</li><li>Budget phones and some Oppo, Realme and Vivo models lock the camera for third-party apps: basic H.264 / H.265 only.</li><li>RAW is usually on the main camera only. Android 9 or later is required.</li><li>Settings › Device check in the app tells you exactly what your phone can do. Share the screenshot with the community — it helps everyone.</li></ul>
+</section>
+<section id="quick-start"><h2>Quick start</h2>
+<ol><li>Hold the phone sideways. Tap ⑥ Menu › Presets and pick one: TikTok / Reels, Film 24p · Log, Interview or Vlog.</li><li>Tap the subject to focus. Watch the M.M. scale: around 0 is a good exposure.</li><li>Press the red button. A red frame and REC show while recording; press again to stop.</li><li>Tap the small picture above REC to watch, export or share the clip.</li><li>New to manual video? Menu › Presets › Interface › Simple hides the advanced controls.</li></ol>
+</section>
+<section id="the-recording-screen"><h2>The recording screen</h2>
+<dl><dt>① Status</dt><dd>Format, frame rate, bit depth, Log curve, LUT, battery, storage time left, temperature.</dd><dt>② Tools</dt><dd>False color, peaking, zebra, LUT, punch-in, AE-L (tap to toggle).</dd><dt>③ Time code + histogram</dt><dd>The clip timer and the brightness spread.</dd><dt>④ Exposure</dt><dd>ISO, shutter, aperture, M.M., WB, focus, zoom: tap one to turn its dial.</dd><dt>⑤ REC</dt><dd>REC, last clip (tap to review), switch lens.</dd><dt>⑥ Menu</dt><dd>Quick panel: Presets · Recording · Colour · Camera · Image (hold: all settings).</dd></dl>
+</section>
+<section id="touch-gestures"><h2>Touch &amp; gestures</h2>
+<ul><li>Tap — focus (and expose) there. Tap the box again: back to the whole frame.</li><li>Long-press or draw a box — track a face or subject; focus follows it.</li><li>Pinch — zoom · double-tap — 3× punch-in to check focus.</li><li>Swipe up / down on the picture — EV in Auto, ISO in Manual.</li><li>Hold EV — AE-L (lock exposure) · hold WB — tint and white balance from a white / grey area · hold ZOOM — back to 1×.</li><li>ISO, shutter, WB, EV, focus and zoom open a half-round knob at the screen edge: drag along it with the thumb (up = more), flick to spin, tap a value to jump. It hides by itself after 3 s. Prefer the long bar? Settings › Dial style › Strip.</li><li>Overlay opacity (quick panel › Display, or Settings) sets how dark the bars and boxes over the picture are — 0 leaves only text and icons. Font weight (Settings) makes the lettering thinner or bolder.</li><li>First launch: every lens is test-opened once (picture, fps, 4K, RAW); lenses that fail are hidden. Run it again in Settings › General › Check cameras again.</li><li>Lock (padlock, top right) — stops accidental touches while recording; REC still works.</li></ul>
+</section>
+<section id="recording-formats"><h2>Recording formats</h2>
+<ul><li>H.265 / H.264 — small files, ready to share. The phone&#39;s image processor does the picture; choose Profile › Log to grade later.</li><li>DLog (DirectLog) — CineRAW develops the sensor&#39;s RAW itself into real 10-bit Log with its own noise reduction. Best for colour grading.</li><li>RAW — the sensor data as is (CinemaDNG). Maximum quality, very large files; export to DNG or H.265 in Review.</li><li>10-bit — real only in DLog (and HLG). In plain H.265 the phone gives 8-bit, so 10-bit adds little there.</li><li>Chroma 4:2:2 (APV) — on phones with an APV encoder (Android 16+); others record 4:2:0.</li><li>FHD·BIN is the cleanest DLog size; FULL 1:1 is very heavy and may drop frames.</li></ul>
+</section>
+<section id="modes-auto-manual-slow-motion-time-lapse"><h2>Modes: Auto, Manual, slow motion, time-lapse</h2>
+<ul><li>Auto — the phone sets ISO and shutter; EV brightens or darkens.</li><li>Manual — you set ISO, shutter and WB. AUTO ISO keeps your shutter and adjusts ISO toward M.M. 0.</li><li>S&amp;Q — records at a high frame rate and plays back slowly (no sound).</li><li>Time-lapse — one frame every few seconds, plays back fast.</li></ul>
+</section>
+<section id="exposure-for-log"><h2>Exposure for Log</h2>
+<ul><li>Shutter: about double the frame rate looks natural — 1/48 or 1/50 at 24 fps, 1/50 at 25, 1/60 at 30 (180°).</li><li>Phone apertures are fixed: brightness comes from ISO, shutter, light — or an ND filter outdoors.</li><li>M.M. scale −2…+2 — 0 is correct for the subject; an end blinks when over or under by 2 stops or more.</li></ul>
+<div class="warn"><b aria-hidden="true">!</b><p>A phone is not a Sony: do NOT expose Log at +1.0…+1.7. On a Sony at base ISO the sensor has about 6 stops above middle grey, so +1.7 is safe. A phone sensor has only about 2.5 stops (S-Log3 tops out near 60 %), so +1.7 leaves under 1 stop and skies, white shirts and faces in the sun clip.</p></div>
+<ul><li>Expose Log at 0 … +0.3 and protect the highlights. Shadow noise can be cleaned in post (or use DLog&#39;s noise reduction); clipped highlights are gone for good.</li><li>HL on the M.M. scale = stops left before the brightest part of the frame clips. Keep it above +0.3 for important highlights; CLIP n% (red) means that much of the frame is already clipped.</li><li>Zebra (95 %) and false color measure the light itself in Log: the sensor&#39;s clip point is 100 %, with or without a viewing LUT. Red in false color = clipped.</li><li>False color paints brightness bands: skin in the middle (green / grey) is right.</li><li>8-bit Log (H.265 / H.264 Log) is the least forgiving: expose right at 0 and grade gently. DLog 10-bit gives more room in the shadows.</li><li>Log looks flat and grey on purpose; turn on a viewing LUT to judge the look.</li></ul>
+</section>
+<section id="focus"><h2>Focus</h2>
+<ul><li>Focus mode (Menu › Camera): AF-S locks once per tap · AF-C follows continuously · DMF = AF once, then fine-tune with the FOCUS ring · MF = by hand.</li><li>Focus area: Wide (camera chooses, faces first) · Zone (centre 60 %) · Center · Spot S / M / L (tap moves the spot) · Tracking (tap a subject to follow it).</li><li>Face / Eye AF: faces inside the area get focus first; Eye picks the eye nearest the camera (on phones that report eyes). Tap the face box to lock on that person.</li><li>AF transition speed: Fast snaps to the subject; Smooth gives slow, film-style pulls. Subject shift sensitivity 1 = sticky … 5 = jumps to a new subject quickly.</li><li>MF — turn the FOCUS dial; peaking outlines what is sharp, punch-in magnifies to check.</li></ul>
+</section>
+<section id="white-balance"><h2>White balance</h2>
+<ul><li>Pick a Kelvin value: ~3200K tungsten, ~5600K daylight, ~6500K shade.</li><li>Hold WB › tap a white or grey area to set it from the scene.</li><li>Tint: A-B moves amber ↔ blue, G-M green ↔ magenta (fluorescent and LED light often need G-M).</li></ul>
+</section>
+<section id="colour-input-output-lut"><h2>Colour: input → output → LUT</h2>
+<ul><li>Menu › Colour shows the whole path. INPUT: where the picture comes from (sensor RAW or the phone&#39;s processor), camera matrix, WB.</li><li>OUTPUT: the gamma (S-Log3, LogC3, LogC4, V-Log, F-Log2, DaVinci Intermediate, HLG) and colour space written into the file. Auto pairs each gamma with its own colour space.</li><li>LUT: declare what the LUT expects (read from its file name when possible). CineRAW converts your footage into that before the LUT, so its colours stay right.</li><li>Record › Clean keeps the LUT on screen only; With LUT burns it into the file.</li><li>Built-in viewing LUTs are an exact colour-space transform (like Resolve&#39;s CST): choose the LUT output Rec.709, Gamma 2.4 or sRGB.</li><li>Export LUT for editing (.cube) saves the same LUT as the monitor in Documents/CineRAW/LUTs; every Log clip also gets its matching .cube there.</li><li>Add your own .cube LUTs in Settings › LUTs.</li></ul>
+</section>
+<section id="lenses-zoom"><h2>Lenses &amp; zoom</h2>
+<ul><li>The lens buttons switch between the phone&#39;s cameras; ⟳ under REC cycles them, the front camera included.</li><li>ZOOM dial and pinch follow your finger directly. On phones whose main camera drives several lenses, zooming below 1× or into the tele range switches lenses by itself, like the phone&#39;s own camera; the real lenses are exact stops on the ring.</li><li>The 1× chip and a long press on ZOOM glide back smoothly (speed in Settings). The value turns yellow past the sharp limit (digital upscaling).</li></ul>
+</section>
+<section id="sound"><h2>Sound</h2>
+<ul><li>The L / R meters show the level; peaks should stay out of the red. Set gain in Settings › Audio.</li><li>If no sound arrives for 2.5 s, the meter turns red with NO SOUND — another app (a call, a recorder) may hold the mic.</li></ul>
+</section>
+<section id="storage-files-metadata"><h2>Storage, files &amp; metadata</h2>
+<ul><li>Video: Movies/CineRAW · RAW exports: Documents/CineRAW · or an external SSD (Settings › Storage).</li><li>File names carry the Log curve (CLIP_…_SLog3.mp4).</li><li>Each clip gets a .json with lens, ISO, shutter, WB, curve, colour space, LUT, dropped frames and sound; each day a CSV for DaVinci Resolve (Documents/CineRAW/Metadata).</li></ul>
+</section>
+<section id="grading-in-davinci-resolve"><h2>Grading in DaVinci Resolve</h2>
+<ul><li>File › Import Metadata To › Media Pool › the day&#39;s CSV: ISO, shutter, WB, lens and colour notes land on the clips.</li><li>Color Space Transform: Input = the clip&#39;s colour space and gamma (in its Comments), Output = Rec.709 / Gamma 2.4.</li><li>Or apply the CineRAW .cube made for the clip (Documents/CineRAW/LUTs, named in the clip&#39;s .json) — it matches what you saw on the phone.</li><li>The maker&#39;s LUT for that exact pair works too (e.g. S-Log3 / S-Gamut3.Cine → Rec.709), but the phone clips about 2.5 stops over grey, so highlights sit lower than on the real camera.</li></ul>
+</section>
+<section id="editing-in-adobe-premiere-pro"><h2>Editing in Adobe Premiere Pro</h2>
+<ul><li>Easiest: in Review › EXPORT choose “H.265 10-bit Log”, copy the .mp4 to the computer and import it as usual. In Lumetri Color › Basic Correction › Input LUT pick a Log → Rec.709 LUT for your curve.</li><li>CinemaDNG: copy the whole _DNG folder. Set Preferences › Media › Indeterminate Media Timebase to your frame rate, then File › Import › first .dng › tick Image Sequence. Import the .wav separately and line it up at the start.</li><li>Premiere&#39;s CinemaDNG support is limited. To use the full RAW latitude, grade the DNGs in DaVinci Resolve (free) and send ProRes or H.265 to Premiere.</li></ul>
+</section>
+<section id="before-an-important-take"><h2>Before an important take</h2>
+<ul><li>CineRAW checks storage, heat, battery and the microphone when you press REC, and stops the take if storage would run out.</li><li>Heat guard: lighter metering at 41°, scopes off + dimmer screen + less noise reduction at 44°, NR off at 47°, safe stop (clip kept) at 50°.</li><li>Dropped frames are counted on screen; Settings › On dropped frames › Stop ends the take at the first drop.</li><li>Long takes: charge the phone, take the case off, keep it out of direct sun.</li></ul>
+</section>
+<section id="troubleshooting"><h2>Troubleshooting</h2>
+<dl class="qa3"><dt>The clip has no sound.</dt><dd>Close calls and recorder apps, check Settings › Audio is on, and watch for the red NO SOUND alarm.</dd><dt>Frames are dropped.</dt><dd>Use FHD·BIN or 4K instead of FULL 1:1, lower DLog noise reduction, or a lower frame rate.</dd><dt>Kelvin does nothing on one lens.</dt><dd>That lens ignores colour commands; CineRAW switches to GPU white balance automatically. DLog always has full WB control.</dd><dt>Colours look wrong with my LUT.</dt><dd>Menu › Colour › LUT input: set the gamma and colour space the LUT was made for.</dd><dt>DLog or RAW is greyed out.</dt><dd>That lens doesn&#39;t give RAW; switch lens.</dd><dt>The app closed by itself.</dt><dd>Next launch offers a crash report — please send it; it holds no photos, videos or personal data.</dd></dl>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div>
+<a class="brand" href="../../en/index.html"><img src="../../assets/img/cineapps-icon.svg" alt="" width="34" height="34">CineApps</a>
+<p class="muted" style="margin-top:14px;max-width:38ch">Android apps for people who make films with their phones. Cinema from your phone.</p>
+<div class="famrow"><a href="../../en/apps/cineraw/index.html" title="CineRAW"><img src="../../assets/img/cineraw-icon.svg" alt="CineRAW" width="36" height="36"></a><a href="../../en/apps/cinemonitor/index.html" title="CineMonitor"><img src="../../assets/img/cinemonitor-icon.svg" alt="CineMonitor" width="36" height="36"></a><a href="../../en/apps/cinehue/index.html" title="CineHue"><img src="../../assets/img/cinehue-icon.svg" alt="CineHue" width="36" height="36"></a><a href="../../en/apps/cinepicture/index.html" title="CinePicture"><img src="../../assets/img/cinepicture-icon.svg" alt="CinePicture" width="36" height="36"></a></div>
+</div>
+<div>
+<h4>Apps</h4>
+<ul><li><a href="../../en/apps/cineraw/index.html">CineRAW</a></li><li><a href="../../en/apps/cinemonitor/index.html">CineMonitor</a></li><li><a href="../../en/apps/cinehue/index.html">CineHue</a></li><li><a href="../../en/apps/cinepicture/index.html">CinePicture</a></li></ul>
+</div>
+<div>
+<h4>Support</h4>
+<ul>
+<li><a href="../../en/cineraw/index.html">CineRAW guide</a></li>
+<li><a href="../../en/index.html#faq">FAQ</a></li>
+<li><a href="../../en/refund/index.html">Refund policy</a></li>
+<li><a href="../../privacy/index.html#en">Privacy policy</a></li>
+<li><a href="mailto:cineapps.studio@gmail.com">cineapps.studio@gmail.com</a></li>
+</ul>
+</div>
+<div>
+<h4>Community</h4>
+<ul>
+<li><a href="../../en/index.html#crew">CineApps Crew</a></li>
+<li class="muted">Facebook group: opening soon</li>
+<li class="muted">Discord: opening soon</li>
+<li class="muted">#CineAppsCrew</li>
+</ul>
+</div>
+<div class="fine">
+<span>© 2026 Võ Tuấn Quốc · CineApps</span>
+<span>Android is a trademark of Google LLC.</span>
+</div>
+</div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

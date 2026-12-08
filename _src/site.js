@@ -18,8 +18,8 @@
   if (vf) {
     const g = $('.sg', vf), label = $('#vfmode'), tc = $('#tc');
     const modes = {
-      log: ['url(#fLog)', '10-bit Log'],
-      '709': ['', '10-bit Log · LUT 709'],
+      log: ['url(#fLog)', 'DLog 10-bit · S-Log3'],
+      '709': ['', 'DLog 10-bit · LUT 709'],
       false: ['url(#fFalse)', 'False color'],
       peak: ['url(#fPeak)', 'Focus peaking']
     };

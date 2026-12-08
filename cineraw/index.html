@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn CineRAW · CineApps</title>
+<meta name="claude:search" content="Trang hướng dẫn sử dụng ứng dụng CineRAW của CineApps: 17 mục từ máy hỗ trợ, bắt đầu nhanh, định dạng quay, phơi sáng Log đến chỉnh màu trong DaVinci Resolve và xử lý sự cố. Nền tối, mục lục bên trái. Giống một cẩm nang máy quay.">
+<meta name="description" content="Hướng dẫn sử dụng CineRAW: máy hỗ trợ, định dạng RAW, DirectLog và Log, phơi sáng, lấy nét, màu và LUT, chỉnh màu trong DaVinci Resolve và Premiere Pro.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="canonical" href="https://cinestudioapps.github.io/cineraw/">
+<link rel="alternate" hreflang="en" href="../en/cineraw/index.html">
+<link rel="icon" href="../assets/img/cineapps-icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CineApps">
+<meta property="og:title" content="Hướng dẫn CineRAW · CineApps">
+<meta property="og:description" content="Hướng dẫn sử dụng CineRAW: máy hỗ trợ, định dạng RAW, DirectLog và Log, phơi sáng, lấy nét, màu và LUT, chỉnh màu trong DaVinci Resolve và Premiere Pro.">
+<meta property="og:image" content="https://cinestudioapps.github.io/assets/img/og.png">
+<link rel="preload" href="../assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/img/cineapps-icon.svg" alt="" width="34" height="34">CineApps</a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Mở menu">☰</button>
+<nav class="nav" id="nav">
+<a href="../index.html#apps">Ứng dụng</a>
+<a href="../index.html#flow">Quy trình</a>
+<a href="../index.html#pricing">Bảng giá</a>
+<a href="../index.html#crew">Cộng đồng</a>
+<a href="../cineraw/index.html">Hướng dẫn</a>
+<a href="../index.html#faq">Hỏi đáp</a>
+<a class="lang" href="../en/cineraw/index.html" hreflang="en">English</a></nav>
+</div>
+</header>
+<main>
+<style>
+.ghero{padding:clamp(36px,5vw,64px) var(--gut) clamp(28px,4vw,48px);background:radial-gradient(80% 90% at 90% 0,#ff453a33 0,transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
+.ghero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ghero img{width:clamp(64px,8vw,96px);height:auto;border-radius:26%}
+.ghero h1{font-size:clamp(34px,5vw,60px)}
+.ghero p{color:var(--soft);margin-top:10px;max-width:62ch}
+.glay{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;padding:clamp(32px,4vw,56px) var(--gut) 80px}
+.toc{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.toc b{display:block;font:600 14px/1 var(--text);color:var(--dim);margin:2px 6px 12px}
+.toc ol{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:2px}
+.toc li{counter-increment:t}
+.toc a{display:flex;gap:10px;padding:7px 8px;border-radius:9px;text-decoration:none;color:var(--soft);font-size:14.5px;line-height:1.35}
+.toc a::before{content:counter(t);min-width:1.4em;color:var(--raw);font:600 13px/1.5 var(--display)}
+.toc a:hover{background:var(--card2);color:var(--ink)}
+.gc section{border-top:1px solid var(--line);padding:30px 0 10px;scroll-margin-top:84px}
+.gc section:first-child{border-top:0;padding-top:0}
+.gc h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:14px}
+.gc ul,.gc ol{padding-left:22px;margin:0 0 14px;color:var(--soft);display:grid;gap:9px;max-width:74ch}
+.gc li::marker{color:var(--raw)}
+.gc dl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px 20px;margin:0 0 14px;max-width:80ch}
+.gc dt{font:600 16px/1.5 var(--display);color:var(--ink)}
+.gc dd{margin:0;color:var(--soft)}
+.warn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:#ff453a14;border:1px solid #ff453a55;border-radius:16px;padding:16px 18px;margin:6px 0 18px;max-width:80ch}
+.warn b{color:var(--raw);font:700 20px/1.2 var(--display)}
+.warn p{color:var(--ink)}
+.qa3 dt{font:600 17px/1.4 var(--text);color:var(--ink);margin-top:16px}
+.qa3 dd{margin:6px 0 0;color:var(--soft)}
+.qa3{display:block;max-width:74ch}
+@media (max-width:900px){.glay{grid-template-columns:1fr}.toc{position:static;max-height:none}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.toc ol{grid-template-columns:1fr}.gc dl{grid-template-columns:1fr;gap:2px 0}.gc dd{margin-bottom:10px}}
+</style>
+<section class="ghero c-raw" aria-labelledby="h1">
+<div class="wrap">
+<img src="../assets/img/cineraw-icon.svg" alt="" width="96" height="96">
+<div>
+<h1 id="h1">Hướng dẫn sử dụng CineRAW</h1>
+<p>Toàn bộ hướng dẫn trong app (Cài đặt › Hướng dẫn sử dụng), thêm phần máy hỗ trợ và Premiere Pro. <a href="../apps/cineraw/index.html">Giới thiệu CineRAW</a></p>
+</div>
+</div>
+</section>
+<div class="glay wrap" style="max-width:calc(var(--wrap) + 2 * var(--gut))">
+<nav class="toc" aria-label="Mục lục"><b>Mục lục</b><ol>
+<li><a href="#supported-phones">Máy hỗ trợ</a></li><li><a href="#quick-start">Bắt đầu nhanh</a></li><li><a href="#the-recording-screen">Màn hình quay</a></li><li><a href="#touch-gestures">Chạm &amp; cử chỉ</a></li><li><a href="#recording-formats">Định dạng quay</a></li><li><a href="#modes-auto-manual-slow-motion-time-lapse">Chế độ: Tự động, Chỉnh tay, quay chậm, tua nhanh</a></li><li><a href="#exposure-for-log">Phơi sáng khi quay Log</a></li><li><a href="#focus">Lấy nét</a></li><li><a href="#white-balance">Cân bằng trắng</a></li><li><a href="#colour-input-output-lut">Màu: đầu vào → đầu ra → LUT</a></li><li><a href="#lenses-zoom">Ống kính &amp; zoom</a></li><li><a href="#sound">Âm thanh</a></li><li><a href="#storage-files-metadata">Lưu trữ, file &amp; thông số</a></li><li><a href="#grading-in-davinci-resolve">Chỉnh màu trong DaVinci Resolve</a></li><li><a href="#editing-in-adobe-premiere-pro">Dựng trong Adobe Premiere Pro</a></li><li><a href="#before-an-important-take">Trước khi quay cảnh quan trọng</a></li><li><a href="#troubleshooting">Xử lý sự cố</a></li></ol></nav>
+<div class="gc">
+<section id="supported-phones"><h2>Máy hỗ trợ</h2>
+<ul><li>Tốt nhất (RAW, DirectLog 10-bit, Log): máy cao cấp chip Snapdragon 8 Gen 1 trở lên — Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5.</li><li>Máy tầm trung: thường quay được Log và DirectLog 8-bit. RAW 4K có thể rớt khung vì bộ nhớ chậm — dùng DirectLog hoặc H.265.</li><li>Máy giá rẻ và một số dòng Oppo, Realme, Vivo khoá camera với app bên ngoài: chỉ quay H.264 / H.265 cơ bản.</li><li>RAW thường chỉ có ở camera chính. Cần Android 9 trở lên.</li><li>Cài đặt › Kiểm tra máy trong app cho biết chính xác máy bạn làm được gì. Hãy chia sẻ ảnh chụp với cộng đồng — giúp được nhiều người.</li></ul>
+</section>
+<section id="quick-start"><h2>Bắt đầu nhanh</h2>
+<ol><li>Cầm ngang máy. Chạm ⑥ Menu › Preset và chọn một: TikTok / Reels, Phim 24p · Log, Phỏng vấn hoặc Vlog.</li><li>Chạm vào chủ thể để lấy nét. Nhìn thang M.M.: quanh 0 là phơi sáng đẹp.</li><li>Bấm nút đỏ. Khi đang quay sẽ có chữ REC đỏ; bấm lần nữa để dừng.</li><li>Chạm ảnh nhỏ phía trên nút quay để xem, xuất hoặc chia sẻ clip.</li><li>Mới làm quen quay tay? Menu › Preset › Giao diện › Đơn giản sẽ ẩn bớt điều khiển nâng cao.</li></ol>
+</section>
+<section id="the-recording-screen"><h2>Màn hình quay</h2>
+<dl><dt>① Trạng thái</dt><dd>Định dạng, fps, độ sâu bit, đường cong Log, LUT, pin, thời gian quay còn lại, nhiệt độ.</dd><dt>② Công cụ</dt><dd>False color, peaking, zebra, LUT, phóng to kiểm tra nét, khoá phơi sáng (chạm để bật / tắt).</dd><dt>③ Timecode + histogram</dt><dd>Đồng hồ clip và phân bố độ sáng.</dd><dt>④ Phơi sáng</dt><dd>ISO, màn trập, khẩu độ, M.M., WB, lấy nét, zoom: chạm một ô để xoay vòng chỉnh.</dd><dt>⑤ Nút quay</dt><dd>Nút quay, clip gần nhất (chạm để xem lại), đổi ống kính.</dd><dt>⑥ Menu</dt><dd>Bảng nhanh: Preset · Ghi hình · Màu · Camera · Hình (giữ lâu: toàn bộ cài đặt).</dd></dl>
+</section>
+<section id="touch-gestures"><h2>Chạm &amp; cử chỉ</h2>
+<ul><li>Chạm — lấy nét (và đo sáng) tại đó. Chạm lại ô vuông: về lấy nét toàn khung.</li><li>Giữ lâu hoặc vẽ một ô vuông — bám theo khuôn mặt / chủ thể, nét chạy theo.</li><li>Chụm hai ngón — zoom · chạm đúp — phóng to 3× để kiểm tra nét.</li><li>Vuốt lên / xuống trên hình — EV ở chế độ Tự động, ISO ở Chỉnh tay.</li><li>Giữ EV — AE-L (khoá phơi sáng) · giữ WB — tint và lấy WB từ vùng trắng / xám · giữ ZOOM — về 1×.</li><li>ISO, màn trập, WB, EV, lấy nét và zoom mở một núm nửa vòng ở mép màn hình: kéo theo vòng bằng ngón cái (lên = tăng), vuốt nhanh để quay, chạm một giá trị để nhảy tới. Núm tự ẩn sau 3 giây. Muốn thanh ngang như cũ: Cài đặt › Kiểu núm chỉnh › Strip.</li><li>Độ mờ khung phủ (bảng nhanh › Hiển thị, hoặc Cài đặt) chỉnh độ tối của các thanh và ô đè lên hình — 0 chỉ còn chữ và biểu tượng. Độ đậm chữ (Cài đặt) cho chữ mảnh hoặc đậm hơn.</li><li>Lần đầu mở app: từng ống kính được mở thử (hình, fps, 4K, RAW); ống lỗi sẽ bị ẩn. Chạy lại trong Cài đặt › Chung › Kiểm tra lại camera.</li><li>Khoá (ổ khoá, góc phải trên) — chặn chạm nhầm khi quay; nút quay vẫn bấm được.</li></ul>
+</section>
+<section id="recording-formats"><h2>Định dạng quay</h2>
+<ul><li>H.265 / H.264 — file nhỏ, chia sẻ ngay. Bộ xử lý ảnh của máy tạo hình; chọn Profile › Log nếu muốn chỉnh màu sau.</li><li>DLog (DirectLog) — CineRAW tự xử lý RAW của cảm biến thành Log 10-bit thật, có khử noise riêng. Tốt nhất để chỉnh màu.</li><li>RAW — dữ liệu cảm biến nguyên bản (CinemaDNG). Chất lượng tối đa, file rất nặng; xuất DNG hoặc H.265 trong mục Xem lại.</li><li>10-bit — chỉ thật ở DLog (và HLG). Ở H.265 thường máy chỉ cho 8-bit, nên 10-bit gần như không lợi gì.</li><li>Lấy mẫu màu 4:2:2 (APV) — trên máy có bộ mã hoá APV (Android 16+); máy khác quay 4:2:0.</li><li>FHD·BIN là khung DLog sạch noise nhất; FULL 1:1 rất nặng, dễ rơi khung.</li></ul>
+</section>
+<section id="modes-auto-manual-slow-motion-time-lapse"><h2>Chế độ: Tự động, Chỉnh tay, quay chậm, tua nhanh</h2>
+<ul><li>Tự động — máy tự chỉnh ISO và màn trập; EV để làm sáng / tối.</li><li>Chỉnh tay — bạn đặt ISO, màn trập, WB. AUTO ISO giữ màn trập và tự chỉnh ISO về M.M. 0.</li><li>S&amp;Q — quay fps cao, phát lại chậm (không có tiếng).</li><li>Time-lapse — vài giây một khung, phát lại nhanh.</li></ul>
+</section>
+<section id="exposure-for-log"><h2>Phơi sáng khi quay Log</h2>
+<ul><li>Màn trập: khoảng gấp đôi fps cho chuyển động tự nhiên — 1/48 hoặc 1/50 ở 24 fps, 1/50 ở 25, 1/60 ở 30 (180°).</li><li>Khẩu độ điện thoại cố định: độ sáng chỉnh bằng ISO, màn trập, ánh sáng — hoặc kính ND khi ra nắng.</li><li>Thang M.M. −2…+2 — 0 là đúng cho chủ thể; hai đầu nhấp nháy khi dư hoặc thiếu sáng từ 2 stop trở lên.</li></ul>
+<div class="warn"><b aria-hidden="true">!</b><p>Điện thoại không phải máy Sony: KHÔNG phơi Log dư +1.0…+1.7. Máy Sony ở ISO gốc có khoảng 6 stop phía trên xám 18%, nên dư +1.7 vẫn an toàn. Cảm biến điện thoại chỉ có khoảng 2,5 stop (S-Log3 chỉ lên tới khoảng 60%), nên dư +1.7 chỉ còn chưa tới 1 stop: trời, áo trắng, mặt người dưới nắng sẽ cháy.</p></div>
+<ul><li>Quay Log ở mức 0 … +0.3 và ưu tiên giữ vùng sáng. Noise vùng tối khử được khi hậu kỳ (hoặc dùng khử noise của DLog); vùng sáng đã cháy thì mất hẳn.</li><li>Chữ HL trên thang M.M. = số stop còn lại trước khi vùng sáng nhất trong khung bị cháy. Giữ trên +0.3 cho vùng sáng quan trọng; CLIP n% (đỏ) nghĩa là đã có n% khung hình bị cháy.</li><li>Khi quay Log, zebra (95 %) và false color đo theo ánh sáng thật: điểm cháy của cảm biến là 100 %, dù có bật LUT xem hay không. Màu đỏ trên false color = đã cháy.</li><li>False color tô màu theo mức sáng: da người ở vùng giữa (xanh lá / xám) là đúng.</li><li>Log 8-bit (H.265 / H.264 Log) ít dung sai nhất: phơi đúng 0 và grade nhẹ tay. DLog 10-bit cho nhiều khoảng xử lý vùng tối hơn.</li><li>Hình Log nhìn nhạt và xám là bình thường; bật LUT xem để đánh giá hình.</li></ul>
+</section>
+<section id="focus"><h2>Lấy nét</h2>
+<ul><li>Chế độ lấy nét (Menu › Camera): AF-S khoá nét mỗi lần chạm · AF-C bám nét liên tục · DMF = AF một lần rồi tinh chỉnh bằng vòng FOCUS · MF = chỉnh tay.</li><li>Vùng lấy nét: Rộng (máy tự chọn, ưu tiên mặt) · Vùng (60 % giữa) · Giữa · Điểm S / M / L (chạm để dời điểm) · Bám (chạm vào chủ thể để bám theo).</li><li>AF khuôn mặt / mắt: khuôn mặt trong vùng được ưu tiên lấy nét; Mắt chọn mắt gần máy nhất (trên máy có báo vị trí mắt). Chạm khung mặt để khoá vào người đó.</li><li>Tốc độ chuyển nét: Nhanh bắt nét ngay; Mượt kéo nét chậm kiểu điện ảnh. Độ nhạy chuyển chủ thể 1 = bám chặt … 5 = chuyển nhanh sang chủ thể mới.</li><li>MF — xoay vòng FOCUS; peaking viền màu phần đang nét, punch-in phóng to để kiểm tra.</li></ul>
+</section>
+<section id="white-balance"><h2>Cân bằng trắng</h2>
+<ul><li>Chọn độ K: ~3200K đèn vàng, ~5600K ban ngày, ~6500K bóng râm.</li><li>Giữ WB › chạm vào vùng trắng hoặc xám để lấy WB từ cảnh.</li><li>Tint: A-B chỉnh vàng ↔ xanh dương, G-M xanh lá ↔ hồng (đèn huỳnh quang, LED hay cần chỉnh G-M).</li></ul>
+</section>
+<section id="colour-input-output-lut"><h2>Màu: đầu vào → đầu ra → LUT</h2>
+<ul><li>Menu › Màu cho thấy cả đường đi. ĐẦU VÀO: hình đến từ đâu (RAW cảm biến hay bộ xử lý của máy), ma trận camera, WB.</li><li>ĐẦU RA: gamma (S-Log3, LogC3, LogC4, V-Log, F-Log2, DaVinci Intermediate, HLG) và không gian màu ghi vào file. Tự động sẽ ghép mỗi gamma với gam màu của nó.</li><li>LUT: khai báo LUT cần đầu vào gì (app tự đọc từ tên file nếu được). CineRAW chuyển hình sang đúng đầu vào đó trước khi vào LUT, nên màu luôn đúng.</li><li>Ghi › Sạch chỉ hiện LUT trên màn hình; Kèm LUT sẽ ghi LUT vào file.</li><li>LUT xem có sẵn là phép chuyển không gian màu chính xác (như CST trong Resolve): chọn đầu ra LUT là Rec.709, Gamma 2.4 hoặc sRGB.</li><li>Xuất LUT để dựng (.cube) lưu đúng LUT của màn hình vào Documents/CineRAW/LUTs; mỗi clip Log cũng tự có file .cube tương ứng ở đó.</li><li>Thêm LUT .cube của bạn ở Cài đặt › LUT.</li></ul>
+</section>
+<section id="lenses-zoom"><h2>Ống kính &amp; zoom</h2>
+<ul><li>Các nút ống kính chuyển giữa các camera của máy; ⟳ dưới nút quay đổi lần lượt, kể cả camera trước.</li><li>Vòng ZOOM và thao tác chụm tay đi theo ngón tay ngay lập tức. Trên máy có camera chính điều khiển nhiều ống, zoom dưới 1× hoặc lên vùng tele sẽ tự chuyển ống như app camera gốc; các ống thật là điểm dừng chính xác trên vòng.</li><li>Nút 1× và giữ lâu ô ZOOM sẽ trượt mượt về 1× (tốc độ trong Cài đặt). Chữ chuyển vàng khi vượt mức còn nét (phóng to bằng phần mềm).</li></ul>
+</section>
+<section id="sound"><h2>Âm thanh</h2>
+<ul><li>Thanh L / R hiện mức tiếng; đỉnh không nên chạm vùng đỏ. Chỉnh gain ở Cài đặt › Âm thanh.</li><li>Nếu 2,5 giây không có tiếng, thanh đo chuyển đỏ và báo KHÔNG CÓ TIẾNG — có thể app khác (cuộc gọi, ghi âm) đang giữ micro.</li></ul>
+</section>
+<section id="storage-files-metadata"><h2>Lưu trữ, file &amp; thông số</h2>
+<ul><li>Video: Movies/CineRAW · file xuất RAW: Documents/CineRAW · hoặc ổ SSD ngoài (Cài đặt › Lưu trữ).</li><li>Tên file có kèm đường cong Log (CLIP_…_SLog3.mp4).</li><li>Mỗi clip có một file .json ghi ống kính, ISO, màn trập, WB, đường cong, gam màu, LUT, số khung rơi, âm thanh; mỗi ngày một file CSV cho DaVinci Resolve (Documents/CineRAW/Metadata).</li></ul>
+</section>
+<section id="grading-in-davinci-resolve"><h2>Chỉnh màu trong DaVinci Resolve</h2>
+<ul><li>File › Import Metadata To › Media Pool › chọn file CSV của ngày: ISO, màn trập, WB, ống kính và ghi chú màu được gắn vào clip.</li><li>Color Space Transform: Input = gam màu và gamma của clip (ghi trong Comments), Output = Rec.709 / Gamma 2.4.</li><li>Hoặc áp file .cube của CineRAW làm cho clip đó (Documents/CineRAW/LUTs, tên ghi trong file .json của clip) — khớp với hình bạn thấy trên máy.</li><li>LUT của hãng đúng cặp đó cũng dùng được (ví dụ S-Log3 / S-Gamut3.Cine → Rec.709), nhưng điện thoại cháy ở khoảng 2,5 stop trên xám nên vùng sáng sẽ thấp hơn máy thật.</li></ul>
+</section>
+<section id="editing-in-adobe-premiere-pro"><h2>Dựng trong Adobe Premiere Pro</h2>
+<ul><li>Dễ nhất: trong Xem lại › EXPORT chọn “H.265 10-bit Log”, chép file .mp4 sang máy tính và import như video thường. Ở Lumetri Color › Basic Correction › Input LUT chọn LUT Log → Rec.709 đúng đường cong.</li><li>CinemaDNG: chép cả thư mục _DNG. Đặt Preferences › Media › Indeterminate Media Timebase đúng fps, rồi File › Import › chọn file .dng đầu tiên › tích Image Sequence. Import file .wav riêng và đặt cùng điểm đầu.</li><li>Premiere hỗ trợ CinemaDNG còn hạn chế. Muốn khai thác hết RAW, chỉnh màu chuỗi DNG trong DaVinci Resolve (miễn phí) rồi xuất ProRes hoặc H.265 sang Premiere.</li></ul>
+</section>
+<section id="before-an-important-take"><h2>Trước khi quay cảnh quan trọng</h2>
+<ul><li>Khi bấm quay, CineRAW kiểm tra bộ nhớ, nhiệt độ, pin và micro, và không cho quay nếu bộ nhớ sắp hết.</li><li>Bảo vệ nhiệt: đo sáng nhẹ hơn ở 41°, tắt scope + giảm sáng màn hình + hạ khử noise ở 44°, tắt khử noise ở 47°, dừng an toàn (giữ clip) ở 50°.</li><li>Khung bị rơi được đếm trên màn hình; Cài đặt › Khi rơi khung › Dừng quay sẽ kết thúc cảnh ngay khi rơi khung.</li><li>Quay dài: cắm sạc, tháo ốp, tránh nắng trực tiếp.</li></ul>
+</section>
+<section id="troubleshooting"><h2>Xử lý sự cố</h2>
+<dl class="qa3"><dt>Clip không có tiếng.</dt><dd>Tắt cuộc gọi và app ghi âm, kiểm tra Cài đặt › Âm thanh đang bật, để ý cảnh báo KHÔNG CÓ TIẾNG màu đỏ.</dd><dt>Bị rơi khung.</dt><dd>Dùng FHD·BIN hoặc 4K thay vì FULL 1:1, hạ khử noise DLog, hoặc giảm fps.</dd><dt>Chỉnh Kelvin không có tác dụng trên một ống.</dt><dd>Ống đó không nhận lệnh chỉnh màu; CineRAW tự chuyển sang WB bằng GPU. DLog luôn chỉnh WB được đầy đủ.</dd><dt>Áp LUT bị sai màu.</dt><dd>Menu › Màu › Đầu vào LUT: chọn đúng gamma và gam màu mà LUT được làm cho.</dd><dt>DLog hoặc RAW bị mờ.</dt><dd>Ống kính đó không cho RAW; hãy đổi ống khác.</dd><dt>App tự tắt.</dt><dd>Lần mở sau app sẽ hỏi gửi báo cáo lỗi — hãy gửi; báo cáo không chứa ảnh, video hay dữ liệu cá nhân.</dd></dl>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div>
+<a class="brand" href="../index.html"><img src="../assets/img/cineapps-icon.svg" alt="" width="34" height="34">CineApps</a>
+<p class="muted" style="margin-top:14px;max-width:38ch">Ứng dụng Android cho người làm phim bằng điện thoại. Làm phim từ chiếc điện thoại.</p>
+<div class="famrow"><a href="../apps/cineraw/index.html" title="CineRAW"><img src="../assets/img/cineraw-icon.svg" alt="CineRAW" width="36" height="36"></a><a href="../apps/cinemonitor/index.html" title="CineMonitor"><img src="../assets/img/cinemonitor-icon.svg" alt="CineMonitor" width="36" height="36"></a><a href="../apps/cinehue/index.html" title="CineHue"><img src="../assets/img/cinehue-icon.svg" alt="CineHue" width="36" height="36"></a><a href="../apps/cinepicture/index.html" title="CinePicture"><img src="../assets/img/cinepicture-icon.svg" alt="CinePicture" width="36" height="36"></a></div>
+</div>
+<div>
+<h4>Ứng dụng</h4>
+<ul><li><a href="../apps/cineraw/index.html">CineRAW</a></li><li><a href="../apps/cinemonitor/index.html">CineMonitor</a></li><li><a href="../apps/cinehue/index.html">CineHue</a></li><li><a href="../apps/cinepicture/index.html">CinePicture</a></li></ul>
+</div>
+<div>
+<h4>Hỗ trợ</h4>
+<ul>
+<li><a href="../cineraw/index.html">Hướng dẫn CineRAW</a></li>
+<li><a href="../index.html#faq">Hỏi đáp</a></li>
+<li><a href="../refund/index.html">Chính sách hoàn tiền</a></li>
+<li><a href="../privacy/index.html">Quyền riêng tư</a></li>
+<li><a href="mailto:cineapps.studio@gmail.com">cineapps.studio@gmail.com</a></li>
+</ul>
+</div>
+<div>
+<h4>Cộng đồng</h4>
+<ul>
+<li><a href="../index.html#crew">CineApps Crew</a></li>
+<li class="muted">Nhóm Facebook: sắp mở</li>
+<li class="muted">Discord: sắp mở</li>
+<li class="muted">#CineAppsCrew</li>
+</ul>
+</div>
+<div class="fine">
+<span>© 2026 Võ Tuấn Quốc · CineApps</span>
+<span>Android là nhãn hiệu của Google LLC.</span>
+</div>
+</div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

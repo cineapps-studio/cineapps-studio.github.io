@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CineRAW · CineApps</title>
 <meta name="claude:search" content="Trang giới thiệu ứng dụng Android CineRAW của CineApps: tính năng, thông số, bảng giá và hỏi đáp. Nền tối kiểu màn hình máy quay, có hình minh hoạ tương tác.">
-<meta name="description" content="CineRAW lấy hình thẳng từ cảm biến, cho bạn chỉnh tay mọi thông số và ghi lại ở định dạng sẵn sàng cho bước chỉnh màu. Không tài khoản, không quảng cáo, video nằm trên máy bạn.">
+<meta name="description" content="CineRAW lấy hình thẳng từ cảm biến, tự xử lý thành Log 10-bit thật bằng DirectLog, cho bạn chỉnh tay mọi thông số và đo sáng như máy quay chuyên nghiệp. Không tài khoản, không quảng cáo, video nằm trên máy bạn.">
 <meta name="theme-color" content="#0A0A0C">
 <link rel="canonical" href="https://cinestudioapps.github.io/apps/cineraw/">
 <link rel="alternate" hreflang="en" href="../../en/apps/cineraw/index.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CineApps">
 <meta property="og:title" content="CineRAW · CineApps">
-<meta property="og:description" content="CineRAW lấy hình thẳng từ cảm biến, cho bạn chỉnh tay mọi thông số và ghi lại ở định dạng sẵn sàng cho bước chỉnh màu. Không tài khoản, không quảng cáo, video nằm trên máy bạn.">
+<meta property="og:description" content="CineRAW lấy hình thẳng từ cảm biến, tự xử lý thành Log 10-bit thật bằng DirectLog, cho bạn chỉnh tay mọi thông số và đo sáng như máy quay chuyên nghiệp. Không tài khoản, không quảng cáo, video nằm trên máy bạn.">
 <meta property="og:image" content="https://cinestudioapps.github.io/assets/img/og.png">
 <link rel="preload" href="../../assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,6 +29,7 @@
 <a href="../../index.html#flow">Quy trình</a>
 <a href="../../index.html#pricing">Bảng giá</a>
 <a href="../../index.html#crew">Cộng đồng</a>
+<a href="../../cineraw/index.html">Hướng dẫn</a>
 <a href="../../index.html#faq">Hỏi đáp</a>
 <a class="lang" href="../../en/apps/cineraw/index.html" hreflang="en">English</a></nav>
 </div>
@@ -55,7 +56,7 @@
 <div class="side">
 <span class="pill test"><i></i>Sắp thử nghiệm kín</span>
 <a class="btn rec" href="../../index.html#crew"><span class="dot"></span>Đăng ký thử sớm</a>
-</div>
+<a class="btn" href="../../cineraw/index.html">Hướng dẫn sử dụng</a></div>
 </div>
 <style>
 .vf-wrap{max-width:1400px;margin-inline:auto;padding-inline:var(--gut)}
@@ -90,7 +91,7 @@
 <svg class="scene" viewBox="0 0 1200 502" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Minh hoạ khung ngắm CineRAW: hoàng hôn bên sông, một người cầm điện thoại trên gimbal quay thành phố"><g class="sg"><use href="#scn" width="1200" height="502"/></g></svg>
 <div class="hud" aria-hidden="true">
 <div class="tl"><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span></div>
-<div class="tr"><div>DCI 4K · 24p</div><div id="vfmode" style="margin-top:.5em;opacity:.85">10-bit Log · LUT 709</div></div>
+<div class="tr"><div>DCI 4K · 24p</div><div id="vfmode" style="margin-top:.5em;opacity:.85">DLog 10-bit · LUT 709</div></div>
 <div class="legend"></div>
 <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
 <div class="bl"><span>ISO 400</span><span>180° 1/48</span><span>5600K</span><span>AF-C</span></div>
@@ -121,13 +122,13 @@
 </style>
 <section class="band alt c-raw" aria-labelledby="h-feat">
 <div class="wrap">
-<p class="intro">CineRAW lấy hình thẳng từ cảm biến, cho bạn chỉnh tay mọi thông số và ghi lại ở định dạng sẵn sàng cho bước chỉnh màu. Không tài khoản, không quảng cáo, video nằm trên máy bạn.</p>
+<p class="intro">CineRAW lấy hình thẳng từ cảm biến, tự xử lý thành Log 10-bit thật bằng DirectLog, cho bạn chỉnh tay mọi thông số và đo sáng như máy quay chuyên nghiệp. Không tài khoản, không quảng cáo, video nằm trên máy bạn.</p>
 <h2 id="h-feat" style="margin-top:56px">Tính năng</h2>
 <div class="groups">
-<div class="grp"><h3>Ghi hình</h3><ul><li>RAW 16-bit lấy thẳng từ cảm biến: chưa làm nét, chưa khử nhiễu, chưa tone-map (trên máy hỗ trợ RAW)</li><li>H.265 10-bit Log để chỉnh màu, 10-bit HLG cho HDR, hoặc Rec.709 dùng ngay</li><li>Vùng ghi FULL, DCI 4K, UHD, 2.7K, FHD; khung trắng trên màn hình đúng là vùng được ghi</li><li>24, 25, 30, 48, 50, 60 hình/giây, chỉ hiện mức máy bạn đạt được</li><li>Âm thanh WAV 48 kHz ghi kèm</li></ul></div>
-<div class="grp"><h3>Chỉnh tay</h3><ul><li>ISO và tốc độ màn trập, có nút 180° một chạm</li><li>Cân bằng trắng theo preset hoặc khoá</li><li>Lấy nét AF-C hoặc lấy nét tay bằng thanh trượt</li><li>Đổi giữa các camera sau</li><li>Bấm REC bằng nút âm lượng hoặc nút chụp vật lý</li></ul></div>
-<div class="grp"><h3>Giám sát</h3><ul><li>Waveform để đọc phơi sáng</li><li>False color: mỗi vùng sáng một màu</li><li>Focus peaking tô viền vùng đang nét</li><li>Xem trước bằng LUT trong lúc quay Log</li></ul></div>
-<div class="grp"><h3>Kiểm tra máy</h3><ul><li>Báo rõ máy bạn có RAW, 10-bit, HLG không và tốc độ khung hình tối đa</li><li>Báo dải ISO và các camera sau dùng được</li></ul></div>
+<div class="grp"><h3>Ghi hình</h3><ul><li>DirectLog (DLog): CineRAW tự xử lý RAW của cảm biến thành Log 10-bit thật, có khử noise riêng</li><li>RAW CinemaDNG lấy thẳng từ cảm biến; xuất DNG hoặc H.265 ngay trong mục Xem lại</li><li>H.265 / H.264 ở Rec.709, Log hoặc HLG để chia sẻ ngay</li><li>Đường cong S-Log3, LogC3, LogC4, V-Log, F-Log2, DaVinci Intermediate, HLG</li><li>Vùng ghi FULL, DCI 4K, UHD, 2.7K, FHD, FHD·BIN; 4:2:2 APV trên máy có bộ mã hoá (Android 16+)</li><li>Quay chậm S&amp;Q và time-lapse</li></ul></div>
+<div class="grp"><h3>Chỉnh tay và lấy nét</h3><ul><li>Tự động hoặc Chỉnh tay; AUTO ISO giữ màn trập và tự đưa phơi sáng về 0</li><li>ISO, màn trập 180°, cân bằng trắng theo độ K và tint, lấy WB từ vùng trắng</li><li>AF-S, AF-C, DMF, MF; lấy nét khuôn mặt, mắt và bám chủ thể</li><li>Núm chỉnh nửa vòng dưới ngón cái; bấm REC bằng nút âm lượng hoặc nút chụp</li><li>Preset sẵn: TikTok / Reels, Phim 24p · Log, Phỏng vấn, Vlog</li></ul></div>
+<div class="grp"><h3>Đo sáng và giám sát</h3><ul><li>Thang M.M. và chỉ số HL: biết còn bao nhiêu stop trước khi vùng sáng cháy</li><li>False color, zebra 95%, focus peaking, histogram và waveform</li><li>LUT xem chuyển màu chính xác; ghi sạch hoặc ghi kèm LUT</li><li>Phóng to 3× kiểm tra nét, khoá phơi sáng AE-L</li></ul></div>
+<div class="grp"><h3>Hậu kỳ và an toàn</h3><ul><li>Mỗi clip có file .json thông số; mỗi ngày một CSV để nạp vào DaVinci Resolve</li><li>Mỗi clip Log kèm LUT .cube khớp với hình bạn thấy trên máy</li><li>Ghi ra bộ nhớ máy hoặc ổ SSD ngoài</li><li>Kiểm tra bộ nhớ, pin, micro khi bấm quay; bảo vệ nhiệt; đếm khung rơi</li><li>Mục Kiểm tra máy báo rõ máy bạn có RAW, 10-bit, HLG và fps tối đa</li></ul></div>
 </div>
 </div>
 </section>
@@ -146,15 +147,16 @@
 <div class="wrap specs">
 <div>
 <h2 id="h-spec">Thông số</h2>
-<p class="callout">RAW và 10-bit phụ thuộc phần cứng từng máy. Mở mục Kiểm tra máy trong app để biết máy bạn làm được gì.</p>
-</div>
+<p class="callout">Chạy tốt nhất (RAW, DirectLog 10-bit) trên máy chip Snapdragon 8 Gen 1 trở lên. Máy tầm trung thường quay được Log và DirectLog 8-bit. Mở Cài đặt › Kiểm tra máy để biết chính xác máy bạn làm được gì.</p>
+<p style="margin-top:20px"><a class="btn" href="../../cineraw/index.html">Đọc hướng dẫn đầy đủ: 17 mục</a></p></div>
 <table class="spec">
 <tbody>
-<tr><th scope="row">Định dạng</th><td>RAW 16-bit · H.265 10-bit Log · 10-bit HLG · Rec.709</td></tr>
-<tr><th scope="row">Vùng ghi</th><td>FULL · DCI 4K · UHD · 2.7K · FHD</td></tr>
-<tr><th scope="row">Tốc độ khung hình</th><td>24 · 25 · 30 · 48 · 50 · 60p</td></tr>
-<tr><th scope="row">Âm thanh</th><td>WAV 48 kHz</td></tr>
-<tr><th scope="row">Quyền ứng dụng</th><td>Camera, micro</td></tr>
+<tr><th scope="row">Định dạng</th><td>DirectLog 10-bit · RAW CinemaDNG · H.265 / H.264 (Rec.709, Log, HLG) · APV 4:2:2</td></tr>
+<tr><th scope="row">Đường cong</th><td>S-Log3 · LogC3 · LogC4 · V-Log · F-Log2 · DaVinci Intermediate · HLG</td></tr>
+<tr><th scope="row">Vùng ghi</th><td>FULL · DCI 4K · UHD · 2.7K · FHD · FHD·BIN</td></tr>
+<tr><th scope="row">Chế độ</th><td>Tự động · Chỉnh tay · S&amp;Q · Time-lapse</td></tr>
+<tr><th scope="row">Hậu kỳ</th><td>.json mỗi clip · CSV cho DaVinci Resolve · LUT .cube</td></tr>
+<tr><th scope="row">Yêu cầu</th><td>Android 9 trở lên; RAW cần máy hỗ trợ</td></tr>
 <tr><th scope="row">Mạng và tài khoản</th><td>Không dùng mạng, không cần tài khoản</td></tr>
 </tbody>
 </table>
@@ -199,7 +201,7 @@
 <div class="wrap">
 <div class="qa2">
 <h2 id="h-qa">Hỏi đáp</h2>
-<dl><dt>Máy nào quay được RAW?</dt><dd>Máy phải cho ứng dụng đọc dữ liệu RAW của cảm biến qua Camera2. Nhiều máy tầm trung và cao cấp làm được; màn Kiểm tra máy sẽ báo ngay khi bạn mở app.</dd><dt>Bản miễn phí khác gì bản Pro?</dt><dd>Bản miễn phí có đủ mọi tính năng, mỗi clip dài tối đa 7 giây. Pro bỏ giới hạn thời gian.</dd></dl>
+<dl><dt>Máy nào quay được RAW?</dt><dd>Máy cao cấp chip Snapdragon 8 Gen 1 trở lên như Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5. RAW thường chỉ có ở camera chính. Một số máy giá rẻ và vài dòng Oppo, Realme, Vivo khoá camera với app bên ngoài nên chỉ quay H.264/H.265 cơ bản.</dd><dt>DirectLog khác Log thường thế nào?</dt><dd>Log thường do bộ xử lý ảnh của máy tạo, thường chỉ 8-bit. DirectLog lấy RAW của cảm biến rồi CineRAW tự xử lý thành Log 10-bit thật, có khử noise riêng, nên chỉnh màu được nhiều hơn.</dd><dt>Bản miễn phí khác gì bản Pro?</dt><dd>Bản miễn phí có đủ mọi tính năng, mỗi clip dài tối đa 7 giây. Pro bỏ giới hạn thời gian.</dd></dl>
 </div>
 <h3 style="margin-top:72px">Cùng đường đi</h3>
 <div class="others">
@@ -224,6 +226,7 @@
 <div>
 <h4>Hỗ trợ</h4>
 <ul>
+<li><a href="../../cineraw/index.html">Hướng dẫn CineRAW</a></li>
 <li><a href="../../index.html#faq">Hỏi đáp</a></li>
 <li><a href="../../refund/index.html">Chính sách hoàn tiền</a></li>
 <li><a href="../../privacy/index.html">Quyền riêng tư</a></li>

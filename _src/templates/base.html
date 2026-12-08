@@ -31,6 +31,7 @@
 <a href="{{ u('index.html') }}#flow">{{ T('Quy trình', 'Workflow') }}</a>
 <a href="{{ u('index.html') }}#pricing">{{ T('Bảng giá', 'Pricing') }}</a>
 <a href="{{ u('index.html') }}#crew">{{ T('Cộng đồng', 'Community') }}</a>
+<a href="{{ u('cineraw/index.html') }}">{{ T('Hướng dẫn', 'Guide') }}</a>
 <a href="{{ u('index.html') }}#faq">{{ T('Hỏi đáp', 'FAQ') }}</a>
 {% if alt %}<a class="lang" href="{{ alt }}" hreflang="{{ 'en' if lang == 'vi' else 'vi' }}">{{ 'English' if lang == 'vi' else 'Tiếng Việt' }}</a>{% endif %}
 </nav>
@@ -53,6 +54,7 @@
 <div>
 <h4>{{ T('Hỗ trợ', 'Support') }}</h4>
 <ul>
+<li><a href="{{ u('cineraw/index.html') }}">{{ T('Hướng dẫn CineRAW', 'CineRAW guide') }}</a></li>
 <li><a href="{{ u('index.html') }}#faq">{{ T('Hỏi đáp', 'FAQ') }}</a></li>
 <li><a href="{{ u('refund/index.html') }}">{{ T('Chính sách hoàn tiền', 'Refund policy') }}</a></li>
 <li><a href="{{ ua('privacy/index.html') }}{{ '' if lang == 'vi' else '#en' }}">{{ T('Quyền riêng tư', 'Privacy policy') }}</a></li>

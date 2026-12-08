@@ -29,6 +29,7 @@
 <a href="index.html#flow">Quy trình</a>
 <a href="index.html#pricing">Bảng giá</a>
 <a href="index.html#crew">Cộng đồng</a>
+<a href="cineraw/index.html">Hướng dẫn</a>
 <a href="index.html#faq">Hỏi đáp</a>
 <a class="lang" href="en/index.html" hreflang="en">English</a></nav>
 </div>
@@ -92,7 +93,7 @@
 <svg class="scene" viewBox="0 0 1200 502" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Minh hoạ khung ngắm CineRAW: hoàng hôn bên sông, một người cầm điện thoại trên gimbal quay thành phố"><g class="sg"><use href="#scn" width="1200" height="502"/></g></svg>
 <div class="hud" aria-hidden="true">
 <div class="tl"><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span></div>
-<div class="tr"><div>DCI 4K · 24p</div><div id="vfmode" style="margin-top:.5em;opacity:.85">10-bit Log · LUT 709</div></div>
+<div class="tr"><div>DCI 4K · 24p</div><div id="vfmode" style="margin-top:.5em;opacity:.85">DLog 10-bit · LUT 709</div></div>
 <div class="legend"></div>
 <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
 <div class="bl"><span>ISO 400</span><span>180° 1/48</span><span>5600K</span><span>AF-C</span></div>
@@ -136,7 +137,7 @@
 <img class="ic" src="assets/img/cineraw-icon.svg" alt="" width="80" height="80">
 <span class="verb">Quay</span>
 <h3>CineRAW</h3>
-<p>RAW 16-bit, Log 10-bit và HLG, chỉnh tay hoàn toàn, waveform, false color, focus peaking.</p>
+<p>DirectLog 10-bit, RAW CinemaDNG, chỉnh tay, false color, zebra, peaking, LUT.</p>
 <span class="pill test"><i></i>Sắp thử nghiệm kín</span>
 <span class="more">Xem chi tiết</span>
 </a>
@@ -196,22 +197,22 @@
 <div class="app"><img src="assets/img/cineraw-icon.svg" alt="" width="44" height="44">CineRAW</div>
 <h2 id="h-raw">Quay như máy cine, bằng chiếc máy trong túi</h2>
 <ul class="ticks">
-<li><b>RAW 16-bit</b> lấy thẳng từ cảm biến, chưa làm nét, chưa khử nhiễu</li>
-<li><b>H.265 10-bit Log</b> và <b>HLG</b> cho chỉnh màu và HDR</li>
-<li><b>Chỉnh tay</b> ISO, màn trập 180°, cân bằng trắng, lấy nét</li>
-<li><b>Waveform, false color, focus peaking</b> và LUT khi quay Log</li>
+<li><b>DirectLog 10-bit</b>: CineRAW tự xử lý RAW của cảm biến thành Log thật, có khử noise riêng</li>
+<li><b>RAW CinemaDNG</b>, H.265 Log hoặc HLG; S-Log3, LogC, V-Log, F-Log2</li>
+<li><b>Chỉnh tay</b> ISO, màn trập 180°, WB; lấy nét khuôn mặt, mắt, bám chủ thể</li>
+<li><b>Thang M.M., false color, zebra, peaking, waveform</b> và LUT khi quay Log</li>
 </ul>
-<a class="go" href="apps/cineraw/index.html">Mọi tính năng của CineRAW</a>
+<p style="display:flex;gap:22px;flex-wrap:wrap"><a class="go" href="apps/cineraw/index.html">Mọi tính năng của CineRAW</a><a class="go" href="cineraw/index.html">Hướng dẫn sử dụng</a></p>
 </div>
 <div class="menu-card" aria-label="Thiết lập ghi hình của CineRAW">
 <div class="mh"><span>Ghi hình</span><b>● REC</b></div>
-<div class="row sel"><span>Định dạng</span><div>H.265 10-bit Log</div></div>
-<div class="row"><span>Khác</span><div>RAW 16-bit · 10-bit HLG · Rec.709</div></div>
-<div class="row"><span>Vùng ghi</span><div>FULL · DCI 4K · UHD · 2.7K · FHD</div></div>
-<div class="row"><span>Khung hình</span><div>24 · 25 · 30 · 48 · 50 · 60p</div></div>
-<div class="row"><span>Âm thanh</span><div>WAV 48 kHz</div></div>
-<div class="row"><span>Nút REC</span><div>Màn hình · nút âm lượng · nút chụp</div></div>
-<div class="mf">RAW và 10-bit tuỳ phần cứng từng máy. Mục Kiểm tra máy trong app báo rõ máy bạn làm được gì.</div>
+<div class="row sel"><span>Định dạng</span><div>DLog · DirectLog 10-bit</div></div>
+<div class="row"><span>Khác</span><div>RAW CinemaDNG · H.265 / H.264 · HLG · APV 4:2:2</div></div>
+<div class="row"><span>Đường cong</span><div>S-Log3 · LogC3 · LogC4 · V-Log · F-Log2</div></div>
+<div class="row"><span>Vùng ghi</span><div>FULL · DCI 4K · UHD · 2.7K · FHD · FHD·BIN</div></div>
+<div class="row"><span>Chế độ</span><div>Tự động · Chỉnh tay · S&amp;amp;Q · Time-lapse</div></div>
+<div class="row"><span>Lưu</span><div>Máy · ổ SSD ngoài</div></div>
+<div class="mf">RAW và DirectLog 10-bit chạy tốt nhất trên máy chip Snapdragon 8 Gen 1 trở lên. Mục Kiểm tra máy trong app báo rõ máy bạn làm được gì.</div>
 </div>
 </div>
 </section>
@@ -509,7 +510,7 @@
 <div><h2 id="h-faq">Hỏi đáp</h2><p class="lead" style="margin-top:16px">Chưa thấy câu bạn cần? Gửi email cho chúng tôi.</p></div>
 <div class="qa">
 <details open><summary>Khi nào các app có trên Google Play?</summary><p>CineRAW và CineHue sẽ lên trước, sau đợt thử nghiệm kín 14 ngày mà Google yêu cầu. CineMonitor và CinePicture đang được hoàn thiện. Tham gia CineApps Crew để biết ngày mở đầu tiên.</p></details>
-<details><summary>Máy của tôi có quay RAW được không?</summary><p>Tuỳ phần cứng. RAW cần máy cho ứng dụng đọc dữ liệu cảm biến qua Camera2; 10-bit và HLG cũng tuỳ máy. Mục Kiểm tra máy trong CineRAW báo rõ ngay khi mở app.</p></details>
+<details><summary>Máy của tôi có quay RAW được không?</summary><p>Chạy tốt nhất trên máy chip Snapdragon 8 Gen 1 trở lên như Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5. Máy tầm trung thường quay được Log và DirectLog 8-bit. Một số máy giá rẻ và vài dòng Oppo, Realme, Vivo khoá camera với app bên ngoài. Cần Android 9 trở lên. Xem <a href="cineraw/index.html#supported-phones">danh sách đầy đủ</a>.</p></details>
 <details><summary>Có bản cho iPhone không?</summary><p>Chưa. CineApps hiện chỉ làm cho Android.</p></details>
 <details><summary>Mua Pro rồi đổi máy thì sao?</summary><p>Pro gắn với tài khoản Google. Cài app trên máy mới bằng cùng tài khoản là Pro được khôi phục; trong CineRAW còn có nút Khôi phục giao dịch ở Cài đặt để kiểm tra lại.</p></details>
 <details><summary>Tôi có được hoàn tiền không?</summary><p>Trong 48 giờ đầu, bạn có thể yêu cầu hoàn tiền ngay trên Google Play. Sau đó, nếu Pro không hoạt động trên máy của bạn, gửi email trong 14 ngày kể từ ngày mua. Chi tiết ở trang chính sách hoàn tiền.</p></details>
@@ -547,6 +548,7 @@
 <div>
 <h4>Hỗ trợ</h4>
 <ul>
+<li><a href="cineraw/index.html">Hướng dẫn CineRAW</a></li>
 <li><a href="index.html#faq">Hỏi đáp</a></li>
 <li><a href="refund/index.html">Chính sách hoàn tiền</a></li>
 <li><a href="privacy/index.html">Quyền riêng tư</a></li>

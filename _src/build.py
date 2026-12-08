@@ -9,7 +9,7 @@ import pathlib
 import random
 
 from jinja2 import Environment, FileSystemLoader, pass_context
-from markupsafe import Markup
+from markupsafe import Markup, escape
 
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -186,6 +186,7 @@ PAGES = [
     ("app.html", "apps/cinemonitor/index.html", {"app": "mon"}),
     ("app.html", "apps/cinepicture/index.html", {"app": "pic"}),
     ("refund.html", "refund/index.html", {}),
+    ("guide.html", "cineraw/index.html", {}),
 ]
 
 
@@ -195,7 +196,8 @@ def main():
 
     @pass_context
     def T(ctx, vi, en):
-        return Markup(vi if ctx["lang"] == "vi" else en)
+        s = vi if ctx["lang"] == "vi" else en
+        return Markup(s) if "<" in s else escape(s)
 
     @pass_context
     def u(ctx, path):
@@ -211,6 +213,8 @@ def main():
     env.globals.update(T=T, u=u, ua=ua, scene=scene, scene_defs=scene_defs, waveform=waveform)
     from apps import APPS  # noqa: E402  (data lives beside this script)
     env.globals["APPS"] = APPS
+    from guide import SECTIONS  # noqa: E402
+    env.globals["SECTIONS"] = SECTIONS
 
     css = (SRC / "site.css").read_text().replace("@@FONTS@@", font_css())
     (ROOT / "assets" / "site.css").write_text(css)

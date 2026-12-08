@@ -25,6 +25,7 @@
 <div class="side">
 <span class="pill {{ a.pill }}"><i></i>{{ T(a.status[0], a.status[1]) }}</span>
 <a class="btn rec" href="{{ u('index.html') }}#crew"><span class="dot"></span>{{ T('Đăng ký thử sớm', 'Join early testing') }}</a>
+{% if a.guide %}<a class="btn" href="{{ u('cineraw/index.html') }}">{{ T('Hướng dẫn sử dụng', 'User guide') }}</a>{% endif %}
 </div>
 </div>
 {% if app == 'raw' %}{{ parts.viewfinder(lang) }}
@@ -71,6 +72,7 @@
 <div>
 <h2 id="h-spec">{{ T('Thông số', 'Specs') }}</h2>
 <p class="callout">{{ T(a.note[0], a.note[1]) }}</p>
+{% if a.guide %}<p style="margin-top:20px"><a class="btn" href="{{ u('cineraw/index.html') }}">{{ T('Đọc hướng dẫn đầy đủ: 17 mục', 'Read the full guide: 17 sections') }}</a></p>{% endif %}
 </div>
 <table class="spec">
 <tbody>
