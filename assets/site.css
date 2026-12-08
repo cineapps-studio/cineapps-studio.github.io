@@ -83,3 +83,5 @@ p{margin:0}
 .famrow{display:flex;gap:10px;margin-top:18px}
 .famrow img{width:36px;height:36px;border-radius:9px}
 @media (max-width:760px){.foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child{grid-column:1/-1}}
+
+a.place{text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}a.place:hover{border-color:var(--pic);transform:translateY(-2px)}
