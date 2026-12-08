@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy – CineApps{% endblock %}
+{% block desc %}Chính sách quyền riêng tư của CineApps (CineRAW, CineHue). Privacy policy for CineApps's Android apps.{% endblock %}
+{% block search %}Chính sách quyền riêng tư song ngữ Việt và Anh của các ứng dụng Android CineApps: CineRAW và CineHue không thu thập dữ liệu, không tài khoản, không quảng cáo. Bilingual privacy policy page on a dark background.{% endblock %}
+{% block content %}
+<style>
+.pdoc{max-width:760px;margin-inline:auto}
+.pdoc .switch{display:flex;gap:10px;margin-bottom:36px}
+.pdoc section h1{font-size:clamp(32px,4.4vw,48px);margin-bottom:10px}
+.pdoc section h2{font-size:21px;margin:34px 0 8px;letter-spacing:-.01em}
+.pdoc section p{color:var(--soft)}
+.pdoc .meta{color:var(--dim)}
+.pdoc hr{border:0;border-top:1px solid var(--line);margin:72px 0}
+.pdoc .later{margin-top:56px;padding:18px 20px;border-radius:16px;background:var(--card);color:var(--soft);font-size:15px}
+</style>
+<div class="band">
+<div class="pdoc">
+<nav class="switch"><a class="btn" href="#vi">Tiếng Việt</a><a class="btn" href="#en">English</a></nav>
+<section id="vi" lang="vi">
+<h1>Chính sách quyền riêng tư – CineApps</h1>
+<p class="meta">Có hiệu lực từ ngày 08/12/2026. Áp dụng cho các ứng dụng Android của CineApps: CineRAW và CineHue.</p>
+
+<h2>Dữ liệu chúng tôi thu thập</h2>
+<p>Không có. Các ứng dụng không yêu cầu tài khoản, không có quảng cáo, không dùng công cụ phân tích hay theo dõi, và không gửi ảnh, video hay âm thanh của bạn đến bất kỳ máy chủ nào.</p>
+
+<h2>Camera và micro (CineRAW)</h2>
+<p>Chỉ dùng để quay video và ghi âm khi bạn bấm quay. Tệp được lưu trên điện thoại của bạn hoặc trên ổ lưu trữ ngoài do bạn chọn.</p>
+
+<h2>Tệp video (CineHue)</h2>
+<p>Ứng dụng chỉ mở những tệp bạn tự chọn. Dự án, preset và LUT được lưu trong bộ nhớ của ứng dụng trên máy. Nếu bạn bật sao lưu Android, các dữ liệu này có thể nằm trong bản sao lưu thiết bị do tài khoản Google của bạn quản lý.</p>
+
+<h2>Nhận diện khuôn mặt và độ sâu (CineHue)</h2>
+<p>Chạy hoàn toàn trên máy, chỉ để tạo mặt nạ chỉnh màu. Kết quả không được gửi đi và không dùng để nhận dạng danh tính. Chúng được lưu tạm trên máy và bị xóa khi bạn gỡ ứng dụng.</p>
+
+<h2>Kết nối mạng (CineHue)</h2>
+<p>Lần đầu dùng tính năng mặt nạ độ sâu, ứng dụng tải một tệp mô hình AI từ GitHub. Yêu cầu tải này chỉ chứa thông tin kỹ thuật thông thường như địa chỉ IP, và không kèm nội dung nào của bạn. CineRAW không kết nối mạng.</p>
+
+<h2>Báo lỗi</h2>
+<p>Khi ứng dụng gặp sự cố, thông tin lỗi (đời máy, phiên bản Android, nhật ký lỗi) được lưu trên máy. Ứng dụng chỉ gửi báo cáo này nếu bạn chọn gửi, qua ứng dụng email hoặc chia sẻ do bạn chọn.</p>
+
+<h2>Trẻ em</h2>
+<p>Các ứng dụng không dành cho trẻ em dưới 13 tuổi.</p>
+
+<h2>Thay đổi</h2>
+<p>Khi chính sách thay đổi, chúng tôi cập nhật trang này và ngày hiệu lực.</p>
+
+<h2>Liên hệ</h2>
+<p><a href="mailto:cineapps.studio@gmail.com">cineapps.studio@gmail.com</a></p>
+</section>
+
+<hr>
+<section id="en" lang="en">
+<h1>Privacy Policy – CineApps</h1>
+<p class="meta">Effective 8 December 2026. Applies to CineApps's Android apps: CineRAW and CineHue.</p>
+
+<h2>Data we collect</h2>
+<p>None. The apps need no account, show no ads, use no analytics or tracking tools, and never send your photos, videos or audio to any server.</p>
+
+<h2>Camera and microphone (CineRAW)</h2>
+<p>Used only to record video and audio when you press record. Files are saved on your phone or on an external drive you choose.</p>
+
+<h2>Video files (CineHue)</h2>
+<p>The app opens only the files you choose. Projects, presets and LUTs are stored in the app's storage on your device. If Android backup is on, they may be included in the device backup managed by your Google account.</p>
+
+<h2>Face and depth detection (CineHue)</h2>
+<p>Runs entirely on your device, only to build grading masks. Results are never sent anywhere and are not used to identify anyone. They are cached on the device and deleted when you uninstall the app.</p>
+
+<h2>Network (CineHue)</h2>
+<p>The first time you use depth masks, the app downloads an AI model file from GitHub. That request carries only standard technical information such as your IP address, and none of your content. CineRAW does not use the network.</p>
+
+<h2>Crash reports</h2>
+<p>If an app crashes, error details (device model, Android version, error log) are saved on your device. The app sends a report only if you choose to, through an email or sharing app you pick.</p>
+
+<h2>Children</h2>
+<p>The apps are not directed at children under 13.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we update this page and its effective date.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:cineapps.studio@gmail.com">cineapps.studio@gmail.com</a></p>
+</section>
+
+<p class="later">CineMonitor và CinePicture sẽ được bổ sung vào chính sách này trước khi phát hành. · CineMonitor and CinePicture will be added to this policy before they are released.</p>
+</div>
+</div>
+{% endblock %}

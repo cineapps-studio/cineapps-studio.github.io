@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CineApps{% endblock %}</title>
+<meta name="claude:search" content="{% block search %}{{ T('Trang web của CineApps, bốn ứng dụng Android cho người làm phim bằng điện thoại: CineRAW, CineHue, CineMonitor, CinePicture. Nền tối kiểu màn hình máy quay, có khung ngắm minh hoạ đổi được chế độ Log, LUT, false color và peaking. Giống trang giới thiệu sản phẩm phần mềm.', 'Website of CineApps, four Android apps for phone filmmakers: CineRAW, CineHue, CineMonitor and CinePicture. Dark, camera-monitor look with an illustrated viewfinder you can switch between Log, LUT, false colour and peaking. A software product landing site.') }}{% endblock %}">
+<meta name="description" content="{% block desc %}{{ T('Bốn ứng dụng Android cho người làm phim bằng điện thoại: quay RAW và Log, chỉnh màu bằng node, giám sát hiện trường, chỉnh ảnh RAW.', 'Four Android apps for phone filmmakers: RAW and Log recording, node-based grading, field monitoring and RAW photo editing.') }}{% endblock %}">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="canonical" href="{{ canonical }}">
+{% if alt %}
+<link rel="alternate" hreflang="{{ 'en' if lang == 'vi' else 'vi' }}" href="{{ alt }}">
+{% endif %}
+<link rel="icon" href="{{ ua('assets/img/cineapps-icon.svg') }}" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CineApps">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.desc() }}">
+<meta property="og:image" content="https://cinestudioapps.github.io/assets/img/og.png">
+<link rel="preload" href="{{ ua('assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ ua('assets/fonts/space-grotesk-latin-700-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ ua('assets/site.css') }}">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<header class="top">
+<div class="wrap">
+<a class="brand" href="{{ u('index.html') }}"><img src="{{ ua('assets/img/cineapps-icon.svg') }}" alt="" width="34" height="34">CineApps</a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="{{ T('Mở menu', 'Open menu') }}">☰</button>
+<nav class="nav" id="nav">
+<a href="{{ u('index.html') }}#apps">{{ T('Ứng dụng', 'Apps') }}</a>
+<a href="{{ u('index.html') }}#flow">{{ T('Quy trình', 'Workflow') }}</a>
+<a href="{{ u('index.html') }}#pricing">{{ T('Bảng giá', 'Pricing') }}</a>
+<a href="{{ u('index.html') }}#crew">{{ T('Cộng đồng', 'Community') }}</a>
+<a href="{{ u('index.html') }}#faq">{{ T('Hỏi đáp', 'FAQ') }}</a>
+{% if alt %}<a class="lang" href="{{ alt }}" hreflang="{{ 'en' if lang == 'vi' else 'vi' }}">{{ 'English' if lang == 'vi' else 'Tiếng Việt' }}</a>{% endif %}
+</nav>
+</div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="foot">
+<div class="wrap">
+<div>
+<a class="brand" href="{{ u('index.html') }}"><img src="{{ ua('assets/img/cineapps-icon.svg') }}" alt="" width="34" height="34">CineApps</a>
+<p class="muted" style="margin-top:14px;max-width:38ch">{{ T('Ứng dụng Android cho người làm phim bằng điện thoại. Làm phim từ chiếc điện thoại.', 'Android apps for people who make films with their phones. Cinema from your phone.') }}</p>
+<div class="famrow">{% for k in ['raw','mon','hue','pic'] %}<a href="{{ u('apps/' ~ APPS[k].slug ~ '/index.html') }}" title="{{ APPS[k].name }}"><img src="{{ ua('assets/img/' ~ APPS[k].icon) }}" alt="{{ APPS[k].name }}" width="36" height="36"></a>{% endfor %}</div>
+</div>
+<div>
+<h4>{{ T('Ứng dụng', 'Apps') }}</h4>
+<ul>{% for k in ['raw','mon','hue','pic'] %}<li><a href="{{ u('apps/' ~ APPS[k].slug ~ '/index.html') }}">{{ APPS[k].name }}</a></li>{% endfor %}</ul>
+</div>
+<div>
+<h4>{{ T('Hỗ trợ', 'Support') }}</h4>
+<ul>
+<li><a href="{{ u('index.html') }}#faq">{{ T('Hỏi đáp', 'FAQ') }}</a></li>
+<li><a href="{{ u('refund/index.html') }}">{{ T('Chính sách hoàn tiền', 'Refund policy') }}</a></li>
+<li><a href="{{ ua('privacy/index.html') }}{{ '' if lang == 'vi' else '#en' }}">{{ T('Quyền riêng tư', 'Privacy policy') }}</a></li>
+<li><a href="mailto:cineapps.studio@gmail.com">cineapps.studio@gmail.com</a></li>
+</ul>
+</div>
+<div>
+<h4>{{ T('Cộng đồng', 'Community') }}</h4>
+<ul>
+<li><a href="{{ u('index.html') }}#crew">CineApps Crew</a></li>
+<li class="muted">{{ T('Nhóm Facebook: sắp mở', 'Facebook group: opening soon') }}</li>
+<li class="muted">{{ T('Discord: sắp mở', 'Discord: opening soon') }}</li>
+<li class="muted">#CineAppsCrew</li>
+</ul>
+</div>
+<div class="fine">
+<span>© 2026 Võ Tuấn Quốc · CineApps</span>
+<span>{{ T('Android là nhãn hiệu của Google LLC.', 'Android is a trademark of Google LLC.') }}</span>
+</div>
+</div>
+</footer>
+<script src="{{ ua('assets/site.js') }}"></script>
+</body>
+</html>

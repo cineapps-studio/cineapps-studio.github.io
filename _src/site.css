@@ -1,0 +1,65 @@
+/* VOICE   occasion: a product site for phone filmmakers, cinematic and calm, written like a camera manual
+   IDEA    a cinema camera's monitor: letterboxed frame, timecode, REC tally, false colour and frame lines
+   PICTURE a dusk riverside scene in a 2.39:1 viewfinder whose monitoring modes the visitor can switch
+   COLOUR  graphite night ground; the four app colours (REC red, hue spectrum, monitor green, picture amber) as identities
+   TYPE    Space Grotesk (the logo face) for display, Be Vietnam Pro for Vietnamese text
+   LAYOUT  laptop: title in the sky's quiet corner over a full-width viewfinder; phone: title, frame, mode buttons */
+@@FONTS@@
+:root{color-scheme:dark;--bg:#0A0A0C;--bg2:#111115;--card:#16161B;--card2:#1D1D24;--line:#2A2A33;--ink:#F4F4F6;--soft:#B9B9C3;--dim:#8A8A95;--raw:#FF453A;--hue:#64D2FF;--hue2:#BF5AF2;--mon:#30D158;--pic:#FFB020;--blue:#0A84FF;--spectrum:linear-gradient(90deg,#FF3B30,#FFD60A,#30D158,#64D2FF,#0A84FF,#BF5AF2);--display:'Space Grotesk','Be Vietnam Pro',system-ui,sans-serif;--text:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--wrap:1240px;--gut:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,76px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:clamp(21px,2vw,26px);line-height:1.2}
+p{margin:0}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:62ch}
+.muted{color:var(--dim)}
+.wrap{max-width:var(--wrap);margin-inline:auto}
+.band{padding:clamp(56px,8vw,120px) var(--gut)}
+.band.tight{padding-block:clamp(40px,5vw,72px)}
+.alt{background:var(--bg2)}
+.nowrap{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:600 16px/1.2 var(--text);text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{border-color:#4a4a55;transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--hue);outline-offset:3px}
+.btn.rec{background:var(--raw);border-color:var(--raw);color:#fff}
+.btn.rec:hover{background:#ff5d53}
+.btn .dot{width:10px;height:10px;border-radius:50%;background:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--card2);color:var(--soft);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;font-style:normal}
+.pill.soon{color:var(--pic)}
+.pill.test{color:var(--mon)}
+.pill.dev{color:var(--hue)}
+.c-raw{--accent:var(--raw)}
+.c-hue{--accent:var(--hue)}
+.c-mon{--accent:var(--mon)}
+.c-pic{--accent:var(--pic)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:12px var(--gut);max-width:calc(var(--wrap) + 2 * var(--gut))}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px/1 var(--display);letter-spacing:-.01em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--soft);font-size:15px;font-weight:500}
+.nav a:hover,.nav a[aria-current]{color:var(--ink);background:var(--card)}
+.lang{font:600 14px/1 var(--text);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.menu{display:none;margin-left:auto;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+@media (max-width:860px){.menu{display:block}.nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px var(--gut) 16px}.nav.open{display:flex}.nav a{padding:14px 12px;font-size:17px}}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:56px var(--gut) 40px;background:var(--bg)}
+.foot .wrap{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
+.foot h4{font:600 14px/1.3 var(--text);color:var(--dim);margin:0 0 12px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{text-decoration:none;color:var(--soft);overflow-wrap:anywhere}
+.foot a:hover{color:var(--ink)}
+.foot .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.famrow{display:flex;gap:10px;margin-top:18px}
+.famrow img{width:36px;height:36px;border-radius:9px}
+@media (max-width:760px){.foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child{grid-column:1/-1}}

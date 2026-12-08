@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ T('Chính sách hoàn tiền · CineApps', 'Refund policy · CineApps') }}{% endblock %}
+{% block desc %}{{ T('Cách yêu cầu hoàn tiền cho giao dịch mua Pro trong CineRAW và CineHue.', 'How to request a refund for a Pro purchase in CineRAW and CineHue.') }}{% endblock %}
+{% block search %}{{ T('Trang chính sách hoàn tiền của CineApps cho gói Pro mua trong ứng dụng CineRAW và CineHue trên Google Play: ba bước theo thời gian, cách gửi yêu cầu qua email. Trang văn bản nền tối.', 'CineApps refund policy for Pro in-app purchases in CineRAW and CineHue on Google Play: three steps by time since purchase and how to ask by email. A dark text page.') }}{% endblock %}
+{% block content %}
+<style>
+.doc{max-width:780px;margin-inline:auto}
+.doc h1{font-size:clamp(36px,5vw,56px)}
+.doc .eff{color:var(--dim);margin-top:12px}
+.steps{display:grid;gap:16px;margin:40px 0}
+.step{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step .when{font:700 20px/1.2 var(--display)}
+.step .when small{display:block;font:500 13.5px/1.3 var(--text);color:var(--dim);margin-top:6px}
+.step h2{font-size:20px;margin-bottom:8px;letter-spacing:-.01em}
+.step p{color:var(--soft)}
+.step.s1 .when{color:var(--mon)}
+.step.s2 .when{color:var(--pic)}
+.step.s3 .when{color:var(--hue)}
+.doc h2.sec{font-size:26px;margin:44px 0 14px}
+.doc ul{color:var(--soft);display:grid;gap:8px;padding-left:20px}
+.doc p.body{color:var(--soft);margin-top:12px}
+@media (max-width:560px){.step{grid-template-columns:1fr;gap:8px}}
+</style>
+<section class="band">
+<div class="doc">
+<h1>{{ T('Chính sách hoàn tiền', 'Refund policy') }}</h1>
+<p class="eff">{{ T('Có hiệu lực từ ngày 08/12/2026. Áp dụng cho gói Pro mua trong CineRAW và CineHue qua Google Play.', 'Effective 8 December 2026. Applies to Pro purchased in CineRAW and CineHue through Google Play.') }}</p>
+<div class="steps">
+<div class="step s1"><div class="when">{{ T('48 giờ đầu', 'First 48 hours') }}<small>{{ T('kể từ lúc mua', 'after purchase') }}</small></div><div><h2>{{ T('Yêu cầu thẳng trên Google Play', 'Ask Google Play directly') }}</h2><p>{{ T('Mở Google Play, vào lịch sử mua hàng của tài khoản và chọn yêu cầu hoàn tiền cho đơn CineRAW Pro hoặc CineHue Pro. Google xử lý yêu cầu này.', 'Open Google Play, go to your account’s order history and request a refund for the CineRAW Pro or CineHue Pro order. Google handles this request.') }} <a href="https://support.google.com/googleplay/answer/15574908">{{ T('Hướng dẫn của Google', 'Google’s guide') }}</a></p></div></div>
+<div class="step s2"><div class="when">{{ T('Đến 14 ngày', 'Up to 14 days') }}<small>{{ T('kể từ ngày mua', 'from the purchase date') }}</small></div><div><h2>{{ T('Gửi email cho CineApps', 'Email CineApps') }}</h2><p>{{ T('Nếu Pro không hoạt động trên máy của bạn, hoặc bạn bị trừ tiền hai lần cho cùng một gói, gửi email và chúng tôi hoàn tiền qua Google Play.', 'If Pro does not work on your phone, or you were charged twice for the same purchase, email us and we will refund it through Google Play.') }}</p></div></div>
+<div class="step s3"><div class="when">{{ T('Sau 14 ngày', 'After 14 days') }}<small>{{ T('từng trường hợp', 'case by case') }}</small></div><div><h2>{{ T('Vẫn cứ viết cho chúng tôi', 'Write to us anyway') }}</h2><p>{{ T('Chúng tôi xem từng trường hợp, nhất là khi một bản cập nhật làm tính năng Pro ngừng hoạt động trên máy của bạn.', 'We look at each case, especially when an update stops a Pro feature from working on your phone.') }}</p></div></div>
+</div>
+<h2 class="sec">{{ T('Cách gửi yêu cầu', 'How to ask') }}</h2>
+<p class="body">{{ T('Gửi email tới', 'Email') }} <a href="mailto:cineapps.studio@gmail.com">cineapps.studio@gmail.com</a> {{ T('kèm:', 'with:') }}</p>
+<ul>
+<li>{{ T('Mã đơn hàng Google Play (bắt đầu bằng GPA.), có trong email biên nhận của Google', 'The Google Play order number (it starts with GPA.), found in Google’s receipt email') }}</li>
+<li>{{ T('Tên app và đời máy, phiên bản Android', 'The app name, your phone model and Android version') }}</li>
+<li>{{ T('Mô tả ngắn: tính năng nào không hoạt động, hoặc lần bị trừ tiền nào bị trùng', 'A short description: which feature does not work, or which charge was duplicated') }}</li>
+</ul>
+<h2 class="sec">{{ T('Sau khi hoàn tiền', 'After a refund') }}</h2>
+<p class="body">{{ T('Pro trên tài khoản Google đó sẽ tự khoá lại ở lần app kiểm tra giao dịch tiếp theo. Bản miễn phí vẫn dùng bình thường, dự án và video của bạn không bị ảnh hưởng.', 'Pro on that Google account locks again the next time the app checks purchases. The free version keeps working, and your projects and videos are untouched.') }}</p>
+<h2 class="sec">{{ T('Quyền của bạn theo luật', 'Your legal rights') }}</h2>
+<p class="body">{{ T('Chính sách này không làm giảm quyền của bạn theo luật bảo vệ người tiêu dùng nơi bạn sống. Khi chính sách thay đổi, chúng tôi cập nhật trang này và ngày hiệu lực.', 'This policy does not reduce your rights under the consumer protection law where you live. If it changes, we update this page and its effective date.') }}</p>
+</div>
+</section>
+{% endblock %}

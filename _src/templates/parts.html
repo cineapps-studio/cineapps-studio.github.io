@@ -1,0 +1,139 @@
+{# Reusable illustrations. Each is drawn from the one scene in scene_defs(). #}
+
+{% macro viewfinder(lang) %}
+<style>
+.vf-wrap{max-width:1400px;margin-inline:auto;padding-inline:var(--gut)}
+.vf{position:relative;aspect-ratio:2.39/1;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff14,0 30px 80px -30px #ff6a4d55}
+.vf .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;inset:0;pointer-events:none;font:600 clamp(10px,1.15vw,15px)/1 var(--display);color:#fff;text-shadow:0 1px 2px #0008;letter-spacing:.02em}
+.hud>*{position:absolute}
+.hud .tl{left:3%;top:6%;display:flex;gap:.8em;align-items:center}
+.hud .tr{right:3%;top:6%;text-align:right}
+.hud .bl{left:3%;bottom:6%;display:flex;gap:1.2em;flex-wrap:wrap}
+.hud .rec{display:inline-flex;align-items:center;gap:.45em;background:#ff3b30;padding:.35em .6em;border-radius:.35em}
+.hud .rec i{width:.6em;height:.6em;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.hud .tc{font-variant-numeric:tabular-nums;background:#0007;padding:.35em .6em;border-radius:.35em}
+.hud .corner{width:4%;aspect-ratio:1;border:2px solid #fffc}
+.hud .c1{left:9%;top:19%;border-right:0;border-bottom:0}
+.hud .c2{right:9%;top:19%;border-left:0;border-bottom:0}
+.hud .c3{left:9%;bottom:19%;border-right:0;border-top:0}
+.hud .c4{right:9%;bottom:19%;border-left:0;border-top:0}
+.hud .wf{right:3%;bottom:6%;width:17%;aspect-ratio:2/1;background:#000a;border-radius:.4em;padding:.3em;display:block}
+.hud .wf svg{width:100%;height:100%;display:block}
+.hud .legend{left:50%;top:6%;transform:translateX(-50%);display:none;height:.9em;width:28%;border-radius:.2em;background:linear-gradient(90deg,#801fc7 0 10%,#1f5cf2 10% 20%,#383838 20% 30%,#525252 30% 40%,#38cc57 40% 50%,#808080 50% 60%,#f58ca8 60% 70%,#a8a8a8 70% 80%,#ffdb1a 80% 90%,#ff2424 90%)}
+.vf[data-mode=false] .legend{display:block}
+.modes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.modes button{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--soft);font:600 15px/1 var(--text);cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--ink);color:#0A0A0C;border-color:var(--ink)}
+.modes .cap{margin-left:auto;color:var(--dim);font-size:14px}
+@media (max-width:600px){.vf{aspect-ratio:16/10}.hud .wf{width:30%}.hud .bl{gap:.7em}.modes .cap{margin-left:0;width:100%}}
+</style>
+<div class="vf-wrap">
+<div class="vf" id="vf" data-mode="709">
+{{ scene(label=T('Minh hoạ khung ngắm CineRAW: hoàng hôn bên sông, một người cầm điện thoại trên gimbal quay thành phố', 'Illustrated CineRAW viewfinder: dusk by a river, a person filming the skyline with a phone on a gimbal')) }}
+<div class="hud" aria-hidden="true">
+<div class="tl"><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span></div>
+<div class="tr"><div>DCI 4K · 24p</div><div id="vfmode" style="margin-top:.5em;opacity:.85">10-bit Log · LUT 709</div></div>
+<div class="legend"></div>
+<span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+<div class="bl"><span>ISO 400</span><span>180° 1/48</span><span>5600K</span><span>AF-C</span></div>
+<div class="wf">{{ waveform() }}</div>
+</div>
+</div>
+<div class="modes" role="group" aria-label="{{ T('Chế độ xem', 'View mode') }}">
+<button type="button" data-mode="log" aria-pressed="false">Log</button>
+<button type="button" data-mode="709" aria-pressed="true">LUT Rec.709</button>
+<button type="button" data-mode="false" aria-pressed="false">False color</button>
+<button type="button" data-mode="peak" aria-pressed="false">Focus peaking</button>
+<span class="cap">{{ T('Hình minh hoạ. Bấm để đổi cách CineRAW hiển thị khi quay.', 'Illustration. Tap to switch how CineRAW shows the picture while recording.') }}</span>
+</div>
+</div>
+{% endmacro %}
+
+{% macro compare(lang) %}
+<style>
+.cmp{position:relative;aspect-ratio:2.39/1;border-radius:18px;overflow:hidden;background:#000;--x:50%;box-shadow:0 0 0 1px #ffffff14}
+.cmp .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cmp .log{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .log .sg{filter:url(#fLog)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:700 16px/1 var(--display);pointer-events:none;box-shadow:0 4px 18px #0006}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lab{position:absolute;top:14px;font:600 13.5px/1 var(--text);background:#000a;color:#fff;padding:7px 11px;border-radius:8px;pointer-events:none}
+.cmp .lab.l{left:14px}
+.cmp .lab.r{right:14px}
+@media (max-width:600px){.cmp{aspect-ratio:16/10}}
+</style>
+<div class="cmp" id="cmp">
+{{ scene() }}
+{{ scene(cls='scene log') }}
+<span class="lab l">{{ T('Trước: clip Log', 'Before: Log clip') }}</span>
+<span class="lab r">{{ T('Sau: đã chỉnh màu', 'After: graded') }}</span>
+<span class="bar"></span><span class="knob" aria-hidden="true">⇆</span>
+<input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="{{ T('Kéo để so sánh trước và sau khi chỉnh màu', 'Drag to compare before and after grading') }}">
+</div>
+{% endmacro %}
+
+{% macro monitor(lang) %}
+<style>
+.tab{position:relative;background:#0d0d10;border-radius:28px;padding:18px;box-shadow:0 0 0 1px #ffffff17,0 30px 70px -30px #30d15840}
+.tab .scr{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+.tab .tally{position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 4px #ff3b30;pointer-events:none}
+.tab .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tab .mask{position:absolute;left:0;right:0;height:12.8%;background:#000c}
+.tab .mask.t{top:0}
+.tab .mask.b{bottom:0}
+.tab .zeb{position:absolute;left:69.8%;top:41%;width:12%;aspect-ratio:1;border-radius:50%;background:repeating-linear-gradient(45deg,#fff 0 3px,transparent 3px 8px);opacity:.75;mix-blend-mode:difference}
+.tab .info{position:absolute;left:2%;top:16%;font:600 clamp(9px,1vw,12px)/1.3 var(--display);color:#fff;background:#0009;padding:4px 8px;border-radius:6px}
+.tab .vs{position:absolute;right:2%;bottom:16%;width:13%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff55;background:radial-gradient(circle at 58% 62%,#ffb06a 0 7%,transparent 18%),radial-gradient(circle,#0008 0 70%,transparent 71%)}
+.tab .tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tab .tools span{font:600 12.5px/1 var(--text);padding:8px 10px;border-radius:8px;background:#1f1f26;color:var(--dim)}
+.tab .tools span.on{background:#30d15826;color:#7dffa0}
+</style>
+<div class="tab" role="img" aria-label="{{ T('Minh hoạ CineMonitor trên máy tính bảng: khung 2.39, zebra ở vùng cháy sáng, vectorscope và viền đỏ báo đang quay', 'Illustrated CineMonitor on a tablet: 2.39 frame lines, zebra on the bright sun, vectorscope and a red recording tally') }}">
+<div class="scr">
+{{ scene() }}
+<span class="mask t"></span><span class="mask b"></span>
+<span class="zeb"></span>
+<span class="info">HDMI · 1080p 25<br>LUT S-Log3 → 709</span>
+<span class="vs"></span>
+<span class="tally"></span>
+</div>
+<div class="tools" aria-hidden="true"><span class="on">LUT</span><span>False color</span><span class="on">Zebra 95%</span><span>Peaking</span><span class="on">Vectorscope</span><span class="on">2.39:1</span><span>Desqueeze</span></div>
+</div>
+{% endmacro %}
+
+{% macro darkroom(lang) %}
+<style>
+.dr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.ph{background:#0d0d10;border-radius:38px;padding:12px;max-width:340px;margin-inline:auto;width:100%;box-shadow:0 0 0 1px #ffffff17,0 30px 70px -30px #ffb02040}
+.ph .shot{position:relative;aspect-ratio:4/5;border-radius:28px 28px 8px 8px;overflow:hidden}
+.ph .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ph .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 10px 6px;font:600 13px/1 var(--text);color:var(--soft)}
+.ph .bar b{color:var(--pic);font-weight:600}
+.knobs{display:grid;gap:16px}
+.knob{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+.knob output{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.knob input{width:100%;accent-color:var(--pic);height:28px}
+.dr .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.dr .acts button{min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px/1 var(--text);cursor:pointer}
+@media (max-width:760px){.dr{grid-template-columns:1fr}}
+</style>
+<div class="dr">
+<div class="ph">
+<div class="shot">{{ scene(viewbox='600 60 340 425', label=T('Minh hoạ ảnh đang chỉnh trong CinePicture', 'Illustrated photo being edited in CinePicture')) }}</div>
+<div class="bar"><span>DNG · 16-bit</span><b>{{ T('Xuất LUT .cube', 'Export .cube LUT') }}</b></div>
+</div>
+<div>
+<div class="knobs" id="knobs">
+<label class="knob"><span>{{ T('Phơi sáng', 'Exposure') }}</span><input type="range" id="kExp" min="-100" max="100" value="0"><output for="kExp">0</output></label>
+<label class="knob"><span>{{ T('Tương phản', 'Contrast') }}</span><input type="range" id="kCon" min="-100" max="100" value="0"><output for="kCon">0</output></label>
+<label class="knob"><span>{{ T('Nhiệt độ', 'Temperature') }}</span><input type="range" id="kTmp" min="-100" max="100" value="0"><output for="kTmp">0</output></label>
+<label class="knob"><span>{{ T('Bão hoà', 'Saturation') }}</span><input type="range" id="kSat" min="-100" max="100" value="0"><output for="kSat">0</output></label>
+</div>
+<div class="acts"><button type="button" id="kReset">{{ T('Đặt lại', 'Reset') }}</button><button type="button" id="kLook">{{ T('Thử look xanh–cam', 'Try a teal–orange look') }}</button></div>
+<p class="muted" style="font-size:14px;margin-top:12px">{{ T('Hình minh hoạ, chạy ngay trên trang này. Trong app còn hàng chục công cụ khác.', 'Illustration, running right on this page. The app has dozens more tools.') }}</p>
+</div>
+</div>
+{% endmacro %}
