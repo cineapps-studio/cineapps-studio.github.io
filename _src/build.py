@@ -13,7 +13,7 @@ from markupsafe import Markup, escape
 
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
-SITE_URL = "https://cineapps.github.io/"
+SITE_URL = "https://cineapps-studio.github.io/"
 
 FONT_FILES = [
     ("Be Vietnam Pro", "be-vietnam-pro", w) for w in (400, 500, 600, 700, 800)
