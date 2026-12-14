@@ -98,10 +98,10 @@
 <p class="intro">CineHue đưa quy trình chỉnh màu của phòng hậu kỳ lên điện thoại: dựng màu từng lớp bằng node, áp LUT, so sánh trước và sau, rồi xuất MP4 ngay trên máy. Video được xử lý hoàn toàn trên máy bạn.</p>
 <h2 id="h-feat" style="margin-top:56px">Tính năng</h2>
 <div class="groups">
-<div class="grp"><h3>Chỉnh màu</h3><ul><li>Chỉnh theo node: mỗi bước một node, bật tắt và sắp xếp tự do</li><li>Bánh xe màu Shadows, Midtones, Highlights</li><li>Đường cong Luma và RGB; HSL cho 8 vùng màu</li><li>LUT chuyển S-Log3, LogC3, LogC4, V-Log, F-Log2, DaVinci Intermediate sang Rec.709; nhập LUT .cube riêng</li><li>Hiệu ứng film: hạt phim, halation, vignette và các look có sẵn</li><li>Mặt nạ theo độ sâu và theo khuôn mặt, xử lý bằng AI ngay trên máy</li></ul></div>
-<div class="grp"><h3>Đo và so sánh</h3><ul><li>Waveform và Histogram</li><li>Vectorscope và Parade (Pro)</li><li>Xem chia đôi trước và sau</li></ul></div>
-<div class="grp"><h3>Dựng phim</h3><ul><li>Timeline nhiều track video và audio: cắt, tách, kéo thả</li><li>Keyframe chuyển động có ease in/out và motion blur</li><li>Chữ có hiệu ứng</li><li>Chống rung ngay trên máy: Mượt hoặc Khoá máy</li><li>Adjustment layer áp một màu cho nhiều clip</li></ul></div>
-<div class="grp"><h3>Xuất</h3><ul><li>MP4 H.264 hoặc H.265, lưu vào thư viện máy</li><li>Khung dự án 16:9, 9:16, 1:1, 4:5</li></ul></div>
+<div class="grp"><h3>Chỉnh màu</h3><ul><li>Chỉnh theo node: mỗi bước một node, bật tắt và sắp xếp tự do</li><li>Bánh xe màu Shadows, Midtones, Highlights và Global; đường cong tương phản, điểm trắng / đen</li><li>Xử lý màu 16-bit giữa các node, LUT và đường cong 16-bit, có dither chống sọc</li><li>Đường cong Luma và RGB; HSL cho 8 vùng màu</li><li>Qualifier HSL chọn vùng màu, làm mịn mặt nạ, xem vùng chọn tô đỏ</li><li>LUT chuyển S-Log3, LogC3, LogC4, V-Log, F-Log2, DaVinci Intermediate sang Rec.709; nhập LUT .cube riêng</li><li>18 node hiệu ứng: Halation, Film Grain, Mist, Glow, Lens Flare, Light Rays, Blur, Radial Blur, Chromatic Aberration, Sharpen, Deflicker, Color Space Transform…</li><li>Giảm nhiễu video</li><li>Mặt nạ theo khuôn mặt, xử lý bằng AI ngay trên máy</li></ul></div>
+<div class="grp"><h3>Đo và so sánh</h3><ul><li>Waveform và Histogram</li><li>Vectorscope và Parade (Pro)</li><li>Xem chia đôi trước và sau; phóng to khung hình 10–800%</li></ul></div>
+<div class="grp"><h3>Dựng phim</h3><ul><li>Timeline nhiều track video và audio: cắt, tách, kéo thả, đường gióng bắt dính</li><li>Chuyển cảnh: Cross Dissolve, Blur Dissolve, Dip to Black / White / Color, Push, Slide, Wipe</li><li>Keyframe chuyển động có ease in/out và motion blur</li><li>Chữ có hiệu ứng</li><li>Chống rung ngay trên máy: Mượt hoặc Khoá máy</li><li>Adjustment layer áp một màu cho nhiều clip</li></ul></div>
+<div class="grp"><h3>Xuất</h3><ul><li>MP4 H.264 hoặc H.265, lưu vào thư viện máy</li><li>Khung dự án 16:9, 9:16, 1:1, 4:5, 4:3, 3:4</li><li>Giao diện tiếng Anh và tiếng Việt</li></ul></div>
 </div>
 </div>
 </section>
@@ -120,7 +120,7 @@
 <div class="wrap specs">
 <div>
 <h2 id="h-spec">Thông số</h2>
-<p class="callout">Mặt nạ độ sâu cần tải một tệp mô hình AI ở lần dùng đầu tiên. Sau đó mọi thứ chạy không cần mạng.</p>
+<p class="callout">Video 4K nặng sẽ được tạo bản proxy chạy nền để xem mượt; video xuất ra vẫn dùng file gốc.</p>
 </div>
 <table class="spec">
 <tbody>
@@ -128,7 +128,7 @@
 <tr><th scope="row">LUT có sẵn</th><td>S-Log3 · LogC3 · LogC4 · V-Log · F-Log2 · DaVinci Intermediate → Rec.709</td></tr>
 <tr><th scope="row">Scope</th><td>Waveform · Histogram · Vectorscope · Parade</td></tr>
 <tr><th scope="row">Xuất</th><td>MP4 H.264 / H.265, đến 4K</td></tr>
-<tr><th scope="row">Mạng và tài khoản</th><td>Không cần tài khoản; chỉ tải mô hình AI độ sâu một lần</td></tr>
+<tr><th scope="row">Mạng và tài khoản</th><td>Không dùng mạng, không cần tài khoản</td></tr>
 </tbody>
 </table>
 </div>
@@ -148,9 +148,9 @@
 <div class="wrap">
 <h2 id="h-price">Miễn phí, hoặc Pro mua một lần</h2>
 <div class="pbox">
-<div class="tier"><span class="muted">CineHue Pro</span><div class="amt">69.000đ</div><p class="muted">Mua một lần trong app, không gia hạn. Giá dự kiến tại Việt Nam khi ra mắt.</p><a href="../../refund/index.html" style="font-weight:600">Chính sách hoàn tiền</a></div>
-<div class="tier"><h3>Miễn phí</h3><ul><li>Timeline đầy đủ, chỉnh màu cơ bản</li><li>Tối đa 3 node mỗi clip</li><li>Waveform và Histogram</li><li>Xuất sạch, không watermark, đến 1080p 8-bit</li></ul></div>
-<div class="tier pro"><h3>Pro</h3><ul><li>Node không giới hạn và node hiệu ứng</li><li>Mặt nạ AI, Vectorscope và Parade</li><li>LUT .cube và DCTL riêng</li><li>Chống rung, keyframe chuyển động</li><li>Xuất 4K và 10-bit</li></ul></div>
+<div class="tier"><span class="muted">CineHue Pro</span><div class="amt">149.000đ</div><p class="muted">Mua một lần trong app, không gia hạn. Giá dự kiến tại Việt Nam khi ra mắt.</p><a href="../../refund/index.html" style="font-weight:600">Chính sách hoàn tiền</a></div>
+<div class="tier"><h3>Miễn phí</h3><ul><li>Timeline đầy đủ, chuyển cảnh, chữ</li><li>Tối đa 3 node chỉnh màu mỗi clip</li><li>Waveform và Histogram</li><li>Xuất sạch, không watermark, đến 1080p 8-bit, 20 Mbps</li></ul></div>
+<div class="tier pro"><h3>Pro</h3><ul><li>Node không giới hạn và 18 node hiệu ứng</li><li>Mặt nạ AI theo khuôn mặt, Vectorscope và Parade</li><li>LUT .cube và DCTL riêng</li><li>Chống rung, keyframe chuyển động</li><li>Xuất 4K, 10-bit, bitrate cao</li><li>Mua một lần, không gia hạn</li></ul></div>
 </div>
 </div>
 </section>
@@ -210,6 +210,7 @@
 <li><a href="../../index.html#crew">CineApps Crew</a></li>
 <li><a href="https://www.facebook.com/groups/1384371320349853" target="_blank" rel="noopener">Nhóm Facebook</a></li>
 <li><a href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener">Trang Facebook</a></li>
+<li><a href="https://www.youtube.com/@cineapps.vn" target="_blank" rel="noopener">YouTube</a></li>
 <li class="muted">Discord: sắp mở</li>
 <li class="muted">#CineAppsCrew</li>
 </ul>
