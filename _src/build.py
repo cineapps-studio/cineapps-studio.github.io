@@ -213,6 +213,7 @@ def main():
     env.globals.update(T=T, u=u, ua=ua, scene=scene, scene_defs=scene_defs, waveform=waveform)
     from apps import APPS  # noqa: E402  (data lives beside this script)
     env.globals["APPS"] = APPS
+    env.globals["VIDEOS"] = ["aBfS3NBPFHE", "k4WjBSEOgw8"]   # YouTube @cineapps.vn, shot and graded with the apps
     from guide import SECTIONS  # noqa: E402
     env.globals["SECTIONS"] = SECTIONS
 

@@ -80,6 +80,12 @@
 </section>
 {% endif %}
 
+{% if a.key in ('raw', 'hue') %}
+<section class="band alt {{ a.cls }}" aria-labelledby="h-vid">
+{{ parts.videos('Video thật làm bằng ' ~ a.name, 'Real footage made with ' ~ a.name) }}
+</section>
+{% endif %}
+
 <style>
 .specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .spec{width:100%;border-collapse:collapse;font-size:16px}
