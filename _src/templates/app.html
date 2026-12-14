@@ -57,6 +57,29 @@
 </div>
 </section>
 
+{% if a.shots %}
+<style>
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.shots figure.wide{grid-column:span 3}
+.shots img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#000;display:block}
+.shots figure:not(.wide) img{border-radius:22px}
+.shots figcaption{color:var(--soft);font-size:15px;line-height:1.5}
+.shots-note{color:var(--dim);font-size:14px;margin-top:6px}
+@media (max-width:820px){.shots{grid-template-columns:1fr 1fr}.shots figure.wide{grid-column:span 2}}
+@media (max-width:520px){.shots{grid-template-columns:1fr}.shots figure.wide{grid-column:span 1}}
+</style>
+<section class="band {{ a.cls }}" aria-labelledby="h-shots">
+<div class="wrap">
+<h2 id="h-shots">{{ T('Ảnh thật từ app', 'Real screenshots') }}</h2>
+<p class="shots-note">{{ T(a.shots_note[0], a.shots_note[1]) }}</p>
+<div class="shots">
+{% for sh in a.shots %}<figure class="{{ 'wide' if sh.wide else '' }}"><img src="{{ rel }}assets/shots/{{ sh.file }}" width="{{ sh.w }}" height="{{ sh.h }}" loading="lazy" decoding="async" alt="{{ T(sh.alt[0], sh.alt[1]) }}"><figcaption>{{ T(sh.cap[0], sh.cap[1]) }}</figcaption></figure>
+{% endfor %}</div>
+</div>
+</section>
+{% endif %}
+
 <style>
 .specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .spec{width:100%;border-collapse:collapse;font-size:16px}

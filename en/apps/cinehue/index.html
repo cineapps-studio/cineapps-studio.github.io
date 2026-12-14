@@ -107,6 +107,31 @@
 </section>
 
 <style>
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.shots figure.wide{grid-column:span 3}
+.shots img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#000;display:block}
+.shots figure:not(.wide) img{border-radius:22px}
+.shots figcaption{color:var(--soft);font-size:15px;line-height:1.5}
+.shots-note{color:var(--dim);font-size:14px;margin-top:6px}
+@media (max-width:820px){.shots{grid-template-columns:1fr 1fr}.shots figure.wide{grid-column:span 2}}
+@media (max-width:520px){.shots{grid-template-columns:1fr}.shots figure.wide{grid-column:span 1}}
+</style>
+<section class="band c-hue" aria-labelledby="h-shots">
+<div class="wrap">
+<h2 id="h-shots">Real screenshots</h2>
+<p class="shots-note">CineHue screenshots on a Sony Xperia 1 II, only the status bar cropped. Taken by the developer.</p>
+<div class="shots">
+<figure class="wide"><img src="../../../assets/shots/cinehue-lut-node-wide.webp" width="1600" height="685" loading="lazy" decoding="async" alt="CineHue landscape screenshot: graded pink bougainvillea on the left, node chain and qualifier panel on the right"><figcaption>The Color page in landscape: grading nodes, Vignette, Radial Blur and a LUT node; on the left, the graded clip.</figcaption></figure>
+<figure class=""><img src="../../../assets/shots/cinehue-fx-mist.webp" width="640" height="1426" loading="lazy" decoding="async" alt="CineHue screenshot: backlit lantana flowers and the Mist / Diffusion effect panel with a Strength slider"><figcaption>Halation, Mist / Diffusion and Light Rays effect nodes.</figcaption></figure>
+<figure class=""><img src="../../../assets/shots/cinehue-qualifier.webp" width="640" height="1426" loading="lazy" decoding="async" alt="CineHue screenshot: pink bougainvillea and the qualifier panel with H, S, L sliders and Invert mask"><figcaption>HSL qualifier: picking just the pink of the flowers to adjust it on its own.</figcaption></figure>
+<figure class=""><img src="../../../assets/shots/cinehue-primaries.webp" width="640" height="1426" loading="lazy" decoding="async" alt="CineHue screenshot: bougainvillea by a fence and the Primaries panel with temperature, tint and exposure"><figcaption>Primaries: white balance, exposure and tone for each node.</figcaption></figure>
+<figure class="wide"><img src="../../../assets/shots/cinehue-qualifier-wide.webp" width="1600" height="685" loading="lazy" decoding="async" alt="CineHue landscape screenshot: close-up of pink bougainvillea, two timeline clips and the qualifier panel"><figcaption>Two clips on the timeline, each with its own node chain; results update as you drag.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<style>
 .specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .spec{width:100%;border-collapse:collapse;font-size:16px}
 .spec th,.spec td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
