@@ -49,7 +49,7 @@
 </div>
 <div>
 <h4>{{ T('Ứng dụng', 'Apps') }}</h4>
-<ul>{% for k in ['raw','mon','hue','pic'] %}<li><a href="{{ u('apps/' ~ APPS[k].slug ~ '/index.html') }}">{{ APPS[k].name }}</a></li>{% endfor %}</ul>
+<ul>{% for k in ['raw','mon','hue','pic'] %}<li><a href="{{ u('apps/' ~ APPS[k].slug ~ '/index.html') }}">{{ APPS[k].name }}</a></li>{% endfor %}<li><a href="{{ ua('cinehue-pc/index.html') }}" hreflang="vi">CineHue PC</a></li></ul>
 </div>
 <div>
 <h4>{{ T('Hỗ trợ', 'Support') }}</h4>

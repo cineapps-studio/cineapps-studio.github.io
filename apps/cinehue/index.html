@@ -56,29 +56,37 @@
 <div class="side">
 <span class="pill test"><i></i>Sắp thử nghiệm kín</span>
 <a class="btn rec" href="../../index.html#crew"><span class="dot"></span>Đăng ký thử sớm</a>
-</div>
+<a class="btn" href="../../cinehue-pc/index.html" hreflang="vi">CineHue PC cho Windows</a></div>
 </div>
 <div class="pic-box"><style>
-.cmp{position:relative;aspect-ratio:2.39/1;border-radius:18px;overflow:hidden;background:#000;--x:50%;box-shadow:0 0 0 1px #ffffff14}
-.cmp .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cmp{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;--x:50%;box-shadow:0 0 0 1px #ffffff14}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cmp .log{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.cmp .log .sg{filter:url(#fLog)}
 .cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
-.cmp .knob{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:700 16px/1 var(--display);pointer-events:none;box-shadow:0 4px 18px #0006}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .knob{grid-template-columns:auto;gap:0;position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;color:#000;display:grid;place-content:center;place-items:center;font:700 16px/1 var(--display);pointer-events:none;box-shadow:0 4px 18px #0006}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.cmp:has(input:focus-visible){outline:3px solid var(--hue);outline-offset:3px}
 .cmp .lab{position:absolute;top:14px;font:600 13.5px/1 var(--text);background:#000a;color:#fff;padding:7px 11px;border-radius:8px;pointer-events:none}
 .cmp .lab.l{left:14px}
 .cmp .lab.r{right:14px}
-@media (max-width:600px){.cmp{aspect-ratio:16/10}}
+.cmpt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.cmpt button{padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);color:var(--ink);font:600 14px/1.3 var(--text);cursor:pointer;text-align:left}
+.cmpt img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.cmpt span{display:block;padding:9px 12px}
+.cmpt button[aria-pressed=true]{border-color:var(--hue)}
+.cmpn{color:var(--dim);font-size:14px;margin-top:12px}
+@media (max-width:600px){.cmpt{grid-template-columns:1fr 1fr}}
 </style>
 <div class="cmp" id="cmp">
-<svg class="scene" viewBox="0 0 1200 502" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="sg"><use href="#scn" width="1200" height="502"/></g></svg>
-<svg class="scene log" viewBox="0 0 1200 502" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="sg"><use href="#scn" width="1200" height="502"/></g></svg>
-<span class="lab l">Trước: clip Log</span>
+<img id="cmpDone" src="../../assets/shots/slog3-2-done.webp" width="1280" height="720" decoding="async" alt="Cảnh quay buổi sáng ở Sài Gòn, đã chỉnh màu tông ấm">
+<img id="cmpLog" class="log" src="../../assets/shots/slog3-2-log.webp" width="1280" height="720" decoding="async" alt="Cùng cảnh đó, clip S-Log3 gốc">
+<span class="lab l">Trước: S-Log3</span>
 <span class="lab r">Sau: đã chỉnh màu</span>
 <span class="bar"></span><span class="knob" aria-hidden="true">⇆</span>
 <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="Kéo để so sánh trước và sau khi chỉnh màu">
 </div>
+<div class="cmpt" id="cmpTabs"><button type="button" aria-pressed="true" data-log="../../assets/shots/slog3-2-log.webp" data-done="../../assets/shots/slog3-2-done.webp"><img src="../../assets/shots/slog3-2-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Trên cầu</span></button><button type="button" aria-pressed="false" data-log="../../assets/shots/slog3-1-log.webp" data-done="../../assets/shots/slog3-1-done.webp"><img src="../../assets/shots/slog3-1-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Dòng kênh</span></button><button type="button" aria-pressed="false" data-log="../../assets/shots/slog3-3-log.webp" data-done="../../assets/shots/slog3-3-done.webp"><img src="../../assets/shots/slog3-3-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Công viên</span></button><button type="button" aria-pressed="false" data-log="../../assets/shots/slog3-4-log.webp" data-done="../../assets/shots/slog3-4-done.webp"><img src="../../assets/shots/slog3-4-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Khu phố</span></button></div>
+<p class="cmpn">Clip S-Log3 của CineApps, đã khử nhiễu. Bản chỉnh làm riêng cho trang web: chỉnh trong Log, chuyển sang Rec.709 ở bước cuối bằng công thức của CineHue.</p>
 </div>
 </section>
 
@@ -237,7 +245,7 @@
 </div>
 <div>
 <h4>Ứng dụng</h4>
-<ul><li><a href="../../apps/cineraw/index.html">CineRAW</a></li><li><a href="../../apps/cinemonitor/index.html">CineMonitor</a></li><li><a href="../../apps/cinehue/index.html">CineHue</a></li><li><a href="../../apps/cinepicture/index.html">CinePicture</a></li></ul>
+<ul><li><a href="../../apps/cineraw/index.html">CineRAW</a></li><li><a href="../../apps/cinemonitor/index.html">CineMonitor</a></li><li><a href="../../apps/cinehue/index.html">CineHue</a></li><li><a href="../../apps/cinepicture/index.html">CinePicture</a></li><li><a href="../../cinehue-pc/index.html" hreflang="vi">CineHue PC</a></li></ul>
 </div>
 <div>
 <h4>Hỗ trợ</h4>

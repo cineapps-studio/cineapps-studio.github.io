@@ -50,6 +50,11 @@
     const upd = () => cmp.style.setProperty('--x', cr.value + '%');
     cr.addEventListener('input', upd);
     upd();
+    $$('#cmpTabs button').forEach((b, i, all) => b.addEventListener('click', () => {
+      $('#cmpLog').src = b.dataset.log;
+      $('#cmpDone').src = b.dataset.done;
+      all.forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+    }));
   }
 
   // darkroom sliders

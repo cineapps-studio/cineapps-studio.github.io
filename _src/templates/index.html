@@ -115,6 +115,25 @@
 </section>
 
 <style>
+.pcp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 64px;align-items:center}
+.pcp .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.pcp img.scr{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.pcp figure{margin:0}.pcp figcaption{color:var(--dim);font-size:14px;margin-top:10px}
+@media (max-width:900px){.pcp{grid-template-columns:1fr}}
+</style>
+<section class="band c-hue" id="cinehue-pc" aria-labelledby="h-pc">
+<div class="wrap pcp">
+<div class="txt">
+<div class="app"><img src="{{ ua('assets/img/cinehue-icon.svg') }}" alt="" width="44" height="44">CineHue PC</div>
+<h2 id="h-pc">{{ T('CineHue sắp có bản cho Windows', 'CineHue is coming to Windows') }}</h2>
+<p class="lead" style="margin-top:16px">{{ T('Mở tiếp dự án từ điện thoại trên màn hình lớn, chỉnh màu bằng node, dựng phim và mở thẳng ảnh RAW. Sắp mở bán.', 'Carry on with your phone project on a big screen: node grading, editing and camera RAW photos. On sale soon.') }}</p>
+<div class="cta"><a class="btn" href="{{ ua('cinehue-pc/index.html') }}" hreflang="vi">{{ T('Xem CineHue PC', 'See CineHue PC (in Vietnamese)') }}</a></div>
+</div>
+<figure><a href="{{ ua('cinehue-pc/index.html') }}" hreflang="vi" aria-label="CineHue PC"><img class="scr" src="{{ ua('assets/shots/cinehue-pc.webp') }}" width="1224" height="874" loading="lazy" decoding="async" alt="{{ T('Minh hoạ trang Color của CineHue PC: khung hình khu phố, sáu node và ba bánh xe màu', 'Illustration of the CineHue PC Color page: a street scene, six nodes and three colour wheels') }}"></a><figcaption>{{ T('Hình minh hoạ giao diện.', 'Interface illustration.') }}</figcaption></figure>
+</div>
+</section>
+
+<style>
 .grade-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:32px}
 .nodes{display:flex;align-items:center;gap:0;margin-top:28px;flex-wrap:wrap;row-gap:14px}
 .node{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;min-width:150px;flex:1}
@@ -135,15 +154,15 @@
 <div class="app"><img src="{{ ua('assets/img/cinehue-icon.svg') }}" alt="" width="44" height="44">CineHue</div>
 <h2 id="h-hue">{{ T('Từ clip Log xám đến màu điện ảnh, trong bốn node', 'From flat Log to a finished look, in four nodes') }}</h2>
 </div>
-<p class="lead">{{ T('Kéo thanh giữa để so sánh. CineHue dựng màu từng lớp như phòng hậu kỳ: chuyển Log sang Rec.709, cân màu, sửa màu da bằng mặt nạ khuôn mặt, rồi phủ look film. Bản xuất không có watermark, kể cả bản miễn phí.', 'Drag the middle bar to compare. CineHue builds a grade in layers like a finishing suite: Log to Rec.709, balance, skin tones through a face mask, then a film look. Exports carry no watermark, even on the free version.') }}</p>
+<p class="lead">{{ T('Kéo thanh giữa để so sánh. CineHue dựng màu từng lớp như phòng hậu kỳ: cân màu, sửa màu da bằng mặt nạ khuôn mặt, phủ look film, rồi chuyển Log sang Rec.709 ở node cuối. Bản xuất không có watermark, kể cả bản miễn phí.', 'Drag the middle bar to compare. CineHue builds a grade in layers like a finishing suite: balance, skin tones through a face mask, a film look, then Log to Rec.709 in the last node. Exports carry no watermark, even on the free version.') }}</p>
 </div>
 {{ parts.compare(lang) }}
 <div class="nodes" aria-label="{{ T('Chuỗi node mẫu', 'Sample node tree') }}">
 <div class="node"><b>Clip</b><span>S-Log3 · 10-bit</span></div><span class="wire"></span>
-<div class="node on"><b>Input LUT</b><span>S-Log3 → Rec.709</span></div><span class="wire"></span>
 <div class="node on"><b>{{ T('Cân màu', 'Balance') }}</b><span>{{ T('Bánh xe màu · đường cong', 'Wheels · curves') }}</span></div><span class="wire"></span>
 <div class="node on"><b>{{ T('Màu da', 'Skin') }}</b><span>{{ T('Mặt nạ khuôn mặt AI', 'AI face mask') }}</span></div><span class="wire"></span>
 <div class="node on"><b>Film look</b><span>{{ T('Halation · hạt · vignette', 'Halation · grain · vignette') }}</span></div><span class="wire"></span>
+<div class="node on"><b>LUT</b><span>S-Log3 → Rec.709</span></div><span class="wire"></span>
 <div class="node"><b>{{ T('Xuất', 'Export') }}</b><span>MP4 H.265</span></div>
 </div>
 <div class="wheels" aria-hidden="true">

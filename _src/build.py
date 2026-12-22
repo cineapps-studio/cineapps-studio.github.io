@@ -219,6 +219,8 @@ def main():
 
     css = (SRC / "site.css").read_text().replace("@@FONTS@@", font_css())
     (ROOT / "assets" / "site.css").write_text(css)
+    # the fonts alone, for cinehue-pc/ (a hand-written page with its own styles)
+    (ROOT / "assets" / "fonts.css").write_text(font_css())
     (ROOT / "assets" / "site.js").write_text((SRC / "site.js").read_text())
 
     for tpl, out, extra in PAGES:

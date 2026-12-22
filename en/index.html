@@ -218,6 +218,25 @@
 </section>
 
 <style>
+.pcp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 64px;align-items:center}
+.pcp .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.pcp img.scr{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.pcp figure{margin:0}.pcp figcaption{color:var(--dim);font-size:14px;margin-top:10px}
+@media (max-width:900px){.pcp{grid-template-columns:1fr}}
+</style>
+<section class="band c-hue" id="cinehue-pc" aria-labelledby="h-pc">
+<div class="wrap pcp">
+<div class="txt">
+<div class="app"><img src="../assets/img/cinehue-icon.svg" alt="" width="44" height="44">CineHue PC</div>
+<h2 id="h-pc">CineHue is coming to Windows</h2>
+<p class="lead" style="margin-top:16px">Carry on with your phone project on a big screen: node grading, editing and camera RAW photos. On sale soon.</p>
+<div class="cta"><a class="btn" href="../cinehue-pc/index.html" hreflang="vi">See CineHue PC (in Vietnamese)</a></div>
+</div>
+<figure><a href="../cinehue-pc/index.html" hreflang="vi" aria-label="CineHue PC"><img class="scr" src="../assets/shots/cinehue-pc.webp" width="1224" height="874" loading="lazy" decoding="async" alt="Illustration of the CineHue PC Color page: a street scene, six nodes and three colour wheels"></a><figcaption>Interface illustration.</figcaption></figure>
+</div>
+</section>
+
+<style>
 .grade-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:32px}
 .nodes{display:flex;align-items:center;gap:0;margin-top:28px;flex-wrap:wrap;row-gap:14px}
 .node{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;min-width:150px;flex:1}
@@ -238,36 +257,44 @@
 <div class="app"><img src="../assets/img/cinehue-icon.svg" alt="" width="44" height="44">CineHue</div>
 <h2 id="h-hue">From flat Log to a finished look, in four nodes</h2>
 </div>
-<p class="lead">Drag the middle bar to compare. CineHue builds a grade in layers like a finishing suite: Log to Rec.709, balance, skin tones through a face mask, then a film look. Exports carry no watermark, even on the free version.</p>
+<p class="lead">Drag the middle bar to compare. CineHue builds a grade in layers like a finishing suite: balance, skin tones through a face mask, a film look, then Log to Rec.709 in the last node. Exports carry no watermark, even on the free version.</p>
 </div>
 <style>
-.cmp{position:relative;aspect-ratio:2.39/1;border-radius:18px;overflow:hidden;background:#000;--x:50%;box-shadow:0 0 0 1px #ffffff14}
-.cmp .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cmp{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;--x:50%;box-shadow:0 0 0 1px #ffffff14}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cmp .log{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.cmp .log .sg{filter:url(#fLog)}
 .cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
-.cmp .knob{position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:700 16px/1 var(--display);pointer-events:none;box-shadow:0 4px 18px #0006}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .knob{grid-template-columns:auto;gap:0;position:absolute;top:50%;left:var(--x);width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;color:#000;display:grid;place-content:center;place-items:center;font:700 16px/1 var(--display);pointer-events:none;box-shadow:0 4px 18px #0006}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.cmp:has(input:focus-visible){outline:3px solid var(--hue);outline-offset:3px}
 .cmp .lab{position:absolute;top:14px;font:600 13.5px/1 var(--text);background:#000a;color:#fff;padding:7px 11px;border-radius:8px;pointer-events:none}
 .cmp .lab.l{left:14px}
 .cmp .lab.r{right:14px}
-@media (max-width:600px){.cmp{aspect-ratio:16/10}}
+.cmpt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.cmpt button{padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);color:var(--ink);font:600 14px/1.3 var(--text);cursor:pointer;text-align:left}
+.cmpt img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.cmpt span{display:block;padding:9px 12px}
+.cmpt button[aria-pressed=true]{border-color:var(--hue)}
+.cmpn{color:var(--dim);font-size:14px;margin-top:12px}
+@media (max-width:600px){.cmpt{grid-template-columns:1fr 1fr}}
 </style>
 <div class="cmp" id="cmp">
-<svg class="scene" viewBox="0 0 1200 502" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="sg"><use href="#scn" width="1200" height="502"/></g></svg>
-<svg class="scene log" viewBox="0 0 1200 502" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="sg"><use href="#scn" width="1200" height="502"/></g></svg>
-<span class="lab l">Before: Log clip</span>
+<img id="cmpDone" src="../assets/shots/slog3-2-done.webp" width="1280" height="720" decoding="async" alt="A morning shot in Saigon, graded warm">
+<img id="cmpLog" class="log" src="../assets/shots/slog3-2-log.webp" width="1280" height="720" decoding="async" alt="The same shot, original S-Log3 clip">
+<span class="lab l">Before: S-Log3</span>
 <span class="lab r">After: graded</span>
 <span class="bar"></span><span class="knob" aria-hidden="true">⇆</span>
 <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="Drag to compare before and after grading">
 </div>
+<div class="cmpt" id="cmpTabs"><button type="button" aria-pressed="true" data-log="../assets/shots/slog3-2-log.webp" data-done="../assets/shots/slog3-2-done.webp"><img src="../assets/shots/slog3-2-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>On the bridge</span></button><button type="button" aria-pressed="false" data-log="../assets/shots/slog3-1-log.webp" data-done="../assets/shots/slog3-1-done.webp"><img src="../assets/shots/slog3-1-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>The canal</span></button><button type="button" aria-pressed="false" data-log="../assets/shots/slog3-3-log.webp" data-done="../assets/shots/slog3-3-done.webp"><img src="../assets/shots/slog3-3-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>The park</span></button><button type="button" aria-pressed="false" data-log="../assets/shots/slog3-4-log.webp" data-done="../assets/shots/slog3-4-done.webp"><img src="../assets/shots/slog3-4-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>The street</span></button></div>
+<p class="cmpn">CineApps S-Log3 clips, denoised. Graded for this website: worked in Log, converted to Rec.709 last with CineHue’s own formula.</p>
 
 <div class="nodes" aria-label="Sample node tree">
 <div class="node"><b>Clip</b><span>S-Log3 · 10-bit</span></div><span class="wire"></span>
-<div class="node on"><b>Input LUT</b><span>S-Log3 → Rec.709</span></div><span class="wire"></span>
 <div class="node on"><b>Balance</b><span>Wheels · curves</span></div><span class="wire"></span>
 <div class="node on"><b>Skin</b><span>AI face mask</span></div><span class="wire"></span>
 <div class="node on"><b>Film look</b><span>Halation · grain · vignette</span></div><span class="wire"></span>
+<div class="node on"><b>LUT</b><span>S-Log3 → Rec.709</span></div><span class="wire"></span>
 <div class="node"><b>Export</b><span>MP4 H.265</span></div>
 </div>
 <div class="wheels" aria-hidden="true">
@@ -573,7 +600,7 @@
 </div>
 <div>
 <h4>Apps</h4>
-<ul><li><a href="../en/apps/cineraw/index.html">CineRAW</a></li><li><a href="../en/apps/cinemonitor/index.html">CineMonitor</a></li><li><a href="../en/apps/cinehue/index.html">CineHue</a></li><li><a href="../en/apps/cinepicture/index.html">CinePicture</a></li></ul>
+<ul><li><a href="../en/apps/cineraw/index.html">CineRAW</a></li><li><a href="../en/apps/cinemonitor/index.html">CineMonitor</a></li><li><a href="../en/apps/cinehue/index.html">CineHue</a></li><li><a href="../en/apps/cinepicture/index.html">CinePicture</a></li><li><a href="../cinehue-pc/index.html" hreflang="vi">CineHue PC</a></li></ul>
 </div>
 <div>
 <h4>Support</h4>
