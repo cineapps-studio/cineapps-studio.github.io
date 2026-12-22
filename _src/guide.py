@@ -1,5 +1,5 @@
 """CineRAW user guide (web), Vietnamese and English. Same content as the in-app guide,
-plus supported phones and Premiere Pro. The app opens this page from Settings › Online user guide."""
+plus supported phones and editing on a computer. The app opens this page from Settings › Online user guide."""
 
 SECTIONS = [
     ("supported-phones", ("Máy hỗ trợ", "Supported phones"), [
@@ -145,13 +145,13 @@ SECTIONS = [
         ("ul", [
             ("Menu › Màu cho thấy cả đường đi. ĐẦU VÀO: hình đến từ đâu (RAW cảm biến hay bộ xử lý của máy), ma trận camera, WB.",
              "Menu › Colour shows the whole path. INPUT: where the picture comes from (sensor RAW or the phone's processor), camera matrix, WB."),
-            ("ĐẦU RA: gamma (S-Log3, LogC3, LogC4, V-Log, F-Log2, DaVinci Intermediate, HLG) và không gian màu ghi vào file. Tự động sẽ ghép mỗi gamma với gam màu của nó.",
-             "OUTPUT: the gamma (S-Log3, LogC3, LogC4, V-Log, F-Log2, DaVinci Intermediate, HLG) and colour space written into the file. Auto pairs each gamma with its own colour space."),
+            ("ĐẦU RA: gamma (S-Log3, LogC3, LogC4, V-Log, F-Log2, HLG và một đường cong khác) và không gian màu ghi vào file. Tự động sẽ ghép mỗi gamma với gam màu của nó.",
+             "OUTPUT: the gamma (S-Log3, LogC3, LogC4, V-Log, F-Log2, HLG and one more) and colour space written into the file. Auto pairs each gamma with its own colour space."),
             ("LUT: khai báo LUT cần đầu vào gì (app tự đọc từ tên file nếu được). CineRAW chuyển hình sang đúng đầu vào đó trước khi vào LUT, nên màu luôn đúng.",
              "LUT: declare what the LUT expects (read from its file name when possible). CineRAW converts your footage into that before the LUT, so its colours stay right."),
             ("Ghi › Sạch chỉ hiện LUT trên màn hình; Kèm LUT sẽ ghi LUT vào file.", "Record › Clean keeps the LUT on screen only; With LUT burns it into the file."),
-            ("LUT xem có sẵn là phép chuyển không gian màu chính xác (như CST trong Resolve): chọn đầu ra LUT là Rec.709, Gamma 2.4 hoặc sRGB.",
-             "Built-in viewing LUTs are an exact colour-space transform (like Resolve's CST): choose the LUT output Rec.709, Gamma 2.4 or sRGB."),
+            ("LUT xem có sẵn là phép chuyển không gian màu chính xác: chọn đầu ra LUT là Rec.709, Gamma 2.4 hoặc sRGB.",
+             "Built-in viewing LUTs are an exact colour-space transform: choose the LUT output Rec.709, Gamma 2.4 or sRGB."),
             ("Xuất LUT để dựng (.cube) lưu đúng LUT của màn hình vào Documents/CineRAW/LUTs; mỗi clip Log cũng tự có file .cube tương ứng ở đó.",
              "Export LUT for editing (.cube) saves the same LUT as the monitor in Documents/CineRAW/LUTs; every Log clip also gets its matching .cube there."),
             ("Thêm LUT .cube của bạn ở Cài đặt › LUT.", "Add your own .cube LUTs in Settings › LUTs."),
@@ -180,30 +180,30 @@ SECTIONS = [
             ("Video: Movies/CineRAW · file xuất RAW: Documents/CineRAW · hoặc ổ SSD ngoài (Cài đặt › Lưu trữ).",
              "Video: Movies/CineRAW · RAW exports: Documents/CineRAW · or an external SSD (Settings › Storage)."),
             ("Tên file có kèm đường cong Log (CLIP_…_SLog3.mp4).", "File names carry the Log curve (CLIP_…_SLog3.mp4)."),
-            ("Mỗi clip có một file .json ghi ống kính, ISO, màn trập, WB, đường cong, gam màu, LUT, số khung rơi, âm thanh; mỗi ngày một file CSV cho DaVinci Resolve (Documents/CineRAW/Metadata).",
-             "Each clip gets a .json with lens, ISO, shutter, WB, curve, colour space, LUT, dropped frames and sound; each day a CSV for DaVinci Resolve (Documents/CineRAW/Metadata)."),
+            ("Mỗi clip có một file .json ghi ống kính, ISO, màn trập, WB, đường cong, gam màu, LUT, số khung rơi, âm thanh; mỗi ngày một file CSV để nạp vào phần mềm hậu kỳ (Documents/CineRAW/Metadata).",
+             "Each clip gets a .json with lens, ISO, shutter, WB, curve, colour space, LUT, dropped frames and sound; each day a CSV for your post software (Documents/CineRAW/Metadata)."),
         ]),
     ]),
-    ("grading-in-davinci-resolve", ("Chỉnh màu trong DaVinci Resolve", "Grading in DaVinci Resolve"), [
+    ("grading-on-a-computer", ("Chỉnh màu trên máy tính", "Grading on a computer"), [
         ("ul", [
-            ("File › Import Metadata To › Media Pool › chọn file CSV của ngày: ISO, màn trập, WB, ống kính và ghi chú màu được gắn vào clip.",
-             "File › Import Metadata To › Media Pool › the day's CSV: ISO, shutter, WB, lens and colour notes land on the clips."),
-            ("Color Space Transform: Input = gam màu và gamma của clip (ghi trong Comments), Output = Rec.709 / Gamma 2.4.",
-             "Color Space Transform: Input = the clip's colour space and gamma (in its Comments), Output = Rec.709 / Gamma 2.4."),
+            ("Nếu phần mềm chỉnh màu của bạn nhập được metadata từ CSV, nạp file CSV của ngày: ISO, màn trập, WB, ống kính và ghi chú màu được gắn vào clip.",
+             "If your grading software can import metadata from a CSV, load the day's CSV: ISO, shutter, WB, lens and colour notes land on the clips."),
+            ("Ở bước chuyển không gian màu: đầu vào = gam màu và gamma của clip (ghi trong Comments), đầu ra = Rec.709 / Gamma 2.4. Đặt bước này sau các bước chỉnh màu.",
+             "In the colour space conversion: input = the clip's colour space and gamma (in its Comments), output = Rec.709 / Gamma 2.4. Put this step after your grading steps."),
             ("Hoặc áp file .cube của CineRAW làm cho clip đó (Documents/CineRAW/LUTs, tên ghi trong file .json của clip) — khớp với hình bạn thấy trên máy.",
              "Or apply the CineRAW .cube made for the clip (Documents/CineRAW/LUTs, named in the clip's .json) — it matches what you saw on the phone."),
             ("LUT của hãng đúng cặp đó cũng dùng được (ví dụ S-Log3 / S-Gamut3.Cine → Rec.709), nhưng điện thoại cháy ở khoảng 2,5 stop trên xám nên vùng sáng sẽ thấp hơn máy thật.",
              "The maker's LUT for that exact pair works too (e.g. S-Log3 / S-Gamut3.Cine → Rec.709), but the phone clips about 2.5 stops over grey, so highlights sit lower than on the real camera."),
         ]),
     ]),
-    ("editing-in-adobe-premiere-pro", ("Dựng trong Adobe Premiere Pro", "Editing in Adobe Premiere Pro"), [
+    ("editing-on-a-computer", ("Dựng phim trên máy tính", "Editing on a computer"), [
         ("ul", [
-            ("Dễ nhất: trong Xem lại › EXPORT chọn “H.265 10-bit Log”, chép file .mp4 sang máy tính và import như video thường. Ở Lumetri Color › Basic Correction › Input LUT chọn LUT Log → Rec.709 đúng đường cong.",
-             "Easiest: in Review › EXPORT choose “H.265 10-bit Log”, copy the .mp4 to the computer and import it as usual. In Lumetri Color › Basic Correction › Input LUT pick a Log → Rec.709 LUT for your curve."),
-            ("CinemaDNG: chép cả thư mục _DNG. Đặt Preferences › Media › Indeterminate Media Timebase đúng fps, rồi File › Import › chọn file .dng đầu tiên › tích Image Sequence. Import file .wav riêng và đặt cùng điểm đầu.",
-             "CinemaDNG: copy the whole _DNG folder. Set Preferences › Media › Indeterminate Media Timebase to your frame rate, then File › Import › first .dng › tick Image Sequence. Import the .wav separately and line it up at the start."),
-            ("Premiere hỗ trợ CinemaDNG còn hạn chế. Muốn khai thác hết RAW, chỉnh màu chuỗi DNG trong DaVinci Resolve (miễn phí) rồi xuất ProRes hoặc H.265 sang Premiere.",
-             "Premiere's CinemaDNG support is limited. To use the full RAW latitude, grade the DNGs in DaVinci Resolve (free) and send ProRes or H.265 to Premiere."),
+            ("Dễ nhất: trong Xem lại › EXPORT chọn “H.265 10-bit Log”, chép file .mp4 sang máy tính và nhập như video thường, rồi áp LUT Log → Rec.709 đúng đường cong.",
+             "Easiest: in Review › EXPORT choose “H.265 10-bit Log”, copy the .mp4 to the computer and import it as usual, then apply a Log → Rec.709 LUT for your curve."),
+            ("CinemaDNG: chép cả thư mục _DNG. Đặt đúng fps cho chuỗi ảnh trong phần mềm dựng, rồi nhập file .dng đầu tiên dưới dạng chuỗi ảnh (image sequence). Nhập file .wav riêng và đặt cùng điểm đầu.",
+             "CinemaDNG: copy the whole _DNG folder. Set your editor's image sequence frame rate to match, then import the first .dng as an image sequence. Import the .wav separately and line it up at the start."),
+            ("Không phải phần mềm dựng nào cũng đọc tốt CinemaDNG. Muốn khai thác hết RAW, chỉnh màu chuỗi DNG trong phần mềm hỗ trợ đầy đủ CinemaDNG, rồi xuất ProRes hoặc H.265 sang phần mềm dựng.",
+             "Not every editor reads CinemaDNG well. To use the full RAW latitude, grade the DNGs in software with full CinemaDNG support, then send ProRes or H.265 to your editor."),
         ]),
     ]),
     ("before-an-important-take", ("Trước khi quay cảnh quan trọng", "Before an important take"), [

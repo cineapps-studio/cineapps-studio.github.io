@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ T('Hướng dẫn CineRAW · CineApps', 'CineRAW user guide · CineApps') }}{% endblock %}
-{% block desc %}{{ T('Hướng dẫn sử dụng CineRAW: máy hỗ trợ, định dạng RAW, DirectLog và Log, phơi sáng, lấy nét, màu và LUT, chỉnh màu trong DaVinci Resolve và Premiere Pro.', 'CineRAW user guide: supported phones, RAW, DirectLog and Log, exposure, focus, colour and LUTs, grading in DaVinci Resolve and Premiere Pro.') }}{% endblock %}
-{% block search %}{{ T('Trang hướng dẫn sử dụng ứng dụng CineRAW của CineApps: 17 mục từ máy hỗ trợ, bắt đầu nhanh, định dạng quay, phơi sáng Log đến chỉnh màu trong DaVinci Resolve và xử lý sự cố. Nền tối, mục lục bên trái. Giống một cẩm nang máy quay.', 'User guide for the CineRAW app by CineApps: 17 sections from supported phones, quick start, recording formats and Log exposure to grading in DaVinci Resolve and troubleshooting. Dark page with a contents list on the left, like a camera manual.') }}{% endblock %}
+{% block desc %}{{ T('Hướng dẫn sử dụng CineRAW: máy hỗ trợ, định dạng RAW, DirectLog và Log, phơi sáng, lấy nét, màu và LUT, chỉnh màu và dựng phim trên máy tính.', 'CineRAW user guide: supported phones, RAW, DirectLog and Log, exposure, focus, colour and LUTs, grading and editing on a computer.') }}{% endblock %}
+{% block search %}{{ T('Trang hướng dẫn sử dụng ứng dụng CineRAW của CineApps: 17 mục từ máy hỗ trợ, bắt đầu nhanh, định dạng quay, phơi sáng Log đến chỉnh màu trên máy tính và xử lý sự cố. Nền tối, mục lục bên trái. Giống một cẩm nang máy quay.', 'User guide for the CineRAW app by CineApps: 17 sections from supported phones, quick start, recording formats and Log exposure to grading on a computer and troubleshooting. Dark page with a contents list on the left, like a camera manual.') }}{% endblock %}
 {% block content %}
 <style>
 .ghero{padding:clamp(36px,5vw,64px) var(--gut) clamp(28px,4vw,48px);background:radial-gradient(80% 90% at 90% 0,#ff453a33 0,transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
@@ -39,7 +39,7 @@
 <img src="{{ ua('assets/img/cineraw-icon.svg') }}" alt="" width="96" height="96">
 <div>
 <h1 id="h1">{{ T('Hướng dẫn sử dụng CineRAW', 'CineRAW user guide') }}</h1>
-<p>{{ T('Toàn bộ hướng dẫn trong app (Cài đặt › Hướng dẫn sử dụng), thêm phần máy hỗ trợ và Premiere Pro.', 'Everything in the app’s own guide (Settings › User guide), plus supported phones and Premiere Pro.') }} <a href="{{ u('apps/cineraw/index.html') }}">{{ T('Giới thiệu CineRAW', 'About CineRAW') }}</a></p>
+<p>{{ T('Toàn bộ hướng dẫn trong app (Cài đặt › Hướng dẫn sử dụng), thêm phần máy hỗ trợ và phần dựng phim trên máy tính.', 'Everything in the app’s own guide (Settings › User guide), plus supported phones and editing on a computer.') }} <a href="{{ u('apps/cineraw/index.html') }}">{{ T('Giới thiệu CineRAW', 'About CineRAW') }}</a></p>
 </div>
 </div>
 </section>
