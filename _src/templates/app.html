@@ -3,6 +3,8 @@
 {% block title %}{{ a.name }} · CineApps{% endblock %}
 {% block desc %}{{ T(a.intro[0], a.intro[1]) }}{% endblock %}
 {% block search %}{{ T('Trang giới thiệu ứng dụng Android ' ~ a.name ~ ' của CineApps: tính năng, thông số, bảng giá và hỏi đáp. Nền tối kiểu màn hình máy quay, có hình minh hoạ tương tác.', 'Product page for ' ~ a.name ~ ', an Android app by CineApps: features, specs, pricing and FAQ. Dark camera-monitor look with an interactive illustration.') }}{% endblock %}
+{% block head %}{{ ld_app(a, lang, canonical) }}
+{% endblock %}
 {% block content %}
 {{ scene_defs() }}
 <style>
@@ -25,7 +27,7 @@
 <div class="side">
 <span class="pill {{ a.pill }}"><i></i>{{ T(a.status[0], a.status[1]) }}</span>
 <a class="btn rec" href="{{ u('index.html') }}#crew"><span class="dot"></span>{{ T('Đăng ký thử sớm', 'Join early testing') }}</a>
-{% if app == 'hue' %}<a class="btn" href="{{ ua('cinehue-pc/index.html') }}" hreflang="vi">{{ T('CineHue PC cho Windows', 'CineHue PC for Windows') }}</a>{% endif %}
+{% if app == 'hue' %}<a class="btn" href="{{ u('cinehue-pc/index.html') }}">{{ T('CineHue PC cho Windows', 'CineHue PC for Windows') }}</a>{% endif %}
 {% if a.guide %}<a class="btn" href="{{ u('cineraw/index.html') }}">{{ T('Hướng dẫn sử dụng', 'User guide') }}</a>{% endif %}
 </div>
 </div>

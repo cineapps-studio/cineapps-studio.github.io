@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% import "parts.html" as parts with context %}
 {% block title %}{{ T('CineApps – Làm phim từ chiếc điện thoại', 'CineApps – Cinema from your phone') }}{% endblock %}
+{% block head %}{{ ld_site(lang) }}
+{% endblock %}
 {% block content %}
 {{ scene_defs() }}
 
@@ -167,10 +169,10 @@
 <div class="txt">
 <div class="app"><img src="{{ ua('assets/img/cinehue-icon.svg') }}" alt="" width="44" height="44">CineHue PC</div>
 <h2 id="h-pc">{{ T('CineHue sắp có bản cho Windows', 'CineHue is coming to Windows') }}</h2>
-<p class="lead" style="margin-top:16px">{{ T('Mở tiếp dự án từ điện thoại trên màn hình lớn, chỉnh màu bằng node, dựng phim và mở thẳng ảnh RAW. Sắp mở bán.', 'Carry on with your phone project on a big screen: node grading, editing and camera RAW photos. On sale soon.') }}</p>
-<div class="cta"><a class="btn" href="{{ ua('cinehue-pc/index.html') }}" hreflang="vi">{{ T('Xem CineHue PC', 'See CineHue PC (in Vietnamese)') }}</a></div>
+<p class="lead" style="margin-top:16px">{{ T('Mở tiếp dự án từ điện thoại trên màn hình lớn, chỉnh màu bằng node với scope, phụ đề tự động, mở thẳng ảnh RAW, xuất ProRes và DNxHR. Sắp mở bán.', 'Carry on with your phone project on a big screen: node grading with scopes, automatic captions, camera RAW photos, ProRes and DNxHR export. On sale soon.') }}</p>
+<div class="cta"><a class="btn" href="{{ u('cinehue-pc/index.html') }}">{{ T('Xem CineHue PC', 'See CineHue PC') }}</a></div>
 </div>
-<figure><a href="{{ ua('cinehue-pc/index.html') }}" hreflang="vi" aria-label="CineHue PC"><img class="scr" src="{{ ua('assets/shots/cinehue-pc.webp') }}" width="1224" height="874" loading="lazy" decoding="async" alt="{{ T('Minh hoạ trang Color của CineHue PC: khung hình khu phố, sáu node và ba bánh xe màu', 'Illustration of the CineHue PC Color page: a street scene, six nodes and three colour wheels') }}"></a><figcaption>{{ T('Hình minh hoạ giao diện.', 'Interface illustration.') }}</figcaption></figure>
+<figure><a href="{{ u('cinehue-pc/index.html') }}" aria-label="CineHue PC"><img class="scr" src="{{ ua('assets/shots/cinehue-pc.webp') }}" width="1224" height="874" loading="lazy" decoding="async" alt="{{ T('Minh hoạ trang Color của CineHue PC: khung hình khu phố, sáu node và ba bánh xe màu', 'Illustration of the CineHue PC Color page: a street scene, six nodes and three colour wheels') }}"></a><figcaption>{{ T('Hình minh hoạ giao diện.', 'Interface illustration.') }}</figcaption></figure>
 </div>
 </section>
 

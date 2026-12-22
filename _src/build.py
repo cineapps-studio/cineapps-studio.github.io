@@ -4,6 +4,7 @@
 Run from anywhere:  python3 _src/build.py
 Needs: jinja2 (pip install jinja2). Output goes to the repository root.
 """
+import json
 import math
 import pathlib
 import random
@@ -190,6 +191,48 @@ PAGES = [
 ]
 
 
+def clean(path):
+    return path.replace("index.html", "")
+
+
+ORG = {"@type": "Organization", "@id": SITE_URL + "#org", "name": "CineApps", "url": SITE_URL,
+       "logo": SITE_URL + "assets/img/og.png", "email": "cineapps.studio@gmail.com",
+       "sameAs": ["https://www.facebook.com/cineapps.vn/", "https://www.youtube.com/@cineappsvn"]}
+
+
+def _ld(data):
+    """Structured data for search engines (schema.org, JSON-LD)."""
+    return Markup('<script type="application/ld+json">%s</script>'
+                  % json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
+
+
+def ld_site(lang):
+    return _ld({"@context": "https://schema.org", "@graph": [
+        ORG, {"@type": "WebSite", "name": "CineApps", "url": SITE_URL, "inLanguage": ["vi", "en"],
+              "publisher": {"@id": ORG["@id"]}}]})
+
+
+def ld_app(a, lang, url):
+    return _ld({"@context": "https://schema.org", "@type": "MobileApplication", "name": a["name"], "url": url,
+                "description": a["tagline"][0 if lang == "vi" else 1], "operatingSystem": "Android",
+                "applicationCategory": "MultimediaApplication", "author": ORG})
+
+
+def write_sitemap(pages):
+    """pages: those in both languages, then robots.txt pointing to the map."""
+    row = []
+    for out in pages:
+        vi, en = SITE_URL + clean(out), SITE_URL + "en/" + clean(out)
+        alt = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % x
+                      for x in (("vi", vi), ("en", en), ("x-default", en)))
+        row += ["<url><loc>%s</loc>%s</url>" % (loc, alt) for loc in (vi, en)]
+    row.append("<url><loc>%sprivacy/</loc></url>" % SITE_URL)
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(row) + "\n</urlset>\n")
+    (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /_src/\n\nSitemap: %ssitemap.xml\n" % SITE_URL)
+
+
 def main():
     env = Environment(loader=FileSystemLoader(SRC / "templates"), autoescape=True,
                       trim_blocks=True, lstrip_blocks=True)
@@ -210,6 +253,7 @@ def main():
         """Link to a shared file (assets, privacy), relative to the current page."""
         return ctx["rel"] + path
 
+    env.globals.update(SITE_URL=SITE_URL, clean=clean, ld_site=ld_site, ld_app=ld_app)
     env.globals.update(T=T, u=u, ua=ua, scene=scene, scene_defs=scene_defs, waveform=waveform)
     from apps import APPS  # noqa: E402  (data lives beside this script)
     env.globals["APPS"] = APPS
@@ -244,6 +288,15 @@ def main():
         (ROOT / out).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / out).write_text(html)
         print("wrote", out)
+
+    # cinehue-pc/ is written by hand in Vietnamese; its English page is made from it
+    from pc_en import translate  # noqa: E402
+    dest = ROOT / "en" / "cinehue-pc" / "index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(translate((ROOT / "cinehue-pc" / "index.html").read_text()))
+    print("wrote en/cinehue-pc/index.html")
+    write_sitemap([out for _, out, _ in PAGES] + ["cinehue-pc/index.html"])
+    print("wrote sitemap.xml, robots.txt")
 
 
 if __name__ == "__main__":

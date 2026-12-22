@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineHue PC – Node-based colour grading on Windows</title>
+<meta name="claude:search" content="Product page for CineHue PC, the CineApps colour grading and video editing software for Windows. Visitors try the colour wheels and nodes on real S-Log3 video, compare four shots before and after, then read features, requirements, FAQ and how to register. Charcoal, grading-room look. Landing page, product page.">
+<meta name="description" content="CineHue PC: node-based grading and video editing on Windows 10/11. Colour scopes, automatic captions, phone projects, and H.264, HEVC, ProRes and DNxHR export.">
+<meta name="theme-color" content="#131315">
+<link rel="icon" href="../../cinehue-pc/img/cinehue-icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://cineapps-studio.github.io/en/cinehue-pc/">
+<link rel="alternate" hreflang="vi" href="https://cineapps-studio.github.io/cinehue-pc/">
+<link rel="alternate" hreflang="en" href="https://cineapps-studio.github.io/en/cinehue-pc/">
+<link rel="alternate" hreflang="x-default" href="https://cineapps-studio.github.io/en/cinehue-pc/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CineHue PC","url":"https://cineapps-studio.github.io/en/cinehue-pc/","inLanguage":["vi","en"],"applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","description":"Node-based colour grading and video editing software for Windows.","image":"https://cineapps-studio.github.io/cinehue-pc/img/og.jpg","author":{"@type":"Organization","name":"CineApps","url":"https://cineapps-studio.github.io/"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CineApps">
+<meta property="og:url" content="https://cineapps-studio.github.io/en/cinehue-pc/">
+<meta property="og:title" content="CineHue PC – Node-based colour grading on Windows">
+<meta property="og:description" content="Grade in Log and edit video on Windows. Carry on with projects from your phone.">
+<meta property="og:image" content="https://cineapps-studio.github.io/cinehue-pc/img/og.jpg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#131315;--panel:#1c1c1f;--card:#242428;--raise:#2c2c31;--line:#37373e;--ink:#f1f1f3;--soft:#bdbdc5;--dim:#92929c;--pink:#f0467f;--sel:#f0a23b;--node:#54b45c;--paper:#ecebe8;--pink-d:#b8184f;--disp:'Space Grotesk','Be Vietnam Pro',system-ui,sans-serif;--g:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Be Vietnam Pro',system-ui,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.06}h2{font-size:clamp(29px,3.6vw,44px)}h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.w{max-width:1240px;margin-inline:auto}.band{padding:clamp(56px,7.5vw,108px) var(--g)}
+.lead{color:var(--soft);font-size:clamp(17px,1.4vw,19px);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 24px;border-radius:10px;border:1.5px solid #55555f;background:transparent;color:var(--ink);font:600 16px/1.25 'Be Vietnam Pro',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--ink)}.btn.go{background:var(--pink);border-color:var(--pink);color:#1a0610}.btn.go:hover{background:#ff6596;border-color:#ff6596}
+:focus-visible{outline:3px solid #8fc7ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:#131315f2;border-bottom:1px solid var(--line);padding:0 var(--g)}
+.top .w{display:flex;align-items:center;gap:6px;min-height:64px}
+.logo{display:flex;align-items:center;gap:11px;font:700 19px/1 var(--disp);text-decoration:none;margin-right:auto;white-space:nowrap}
+.top nav{display:flex}.top nav a{padding:12px;text-decoration:none;color:var(--soft);font-size:15px}.top nav a:hover{color:var(--ink)}
+.top .btn{min-height:44px;padding:8px 18px;font-size:15px;margin-left:8px;white-space:nowrap}
+.lang{padding:12px 8px;font-size:15px;color:var(--soft);white-space:nowrap}.lang:hover{color:var(--ink)}
+@media(max-width:420px){.top .logo{font-size:0;gap:0}}
+.top nav a{white-space:nowrap}@media(max-width:1180px){.top nav{display:none}}
+</style>
+<header class="top"><div class="w">
+<a class="logo" href="#dau"><img src="../../cinehue-pc/img/cinehue-icon.svg" alt="" width="36" height="36">CineHue PC</a>
+<nav aria-label="Sections"><a href="#sosanh">Before and after</a><a href="#mau">Grading</a><a href="#fx">Effects</a><a href="#dung">Editing</a><a href="#dienthoai">Phone and PC</a><a href="#chucnang">Features</a><a href="#hoidap">FAQ</a></nav>
+<a class="lang" href="../../cinehue-pc/" hreflang="vi" lang="vi">Tiếng Việt</a><a class="btn go" href="#mua">Register</a>
+</div></header>
+
+<main id="dau">
+<style>
+.hero{padding:clamp(30px,4vw,56px) var(--g) clamp(48px,6vw,84px)}
+.ht{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:clamp(24px,3vw,38px)}
+.ht .r{display:grid;gap:20px}.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){.ht{grid-template-columns:1fr}}
+.app{background:var(--panel);border:1px solid #45454d;border-radius:12px;overflow:hidden;font-size:13px;line-height:1.35;box-shadow:0 40px 90px -30px #000;user-select:none;-webkit-user-select:none}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);min-height:44px}
+.bar b{font:700 14px/1 var(--disp)}.bar span{text-align:center}.bar small{display:block;color:var(--dim);font-size:13px}
+.app button{font:600 13px/1.2 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(--raise);border:1px solid var(--line);border-radius:7px;min-height:36px;padding:6px 12px;cursor:pointer}
+.app button:hover{background:#383840}.bar .rt{justify-self:end;display:flex;gap:6px}
+.app button[aria-pressed=true]{border-color:var(--sel);color:#ffd08c}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) 330px;border-bottom:1px solid var(--line)}
+.mid{background:#0b0b0c}.view{position:relative;align-self:center;background:#0b0b0c;aspect-ratio:16/9;overflow:hidden;--x:42%;touch-action:pan-y}
+.view img,.view canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.view img.lg{clip-path:inset(0 calc(100% - var(--x)) 0 0);display:none}.nogl.cmp img.lg{display:block}.view i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;opacity:0}.view i::after,.ba i::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42' fill='none' stroke='%23131315' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 14l-7 7 7 7M26 14l7 7-7 7'/%3E%3C/svg%3E")}.app .view input,.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}.view:has(input:focus-visible),.ba:has(input:focus-visible){outline:3px solid #8fc7ff}.view em{position:absolute;bottom:10px;font:600 13px/1 'Be Vietnam Pro',sans-serif;background:#000b;padding:7px 10px;border-radius:6px;opacity:0}
+.view em:nth-of-type(1){left:10px}.view em:nth-of-type(2){right:10px}.cmp i,.cmp em{opacity:1}
+.graph{border-left:1px solid var(--line);padding:12px;display:grid;align-content:center;gap:12px;background:#19191b}
+.nodes{display:grid;grid-template-columns:1fr 1fr;gap:26px 26px;position:relative}
+.nd{position:relative;background:var(--card);border:2px solid var(--line);border-radius:9px;padding:6px;cursor:pointer}
+.nd canvas{width:100%;aspect-ratio:2.2;display:block;border-radius:4px;background:#000}
+.app .nd .pick{display:block;width:100%;background:none;border:0;padding:6px 2px 2px;text-align:left;min-height:32px}
+.app .nd .pick::after{content:"";position:absolute;inset:0 0 34px}
+.app .nd .sw{width:100%;color:var(--soft);font-weight:500;min-height:32px;padding:4px;position:relative}
+.nd.on{border-color:var(--sel)}.nd.off canvas{opacity:.35}.nd.off .pick{color:var(--dim)}
+.nd::after,.nd::before{content:"";position:absolute;border:0 solid var(--node);pointer-events:none}
+.nd:nth-child(odd)::after{left:calc(100% + 2px);top:34%;width:26px;border-top-width:2px}
+.nd:nth-child(even):not(:last-child)::after{left:50%;top:calc(100% + 2px);height:13px;border-left-width:2px}
+.nd:nth-child(odd):not(:first-child)::before{left:50%;bottom:calc(100% + 2px);height:13px;width:calc(100% + 30px);border-width:2px 0 0 2px}
+.strip{display:flex;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.app .strip button{padding:0;width:128px;height:62px;overflow:hidden;position:relative;border-width:2px}
+.strip img{width:100%;height:100%;object-fit:cover}.strip b{position:absolute;left:0;top:0;background:#000b;padding:3px 7px;font-size:13px}
+.pal{padding:14px 16px 16px;min-height:236px}
+.wheels{display:flex;justify-content:space-evenly;gap:14px;flex-wrap:wrap}
+.wh{text-align:center;width:150px;color:var(--soft)}.wh canvas{width:140px;height:140px;touch-action:none;cursor:grab;border-radius:50%;margin:6px auto 4px;display:block}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:6px 36px;align-content:center;min-height:200px}
+.sl label{display:grid;grid-template-columns:120px 1fr 44px;gap:12px;align-items:center;color:var(--soft);min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.app input[type=range]{accent-color:#8fb8ff;width:100%;height:32px;margin:0;cursor:pointer}
+.q{color:var(--soft);max-width:70ch;margin:auto}#pal .q:only-child{padding:56px 0;text-align:center;font-size:16px}.q{color:var(--soft);font-size:14px}.sample{color:var(--dim);font-size:14px;margin-top:14px;max-width:none}
+@media(max-width:900px){.mid{grid-template-columns:1fr}.graph{border-left:0;border-top:1px solid var(--line)}.nodes{max-width:560px;margin:auto}}
+@media(max-width:640px){.bar{grid-template-columns:1fr}.bar span,.bar b{display:none}.nd canvas{aspect-ratio:3}.sl{grid-template-columns:1fr}.sl label{grid-template-columns:96px 1fr 40px}.app .strip button{flex:1}.view{aspect-ratio:16/10}.pal{padding-inline:10px}}
+</style>
+<section class="hero"><div class="w">
+<div class="ht">
+<h1>Node-based colour grading on your Windows PC</h1>
+<div class="r"><p class="lead">CineHue PC is colour grading and video editing software by CineApps. Carry on with a project from your phone, or start from the footage and RAW photos on your computer.</p>
+<div class="cta"><a class="btn go" href="#mua">Register</a><a class="btn" href="#sosanh">See before and after</a></div></div>
+</div>
+
+<div class="app" id="app" aria-label="Simulation of the CineHue PC Color page">
+<div class="bar"><b>CineHue</b><span>Saigon, early morning<small>Color page</small></span><div class="rt"><button id="play">Pause</button><button id="cmp" aria-pressed="true">Compare</button><button id="rst">Reset</button></div></div>
+<div class="mid">
+<div class="view cmp" id="view"><img src="../../cinehue-pc/img/done-3.jpg" alt="Someone walking a dog in a roadside park, graded"><img class="lg" id="lg" src="../../cinehue-pc/img/log-3.jpg" alt=""><canvas id="gl" aria-hidden="true"></canvas><i></i><em>Original S-Log3</em><em>Graded</em><input type="range" id="cut" min="0" max="100" value="42" aria-label="Drag to compare before and after"></div>
+<div class="graph"><div class="nodes" id="nodes"></div></div>
+</div>
+<div class="strip" id="strip"></div>
+<div class="pal" id="pal"></div>
+</div>
+<p class="sample">A simulation that runs in your browser: pick a node, drag the colour wheels, change clips, and drag the white line to compare. The picture is real CineApps S-Log3 footage, graded live in Log, with the last node converting to Rec.709 by CineHue’s own formula. The footage was denoised first. The real app has more tools.</p>
+</div></section>
+
+<style>
+.ba{position:relative;aspect-ratio:16/9;max-height:calc(100vh - 120px);width:100%;overflow:hidden;background:#000;--x:50%;user-select:none;-webkit-user-select:none}
+.ba canvas,.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ba i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff}
+.ba em{position:absolute;top:18px;font:600 15px/1 'Be Vietnam Pro',sans-serif;background:#000b;padding:9px 13px;border-radius:7px}.ba em.l{left:18px}.ba em.r{right:18px}
+.bah{padding:clamp(48px,6vw,84px) var(--g) clamp(24px,3vw,36px)}.bah .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--bg)}
+.tabs button{display:grid;align-content:start;gap:3px;text-align:left;background:var(--panel);border:0;border-top:3px solid transparent;color:var(--ink);padding:16px 20px;min-height:76px;font:700 17px/1.3 var(--disp);cursor:pointer}.tabs button:first-child{padding-left:var(--g)}
+.tabs small{font:400 14px/1.4 'Be Vietnam Pro',sans-serif;color:var(--soft)}.tabs button:hover{background:var(--raise)}.tabs button[aria-pressed=true]{border-top-color:var(--pink);background:var(--raise)}
+.bafoot{padding:16px var(--g) 0;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+@media(max-width:820px){.bah .w{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.tabs button,.tabs button:first-child{padding:14px 16px}.ba em{top:10px;font-size:13px}.ba em.l{left:10px}.ba em.r{right:10px}}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 44px}
+.tools p{color:var(--soft);margin-top:8px}
+@media(max-width:820px){.tools{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tools{grid-template-columns:1fr;gap:26px}}
+</style>
+<section id="sosanh"><div class="bah"><div class="w"><h2>From flat S-Log3 to a frame with atmosphere</h2><p class="lead">Four morning shots in Saigon, one family of warm tones, deep blacks. Drag the white line to see before and after.</p></div></div>
+<div class="ba" id="ba"><img id="bai" src="../../cinehue-pc/img/done-2.jpg" alt="Someone alone on a bridge against a golden sky, graded"><canvas id="bac" width="1280" height="720" aria-hidden="true"></canvas><i></i><em class="l">Original S-Log3</em><em class="r">Graded</em><input type="range" id="bax" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
+<div class="tabs" id="tabs"></div>
+<div class="bafoot"><span>CineApps S-Log3 clips. Graded for this page: balance, warm tones and halation in Log, then converted to Rec.709 by CineHue’s own formula. Both sides are denoised.</span><button class="btn" id="bap" type="button">Pause video</button></div></section>
+<section id="mau"><div class="band"><div class="w">
+<h2>Every colour decision gets its own node</h2><p class="lead" style="margin:16px 0 40px">Each node shows the picture at that step. Grade in Log first and convert to Rec.709 in the last node, so highlights and shadows stay intact.</p>
+<div class="tools">
+<div><h3>Primaries, curves, HSL</h3><p>Shadows, Midtones, Highlights and Global as wheels or bars. Curves, and HSL for each range of colour.</p></div>
+<div><h3>Qualifier and windows</h3><p>Isolate one range of colour, or an area with an ellipse, rectangle, gradient or pen drawn right on the picture.</p></div>
+<div><h3>Windows that follow the subject</h3><p>Track forward or back from the playhead. The window moves, scales and rotates with the person or object you marked.</p></div>
+<div><h3>AI background removal</h3><p>Paint over what you want to keep and the AI follows it through the clip. It runs on your PC and your video goes nowhere.</p></div>
+<div><h3>LUTs and Log</h3><p>Built-in LUTs for S-Log3, LogC3, LogC4, V-Log and F-Log2. Import your own .cube files and export 33- or 65-point .cube LUTs.</p></div>
+<div><h3>Match colour between clips</h3><p>Bring one clip close to another, or copy the whole node tree to shots in the same light.</p></div>
+<div><h3>Four colour scopes</h3><p>Waveform, RGB Parade, Vectorscope with a skin tone line, and Histogram. They measure the picture on screen, during playback too.</p></div>
+<div><h3>See only the clip you are grading</h3><p>Hide other layers, motion and blending in the viewer to judge colour clearly. The export does not change.</p></div>
+<div><h3>Your own DCTLs</h3><p>Run your own .dctl files in a node, alongside every other tool.</p></div>
+</div>
+</div></div></section>
+
+<style>
+#fx .ba img{z-index:0}#fx .ba img:nth-child(2){clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#fxt{grid-template-columns:repeat(6,minmax(0,1fr))}#fxt button{align-content:start}
+.fxl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 44px}.fxl p{color:var(--soft);margin-top:4px}
+@media(max-width:1000px){#fxt{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:820px){.fxl{grid-template-columns:1fr 1fr}}@media(max-width:560px){#fxt{grid-template-columns:1fr 1fr}.fxl{grid-template-columns:1fr}}
+</style>
+<section id="fx" class="edit"><div class="bah"><div class="w"><h2>Light and film character, right in the node</h2><p class="lead">Pick an effect and drag the white line. Qualifiers and windows can limit where it applies.</p></div></div>
+<div class="ba" id="fxb"><img id="fxa" src="../../cinehue-pc/img/fx-rays.jpg" alt="A canal with sunbeams, Light Rays effect"><img id="fx0" src="../../cinehue-pc/img/base-1.jpg" alt="The same frame without the effect"><i></i><em class="l">No effect</em><em class="r" id="fxn">Light Rays</em><input type="range" id="fxx" min="0" max="100" value="50" aria-label="Drag to compare with and without the effect"></div>
+<div class="tabs" id="fxt"></div>
+<div class="bafoot"><span>Rendered with the effect formulas from CineHue’s own code, slightly stronger so they are easy to see.</span></div>
+<div class="band"><div class="w fxl">
+<div><h3>Light</h3><p>Light Rays, Lens Flare, Relight</p></div>
+<div><h3>Film and lens</h3><p>Film Look Creator, Glow, Soft Glow, Halation, Mist, Film Grain, Chromatic Aberration, Vignette</p></div>
+<div><h3>Skin and portraits</h3><p>Face Refinement follows the face: smoother skin, brighter eyes, fuller lip colour. Beauty keeps skin texture.</p></div>
+<div><h3>Colour</h3><p>Color Space Transform, Gamut Mapping, Color Compressor, your own DCTLs</p></div>
+<div><h3>Blur and hide</h3><p>Blur, Radial Blur, Mosaic that hides a face or number plate and follows it</p></div>
+<div><h3>Repair</h3><p>Temporal and spatial denoise, Sharpen, Deflicker, purple fringe removal</p></div>
+</div></div></section>
+
+<style>
+.edit{background:#0c0c0e}
+.eh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 56px;align-items:end}
+.tl{margin-top:36px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);font-size:13px}
+.tr{display:grid;grid-template-columns:46px minmax(0,1fr);border-top:1px solid var(--line)}.tr>b{display:grid;place-items:center;color:var(--dim);font-weight:600;border-right:1px solid var(--line)}
+.tr>div{position:relative;height:46px}.tr.v>div{height:60px}.ruler>div{height:28px;background:linear-gradient(#54b45c,#54b45c) 0 100%/62% 3px no-repeat,linear-gradient(#ff4d45,#ff4d45) 100% 100%/38% 3px no-repeat;color:var(--dim)}
+.ruler{border-top:0}.ruler span{position:absolute;top:4px}
+.cl{position:absolute;top:4px;bottom:4px;border-radius:5px;padding:4px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:500;color:#fff}
+.cl.im{background-size:auto 100%;text-shadow:0 1px 3px #000,0 0 8px #000}.tls{position:relative}
+.ph{position:absolute;top:0;bottom:0;left:calc(46px + (100% - 46px)*.44);width:2px;background:#ff5147;z-index:2}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 36px;margin-top:40px}.cols p{color:var(--soft);margin-top:7px;font-size:16px}
+.keys{margin-top:44px;display:flex;flex-wrap:wrap;gap:12px 26px;color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-top:26px}
+kbd{font:600 14px/1 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(--raise);border:1px solid #4a4a53;border-bottom-width:3px;border-radius:6px;padding:6px 9px;margin-right:7px;display:inline-block;white-space:nowrap}
+@media(max-width:900px){.cols{grid-template-columns:1fr 1fr}.eh{grid-template-columns:1fr}}@media(max-width:480px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="edit band" id="dung"><div class="w">
+<div class="eh"><h2>Finish the edit without changing software</h2><p class="lead">Four pages: Media, Edit, Color, Deliver. The layout adapts to landscape or 9:16 vertical projects.</p></div>
+<div class="tl" role="img" aria-label="Timeline illustration: a title track, two video tracks, a voice track and a music track; the green line on the ruler is rendered, the red line is not"><div class="tls"><div class="ph"></div>
+<div class="tr ruler"><b></b><div><span style="left:6px">00:00</span><span style="left:33%">00:05</span><span style="left:66%">00:10</span></div></div>
+<div class="tr"><b>V3</b><div><span class="cl" style="left:8%;width:26%;background:#8f5f1f">Title: Saigon, early morning</span></div></div>
+<div class="tr"><b>V2</b><div><span class="cl" style="left:46%;width:50%;background:#5b606c">Adjustment layer</span></div></div>
+<div class="tr v"><b>V1</b><div><span class="cl im" style="left:0;width:38%;background-image:linear-gradient(#3567b055,#3567b055),url(../../cinehue-pc/img/done-1.jpg)">Shot 01</span><span class="cl im" style="left:38.3%;width:30%;background-image:linear-gradient(#3567b055,#3567b055),url(../../cinehue-pc/img/done-2.jpg)">Shot 02</span><span class="cl im" style="left:68.6%;width:31.4%;background-image:linear-gradient(#3567b055,#3567b055),url(../../cinehue-pc/img/done-3.jpg)">Shot 03</span></div></div>
+<div class="tr"><b>A1</b><div><span class="cl" style="left:14%;width:48%;background:#2b7f57">Voice-over</span></div></div>
+<div class="tr"><b>A2</b><div><span class="cl" style="left:0;width:100%;background:#22664a">Music</span></div></div>
+</div></div>
+<div class="cols">
+<div><h3>Multi-track editing</h3><p>Drag with snapping, ripple trim, speed changes and speed ramps that keep the pitch of the sound.</p></div>
+<div><h3>Titles, transitions, keyframes</h3><p>Animated titles, chroma key, blending, adjustment layers, and keyframes you drag on the timeline.</p></div>
+<div><h3>Record voice to picture</h3><p>A 3-2-1 count, then the microphone records while the video plays. The take lands in place on the voice track.</p></div>
+<div><h3>Stabilisation</h3><p>Analysed on your PC. Choose Smooth to keep the movement, or Tripod for a locked-off shot.</p></div>
+<div><h3>Automatic captions</h3><p>Vietnamese and English speech, recognised on your PC. Each sentence becomes a title clip you can edit.</p></div>
+<div><h3>Reverse</h3><p>Play picture and sound backwards. Press again to go back.</p></div>
+<div><h3>Freeze frame</h3><p>Hold the frame at the playhead for 2 seconds. What follows moves along.</p></div>
+<div><h3>Custom frame size</h3><p>Type the size you need for a project or an export. A different shape gets black bars, never a stretched picture.</p></div>
+</div>
+<div class="keys" aria-label="Shortcuts"><span><kbd>J K L</kbd>shuttle and play</span><span><kbd>C</kbd>blade</span><span><kbd>Q W</kbd>ripple trim start, end</span><span><kbd>Ctrl K</kbd>cut at playhead</span><span><kbd>Alt S</kbd>add node</span><span><kbd>Shift D</kbd>compare with original</span><span>The full shortcut list is in the app.</span></div>
+</div></section>
+
+<style>
+.raw{background:var(--pink);color:#22040f}.raw .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px}
+.raw .lead{color:#3b0a1c}.raw ul{margin:0;padding:0;list-style:none}.raw li{padding:15px 0;border-top:1.5px solid #22040f55}.raw li b{display:block;font:700 21px/1.3 var(--disp)}
+@media(max-width:820px){.raw .w{grid-template-columns:1fr}}
+</style>
+<section class="raw band"><div class="w"><div><h2>Open RAW files straight from the camera</h2><p class="lead" style="margin-top:16px">Set exposure, colour temperature, tint and highlight recovery on the original data, before the picture reaches the nodes.</p></div>
+<ul><li><b>RAW photos</b>DNG, ARW, NEF, CR2, CR3, RAF, ORF, RW2, PEF</li><li><b>CinemaDNG and RAW sequences</b>Turned into 10-bit ProRes 422 HQ video that cuts and plays smoothly; the originals stay as they are</li><li><b>Not supported yet</b>BRAW, R3D and ARRIRAW</li></ul></div></section>
+
+<style>
+.duo .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px 72px;align-items:center}
+.duo ol{margin:30px 0 0;padding:0;list-style:none;counter-reset:s}.duo li{padding:16px 0;border-top:1px solid var(--line);color:var(--soft)}.duo li b{display:block;color:var(--ink);font:700 19px/1.35 var(--disp)}
+.rig{position:relative;padding:0 0 26px 15%}
+.mon{background:#26262a;border:1px solid #505059;border-radius:12px;padding:10px 10px 12px}.mon img{width:100%;border-radius:4px;aspect-ratio:16/10;object-fit:cover;object-position:50% 0}
+.std{width:26%;height:44px;margin:0 auto;background:linear-gradient(90deg,#1e1e21,#3a3a40 50%,#1e1e21)}.std+div{width:46%;height:9px;margin:0 auto;border-radius:9px 9px 0 0;background:#3a3a40}
+.phone{position:absolute;left:0;bottom:0;width:27%;border:5px solid #08080a;outline:1px solid #5a5a63;border-radius:20px;overflow:hidden;box-shadow:0 20px 40px #000a}
+@media(max-width:820px){.duo .w{grid-template-columns:1fr}}
+</style>
+<section class="duo band" id="dienthoai"><div class="w">
+<div><h2>Start on the phone, finish on the PC</h2>
+<ol><li><b>Back up the project on your phone</b>CineHue for Android packs the project into one .cinehue file.</li><li><b>Open the same project on the PC</b>The timeline, nodes and windows are read back. Grading uses the same formulas as the phone.</li><li><b>Take it back</b>Save it and carry on with it on the phone when you need to.</li></ol></div>
+<div class="rig"><div class="mon"><img src="../../cinehue-pc/img/pc.jpg" alt="Illustration of a street project open in CineHue PC"></div><div class="std"></div><div></div><img class="phone" src="../../cinehue-pc/img/phone.jpg" alt="Illustration of the same project in CineHue on a phone"></div>
+</div></section>
+
+<style>
+.fast{background:var(--panel)}.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:38px 0 14px;gap:8px}
+.path div{background:var(--raise);padding:18px 20px;border-radius:8px}.path b{display:block;font:700 20px/1.3 var(--disp)}.path span{color:var(--soft);font-size:15px}
+.path .gpu{background:#2e5f36}.path .gpu span{color:#dff2e0}
+@media(max-width:820px){.path{grid-template-columns:1fr 1fr}}@media(max-width:420px){.path{grid-template-columns:1fr}}
+</style>
+<section class="fast band"><div class="w"><h2>The graphics card does the heavy lifting</h2><p class="lead" style="margin-top:14px">When the driver supports it, the picture stays on the card from decoding to grading, with no copying back and forth through memory.</p>
+<div class="path"><div><b>Source file</b><span>Video on your drive</span></div><div class="gpu"><b>Decode</b><span>On the card</span></div><div class="gpu"><b>Grade</b><span>On the card</span></div><div class="gpu"><b>Export</b><span>H.264 or HEVC on the card</span></div></div>
+<div class="cols"><div><h3>Render cache</h3><p>Pause for 2 seconds and the app renders the heavy parts, then plays them from disk.</p></div><div><h3>Playback at 1/1, 1/2, 1/4</h3><p>Lower resolution while playing, for smoothness. Full sharpness when paused, and the export does not change.</p></div><div><h3>720p proxies</h3><p>Made automatically for video above 1080p when turned on. The Color page always uses the original.</p></div><div><h3>No suitable card?</h3><p>The app exports H.264 on the processor instead.</p></div></div>
+</div></section>
+
+<style>
+.all .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px;margin-top:38px}.all ul{margin:12px 0 0;padding:0;list-style:none;color:var(--soft);font-size:16px}.all li{padding:9px 0;border-top:1px solid var(--line)}
+@media(max-width:980px){.all .g{grid-template-columns:1fr 1fr}}@media(max-width:560px){.all .g{grid-template-columns:1fr}}
+</style>
+<section class="raw band" id="xuat"><div class="w"><div><h2>Export for social media, post-production and broadcast</h2><p class="lead" style="margin-top:16px">Formats of 10 bits and more are rendered from a 16-bit picture. Frame rates from 23.976 to 60 fps.</p></div>
+<ul><li><b>Sharing</b>H.264, H.265/HEVC, AV1 10-bit</li><li><b>Film and post</b>ProRes from Proxy to 4444 XQ, DNxHR from LB to 444, CineForm, FFV1, 10-bit uncompressed</li><li><b>Broadcast</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p or 720p</li><li><b>Image sequences and sound</b>10-bit DPX, 16-bit TIFF and PNG, 24-bit WAV</li><li><b>Not yet</b>1080i, HDR, 10-bit HEVC and DCP</li></ul></div></section>
+
+<section class="all band" id="chucnang"><div class="w"><h2>Every feature</h2><div class="g"><div><h3>Grading</h3><ul><li>Multi-row node tree; rename, disable or reset each node</li><li>Primaries as wheels or bars</li><li>Luma, Red, Green and Blue curves</li><li>HSL for 8 colour ranges</li><li>Qualifier; ellipse, rectangle, gradient and pen windows</li><li>Track windows forward and back</li><li>Waveform, Parade, Vectorscope, Histogram</li><li>Match colour to a reference clip</li><li>Paste a grade to every clip, or take the previous clip’s</li><li>Node tree presets, imported and exported as files</li></ul></div><div><h3>Editing</h3><ul><li>Multiple video and audio tracks with snapping</li><li>Cut, ripple delete, duplicate, markers</li><li>Speed changes and speed ramps</li><li>Reverse and freeze frame</li><li>10 transitions: dissolve, dip, wipe, slide, push, zoom, iris, blur</li><li>Keyframes for position, scale, rotation and opacity</li><li>Motion blur 0–360°</li><li>Blend modes and adjustment layers</li><li>Chroma key and AI background removal</li><li>Smooth or Tripod stabilisation</li></ul></div><div><h3>Titles and sound</h3><ul><li>11 title styles, and your own fonts</li><li>Outline, shadow, glow and text background</li><li>In, out and loop animations</li><li>Automatic captions in Vietnamese and English</li><li>Voice-over to picture, with a countdown</li><li>Music that ducks under speech</li><li>Volume fades and keyframes</li><li>Detach sound from picture</li><li>Speed changes that keep pitch</li></ul></div><div><h3>Media and export</h3><ul><li>Drop video, photos and music into the window</li><li>RAW photos and CinemaDNG</li><li>Open and save .cinehue projects from the phone</li><li>Landscape or portrait layout</li><li>720p proxies and render cache</li><li>Export H.264, HEVC, AV1, ProRes, DNxHR</li><li>DPX, TIFF and PNG sequences, WAV sound</li><li>Custom frame sizes</li><li>Three quality levels, and the fastest encoder picked for you</li></ul></div></div></div></section>
+
+<style>
+.buy{background:var(--paper);color:#1b1a1d}.buy .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 72px;align-items:start}
+.buy .lead{color:#48464d;margin-top:16px}.ticket{background:#fff;border-radius:14px;padding:clamp(22px,3vw,36px)}
+.ticket .p{font:700 clamp(30px,3.6vw,44px)/1.1 var(--disp);letter-spacing:-.02em}.ticket .s{color:#5a5860;margin:8px 0 22px}
+.buy .btn{color:#1b1a1d;border-color:#8b8992}.buy .btn.go{background:var(--pink-d);border-color:var(--pink-d);color:#fff}.buy .btn.go:hover{background:#96103e}
+.mail{margin-top:18px;font-size:15px;color:#48464d;overflow-wrap:anywhere}.mail b{color:#1b1a1d}
+.buy ul{margin:24px 0 0;padding:0;list-style:none}.buy li{border-top:1px solid #c9c7c3;padding:12px 0}
+@media(max-width:820px){.buy .w{grid-template-columns:1fr}}
+</style>
+<section class="buy band" id="mua"><div class="w">
+<div><h2>Register for CineHue PC</h2><p class="lead">CineHue PC is being finished before it goes on sale. Send us an email and you will get the price and a link to buy when it is ready.</p>
+<ul><li>An .msi installer, or a portable version you unzip and run</li><li>Interface in English and Vietnamese</li><li>Video, photos and AI analysis stay on your PC</li></ul></div>
+<div class="ticket"><p class="p" id="price">On sale soon</p><p class="s" id="psub">The price will be announced at launch.</p>
+<div class="cta"><a class="btn go" id="buy" href="mailto:cineapps.studio@gmail.com?subject=CineHue%20PC%20registration&body=Hi%20CineApps%2C%20please%20tell%20me%20when%20CineHue%20PC%20goes%20on%20sale.%0A%0AMy%20graphics%20card%3A%20">Register by email</a><button class="btn" id="copy" type="button">Copy the email address</button></div>
+<p class="mail">Email: <b>cineapps.studio@gmail.com</b><br>Or ask in the <a href="https://www.facebook.com/groups/1384371320349853" target="_blank" rel="noopener">CineApps Crew Facebook group (in Vietnamese)</a>.</p></div>
+</div></section>
+
+<style>
+.spec .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 64px}
+dl{margin:0}.spec dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}.spec dt{color:var(--dim)}dd{margin:0}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:18px 34px 18px 0;font:600 18px/1.4 'Be Vietnam Pro',sans-serif;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:24px;color:var(--dim)}details[open] summary::after{content:"–"}details p{color:var(--soft);padding:0 0 20px;max-width:66ch}
+@media(max-width:820px){.spec .w{grid-template-columns:1fr}}@media(max-width:480px){.spec dl div{grid-template-columns:1fr}}
+</style>
+<section class="spec band" id="cauhinh"><div class="w"><h2>Will it run on your PC?</h2><dl>
+<div><dt>Operating system</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+<div><dt>Graphics card</dt><dd>OpenGL 3.3, usually a PC from about 2012 or later, with an up-to-date driver</dd></div>
+<div><dt>Export on the card</dt><dd>NVIDIA (NVENC), Intel (Quick Sync), AMD and others through Media Foundation</dd></div>
+<div><dt>Export formats</dt><dd>MP4, MOV, MXF, MKV, image sequences and WAV; <a href="#xuat">see the list</a></dd></div>
+<div><dt>Internet</dt><dd>Only to download the caption model the first time: 41 MB for English, 74 MB for Vietnamese</dd></div>
+<div><dt>Disk</dt><dd>The render cache uses up to 10 GB by default; you can change it in the app</dd></div>
+</dl></div></section>
+
+<section class="spec band" id="hoidap" style="padding-top:0"><div class="w"><h2>FAQ</h2><div>
+<details open><summary>Does Pro on the phone include the PC version?</summary><p>CineHue Pro on Google Play and CineHue PC are separate products. Any benefit for Pro owners will be announced together with the price.</p></details>
+<details><summary>Do I need a phone or the Android app?</summary><p>No. Create a project on the PC and drop video, photos and music into the window. You only need a .cinehue file to move a project between the two.</p></details>
+<details><summary>What if Windows says “Windows protected your PC”?</summary><p>The app has no code-signing certificate yet, so SmartScreen may warn you. Install only files you got directly from CineApps; then choose More info and Run anyway.</p></details>
+<details><summary>Does HDR video stay HDR?</summary><p>Not yet. HLG and HDR10 video is converted to SDR in the viewer and in the export.</p></details>
+<details><summary>Does CineHue PC send my video anywhere?</summary><p>No. Grading, AI analysis and captions all run on your PC. The app goes online only to download the caption model the first time you use it. See the <a href="../../privacy/#pc-en">privacy policy</a>.</p></details>
+<details><summary>Is there a macOS version?</summary><p>Only Windows for now.</p></details>
+</div></div></section>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:34px var(--g) 40px;color:var(--dim);font-size:15px}.foot .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}.foot a{color:var(--soft);padding:8px 0}.foot .logo{color:var(--ink)}.foot small{flex-basis:100%;font-size:14px}
+</style>
+<footer class="foot"><div class="w"><a class="logo" href="https://cineapps-studio.github.io/en/"><img src="../../cinehue-pc/img/cineapps-icon.svg" alt="" width="32" height="32">CineApps</a><a href="https://cineapps-studio.github.io/en/apps/cinehue/">CineHue for Android</a><a href="https://cineapps-studio.github.io/privacy/#pc-en">Privacy</a><a href="https://www.youtube.com/@cineappsvn" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener">Facebook</a><small>© 2026 Võ Tuấn Quốc · CineApps. Windows and the names of standards and formats mentioned belong to their owners.</small></div></footer>
+
+<script>
+{
+/* ===== ON SALE: fill in the price and payment link, then set open to true ===== */
+const SALE={open:false,price:'',note:'',url:''};
+const $=i=>document.getElementById(i);
+if(SALE.open&&SALE.price&&SALE.url){$('price').textContent=SALE.price;$('psub').textContent=SALE.note;$('buy').textContent='Buy CineHue PC';$('buy').href=SALE.url}
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('cineapps.studio@gmail.com');b.textContent='Copied'}catch{b.textContent='Copy the address below'}setTimeout(()=>b.textContent='Copy the email address',2500)};
+
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const vid=()=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';return v};
+const img=s=>{const m=new Image;m.src=s;return m};
+
+
+{const T=[['Alone on the bridge','Pale amber, deep shadows',2,'Someone alone on a bridge against a golden sky'],['Morning canal','Honey, early sun',1,'A canal, a row of trees and a white railing'],['The park','Warm film, golden grass',3,'Someone walking a dog in a roadside park'],['Streets by the bridge','Cream and terracotta',4,'A bridge with the streets behind it']];
+const c=$('bac'),x=c.getContext('2d'),v=vid(),box=$('ba');let k=0,cut=.5,on=false,run=!still,log,done;
+$('tabs').innerHTML=T.map((t,i)=>`<button data-b="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
+const paint=()=>{const w=Math.round(1280*cut);if(v.readyState>1&&v.videoHeight){x.drawImage(v,0,720,1280,720,0,0,1280,720);if(w)x.drawImage(v,0,0,w,720,0,0,w,720)}else if(done.complete&&log.complete&&done.width){x.drawImage(done,0,0,1280,720);if(w)x.drawImage(log,0,0,w,720,0,0,w,720)}};
+const loop=()=>{paint();if(on&&run)requestAnimationFrame(loop)};
+const go=()=>{$('bap').textContent=run?'Pause video':'Play video';if(on&&run){if(!v.src)v.src=`../../cinehue-pc/img/clip-${T[k][2]}.mp4`;v.play().catch(()=>{});loop()}else{v.pause();paint()}};
+const pick=i=>{k=i;v.pause();v.removeAttribute('src');v.load();log=img(`../../cinehue-pc/img/log-${T[k][2]}.jpg`);done=img(`../../cinehue-pc/img/done-${T[k][2]}.jpg`);log.onload=done.onload=paint;$('bai').src=done.src;$('bai').alt=T[k][3]+', graded';document.querySelectorAll('[data-b]').forEach((b,n)=>b.setAttribute('aria-pressed',n===k));go()};
+$('bax').oninput=e=>{cut=e.target.value/100;box.style.setProperty('--x',e.target.value+'%');paint()};
+v.onloadeddata=v.onseeked=paint;$('bap').onclick=()=>{run=!run;go()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.b)};
+pick(0);new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;go()},{rootMargin:'100px'}).observe(box)}
+
+
+{const E=[['Light Rays','Sunbeams across the frame','rays',1],['Halation','An orange halo around highlights','halation',2],['Soft Glow','Highlights that bloom softly','softglow',3],['Mist','Light spreading like a filter','mist',4],['Lens Flare','A light flaring in the lens','flare',2],['Relight','Add a light source','relight',3]];
+$('fxt').innerHTML=E.map((e,i)=>`<button data-e="${i}" aria-pressed="${!i}">${e[0]}<small>${e[1]}</small></button>`).join('');
+$('fxt').onclick=v=>{const b=v.target.closest('button');if(!b)return;const e=E[b.dataset.e];$('fxa').src=`../../cinehue-pc/img/fx-${e[2]}.jpg`;$('fxa').alt=`The frame with the ${e[0]} effect`;$('fx0').src=`../../cinehue-pc/img/base-${e[3]}.jpg`;$('fxn').textContent=e[0];$('fxt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('fxx').oninput=v=>$('fxb').style.setProperty('--x',v.target.value+'%')}
+
+
+const NODES=[['Balance',[['exp','Exposure',-100,100],['temp','Temperature',-100,100],['con','Contrast',-100,100],['sat','Saturation',-100,100]]],['Colour wheels'],['Qualifier',[['hue','Selection hue',-100,100],['fsat','Selection saturation',-100,100]]],['Halation',[['hal','Strength',0,100]]],['Vignette',[['vig','Strength',0,100]]],['S-Log3 → 709',[],'Converts S-Log3 / S-Gamut3.Cine to Rec.709. It always comes last, so every node before it works on Log data with the full range of light.']];
+const WH=['Shadows','Midtones','Highlights'];
+
+const LOOK=[
+{n:3,key:0.03,name:'Orange trousers',p:{exp:34,temp:24,con:36,sat:12,hue:0,fsat:10,hal:35,vig:25},w:[[0.02,-0.01],[0,0],[0.09,0.09]]},
+{n:1,key:0.12,name:'Sun and water',p:{exp:6,temp:40,con:44,sat:22,hue:0,fsat:0,hal:30,vig:25},w:[[0.03,0.0],[0,0],[0.13,0.21]]},
+{n:2,key:0.1,name:'Sky',p:{exp:-2,temp:46,con:68,sat:18,hue:0,fsat:0,hal:30,vig:30},w:[[0.03,0.0],[0,0],[0.37,0.25]]},
+{n:4,key:0.2,name:'Greenery',p:{exp:-26,temp:44,con:66,sat:26,hue:-4,fsat:-15,hal:25,vig:25},w:[[0.03,0.0],[0,0],[0.14,0.24]]}];
+let S,sel=1,clip=0,cmp=true,cut=.42,raf=0,play=!still,seen=true,tick=0;
+const fresh=()=>{const L=LOOK[clip];S={on:[1,1,1,1,1,1],w:L.w.map(a=>[...a]),...L.p}};fresh();
+$('nodes').innerHTML=NODES.map((n,i)=>`<div class="nd"><canvas width="224" height="126"></canvas><button class="pick" data-n="${i}">${i+1}. ${n[0]}</button><button class="sw" data-s="${i}"></button></div>`).join('');
+$('strip').innerHTML=LOOK.map((s,i)=>`<button data-c="${i}" aria-label="Clip ${i+1}"><img src="../../cinehue-pc/img/done-${s.n}.jpg" alt=""><b>0${i+1}</b></button>`).join('');
+const nds=[...document.querySelectorAll('.nd')];
+
+const cv=$('gl'),gl=cv.getContext('webgl',{preserveDrawingBuffer:true}),V=vid();
+const FS=`precision highp float;varying vec2 v;uniform sampler2D t;uniform float on[6];uniform float n,cut,half_,key,exp_,temp,con,sat,hue,fsat,hal,vig;uniform vec2 w0,w1,w2;
+float L(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
+vec3 src(vec2 p){p=clamp(p,vec2(.001),vec2(.999));return texture2D(t,vec2(p.x,mix(p.y,p.y*.4985,half_))).rgb;}
+vec3 dec(vec3 x){vec3 c=x*1023.;return mix((c-95.)*.01125/76.2102947,pow(vec3(10.),(c-420.)/261.5)*.19-.01,step(171.2102947,c));}
+vec3 disp(vec3 l){vec3 x=max(l,0.)*.6;return pow(clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.),vec3(1./2.4));}
+vec3 rgb(vec2 p){float a=atan(p.y,p.x);vec3 k=.5+.5*cos(a-vec3(0.,2.094,4.189));return (k-L(k))*length(p);}
+vec3 hsv(vec3 c){vec4 K=vec4(0.,-1./3.,2./3.,-1.);vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g));vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));float d=q.x-min(q.w,q.y);return vec3(abs(q.z+(q.w-q.y)/(6.*d+1e-6)),d/(q.x+1e-6),q.x);}
+vec3 un(vec3 c){vec3 p=abs(fract(c.xxx+vec3(1.,2./3.,1./3.))*6.-3.);return c.z*mix(vec3(1.),clamp(p-1.,0.,1.),c.y);}
+void main(){vec3 c=src(v);
+if(v.x>=cut){
+
+vec3 m=vec3(0.);for(int i=0;i<12;i++){float a=float(i)*2.4,r=sqrt(float(i)+.5)*3.;vec3 s=src(v+vec2(cos(a),sin(a))*r*vec2(1./1280.,1./720.));m+=s-L(s);}c=L(c)+mix(c-L(c),m/12.,smoothstep(.09,.03,length(c-L(c)-m/12.)+length(m/12.)*.4));
+if(on[0]>.5&&n>-.5){c+=exp_*2.*.0769495+log(vec3(1.+temp*.6,1.,1.-temp*.4))*.111015;c=.41+(c-.41)*(1.+con);float y=L(c);c=y+(c-y)*(1.+sat);}
+if(on[1]>.5&&n>.5){float l=L(c);c+=.16*(rgb(w0)*(1.-smoothstep(.2,.42,l))+rgb(w1)*max(1.-abs(l-.41)*5.,0.)+rgb(w2)*smoothstep(.4,.62,l));}
+if(on[2]>.5&&n>1.5){vec3 z=clamp(c,0.,1.),h=hsv(z);float d=abs(fract(h.x-key+.5)-.5);float k=(1.-smoothstep(.05,.12,d))*smoothstep(.05,.18,h.y);vec3 g=h;g.x=fract(h.x+hue*.5+1.);g.y=clamp(h.y*(1.+fsat),0.,1.);c+=(un(g)-z)*k;}
+if(on[3]>.5&&n>2.5){float b=0.;for(int i=0;i<20;i++){float a=float(i)*2.4,r=sqrt(float(i)+.5)*6.;b+=smoothstep(.46,.58,L(src(v+vec2(cos(a),sin(a))*r*vec2(1./1280.,1./720.))));}c+=vec3(.16,.052,.012)*b/20.*hal;}
+if(on[4]>.5&&n>3.5){vec2 q=v-.5;c-=vig*.32*smoothstep(.12,.8,dot(q,q)*1.7);}
+if(on[5]>.5&&n>4.5){vec3 l=dec(clamp(c,0.,1.));l=vec3(dot(l,vec3(1.62695,-0.54014,-0.08681)),dot(l,vec3(-0.17852,1.41794,-0.23943)),dot(l,vec3(-0.04444,-0.19592,1.24036)));c=disp(l);}
+}gl_FragColor=vec4(c,1.);}`;
+const U={},UN=['temp','con','sat','hue','fsat','hal','vig'];let ok=false,pic;
+if(gl){const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();
+gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);
+if(gl.getProgramParameter(p,gl.LINK_STATUS)){ok=true;gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+for(const k of['on','n','cut','half_','key','exp_','w0','w1','w2',...UN])U[k]=gl.getUniformLocation(p,k);
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[q,r]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,q,r);cv.width=1280;cv.height=720}}
+
+function plain(){ok=false;cv.style.display='none';$('view').classList.add('nogl');$('lg').src=`../../cinehue-pc/img/log-${LOOK[clip].n}.jpg`;nds.forEach((d,i)=>{const m=img(`../../cinehue-pc/img/${i<5?'log':'done'}-${LOOK[clip].n}.jpg`),k=clip;m.onload=()=>{if(k===clip)d.firstChild.getContext('2d').drawImage(m,0,0,224,126)};d.querySelector('.sw').hidden=true})}
+if(!ok)plain();
+function pass(n,c){for(const k of UN)gl.uniform1f(U[k],S[k]/100);gl.uniform1f(U.exp_,S.exp/100);gl.uniform1f(U.n,n);gl.uniform1f(U.cut,c);gl.uniform1fv(U.on,S.on);S.w.forEach((w,i)=>gl.uniform2f(U['w'+i],w[0],w[1]));gl.drawArrays(gl.TRIANGLES,0,3)}
+let dirty=true;
+function render(){raf=0;const live=V.readyState>1&&V.videoHeight,s=live?V:pic&&pic.complete&&pic.width?pic:null;if(s)try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);gl.uniform1f(U.half_,live?1:0);gl.uniform1f(U.key,LOOK[clip].key);
+if(dirty||tick%20===0){dirty=false;gl.viewport(0,0,224,126);nds.forEach((d,i)=>{pass(i,0);d.firstChild.getContext('2d').drawImage(cv,0,594,224,126,0,0,224,126)})}
+gl.viewport(0,0,1280,720);pass(5,cmp?cut:0)}catch{plain();ui()}
+tick++;if(play&&seen&&ok)raf=requestAnimationFrame(render)}
+function draw(){dirty=true;if(ok&&!raf)raf=requestAnimationFrame(render)}
+function motion(){$('play').textContent=play?'Pause':'Play';if(!ok)return;if(play&&seen){if(!V.src)V.src=`../../cinehue-pc/img/clip-${LOOK[clip].n}.mp4`;V.play().catch(()=>{})}else V.pause();draw()}
+function load(){V.pause();V.removeAttribute('src');V.load();pic=img(`../../cinehue-pc/img/log-${LOOK[clip].n}.jpg`);pic.onload=draw;$('view').querySelector('img').src=`../../cinehue-pc/img/done-${LOOK[clip].n}.jpg`;motion();if(!ok)plain()}
+V.onloadeddata=draw;
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;motion()}).observe($('view'));
+
+const fmt=v=>(v>0?'+':'')+v;
+function wheel(c,i){const x=c.getContext('2d'),R=140;const paint=()=>{const r=R;x.clearRect(0,0,280,280);const g=x.createConicGradient(0,r,r);for(let k=0;k<=12;k++)g.addColorStop(k/12,`hsl(${360-k*30} 85% 58%)`);x.fillStyle=g;x.beginPath();x.arc(r,r,r-1,0,7);x.fill();x.fillStyle='#202024';x.beginPath();x.arc(r,r,r*.86,0,7);x.fill();x.strokeStyle='#ffffff33';x.lineWidth=2;x.beginPath();x.moveTo(r*.14,r);x.lineTo(r*1.86,r);x.moveTo(r,r*.14);x.lineTo(r,r*1.86);x.stroke();
+const px=r+S.w[i][0]*r*.86,py=r-S.w[i][1]*r*.86;x.strokeStyle='#ffffffaa';x.beginPath();x.moveTo(r,r);x.lineTo(px,py);x.stroke();x.lineWidth=4;x.strokeStyle='#fff';x.fillStyle='#000a';x.beginPath();x.arc(px,py,12,0,7);x.fill();x.stroke()};paint();
+let lp=null;const put=(a,b)=>{const m=Math.max(1,Math.hypot(a,b));S.w[i]=[a/m,b/m];paint();draw()};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);lp=[e.clientX,e.clientY]};c.onpointermove=e=>{if(!lp)return;put(S.w[i][0]+(e.clientX-lp[0])/60*.8,S.w[i][1]-(e.clientY-lp[1])/60*.8);lp=[e.clientX,e.clientY]};c.onpointerup=c.onpointercancel=()=>lp=null;c.ondblclick=()=>put(0,0);
+c.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){e.preventDefault();put(S.w[i][0]+d[0]*.05,S.w[i][1]+d[1]*.05)}}}
+function ui(){nds.forEach((d,i)=>{d.classList.toggle('on',i===sel);d.classList.toggle('off',!S.on[i]);d.querySelector('.pick').setAttribute('aria-pressed',i===sel);const w=d.querySelector('.sw');w.textContent=S.on[i]?'Disable node':'Enable node'});
+document.querySelectorAll('[data-c]').forEach((b,i)=>b.setAttribute('aria-pressed',i===clip));$('cmp').setAttribute('aria-pressed',cmp);$('view').classList.toggle('cmp',cmp);$('cut').hidden=!cmp;$('play').hidden=!ok;
+const P=NODES[sel][1];$('pal').innerHTML=!ok?`<p class="q">WebGL is off in this browser, so live grading is not available. You can still change clips and drag the white line to compare.</p>`:NODES[sel][2]?`<p class="q">${NODES[sel][2]}</p>`:P?`${sel===2?`<p class="q">Selection on this clip: ${LOOK[clip].name}</p>`:''}<div class="sl">${P.map(p=>`<label>${p[1]}<input type="range" id="r-${p[0]}" data-k="${p[0]}" min="${p[2]}" max="${p[3]}" value="${S[p[0]]}"><output>${fmt(S[p[0]])}</output></label>`).join('')}</div>`:`<div class="wheels">${WH.map(w=>`<div class="wh">${w}<canvas width="280" height="280" tabindex="0" role="application" aria-label="${w} colour wheel; use the arrow keys or drag"></canvas></div>`).join('')}</div>`;
+document.querySelectorAll('.wh canvas').forEach(wheel);draw()}
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.n)sel=+d.n;else if(d.s){S.on[d.s]=S.on[d.s]?0:1;sel=+d.s}else if(d.c){clip=+d.c;fresh();load()}else if(b.id==='play'){play=!play;motion();return}else if(b.id==='cmp')cmp=!cmp;else if(b.id==='rst'){fresh();cmp=true}ui()});
+$('app').addEventListener('input',e=>{if(e.target.id==='cut'){cut=e.target.value/100;$('view').style.setProperty('--x',e.target.value+'%');draw();return}const k=e.target.dataset.k;if(!k)return;S[k]=+e.target.value;e.target.nextElementSibling.textContent=fmt(S[k]);draw()});
+ui();load();
+}
+</script>
+</body>
+</html>

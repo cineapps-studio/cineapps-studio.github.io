@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CineHue PC</title>
+<title>CineHue PC – Chỉnh màu bằng node trên Windows</title>
 <meta name="claude:search" content="Trang giới thiệu và bán CineHue PC, phần mềm chỉnh màu và dựng video cho Windows của CineApps. Khách kéo thử bánh xe màu, bật tắt node trên video S-Log3 thật và kéo vạch so sánh trước sau của bốn cảnh ngay trong trang, rồi xem tính năng, cấu hình, hỏi đáp và cách đăng ký mua. Nền xám than kiểu phòng chỉnh màu. Landing page, product page.">
-<meta name="description" content="CineHue PC: chỉnh màu bằng node và dựng video trên Windows 10/11. Mở tiếp dự án từ điện thoại, xuất H.264 và HEVC bằng card đồ hoạ.">
+<meta name="description" content="CineHue PC: chỉnh màu bằng node và dựng video trên Windows 10/11. Scope màu, phụ đề tự động, mở tiếp dự án từ điện thoại, xuất H.264, HEVC, ProRes và DNxHR.">
 <meta name="theme-color" content="#131315">
 <link rel="icon" href="img/cinehue-icon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://cineapps-studio.github.io/cinehue-pc/">
+<link rel="alternate" hreflang="vi" href="https://cineapps-studio.github.io/cinehue-pc/">
+<link rel="alternate" hreflang="en" href="https://cineapps-studio.github.io/en/cinehue-pc/">
+<link rel="alternate" hreflang="x-default" href="https://cineapps-studio.github.io/en/cinehue-pc/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CineHue PC","url":"https://cineapps-studio.github.io/cinehue-pc/","inLanguage":["vi","en"],"applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","description":"Phần mềm chỉnh màu bằng node và dựng video cho Windows.","image":"https://cineapps-studio.github.io/cinehue-pc/img/og.jpg","author":{"@type":"Organization","name":"CineApps","url":"https://cineapps-studio.github.io/"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CineApps">
 <meta property="og:url" content="https://cineapps-studio.github.io/cinehue-pc/">
@@ -40,12 +44,14 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .logo{display:flex;align-items:center;gap:11px;font:700 19px/1 var(--disp);text-decoration:none;margin-right:auto;white-space:nowrap}
 .top nav{display:flex}.top nav a{padding:12px;text-decoration:none;color:var(--soft);font-size:15px}.top nav a:hover{color:var(--ink)}
 .top .btn{min-height:44px;padding:8px 18px;font-size:15px;margin-left:8px;white-space:nowrap}
+.lang{padding:12px 8px;font-size:15px;color:var(--soft);white-space:nowrap}.lang:hover{color:var(--ink)}
+@media(max-width:420px){.top .logo{font-size:0;gap:0}}
 .top nav a{white-space:nowrap}@media(max-width:1180px){.top nav{display:none}}
 </style>
 <header class="top"><div class="w">
 <a class="logo" href="#dau"><img src="img/cinehue-icon.svg" alt="" width="36" height="36">CineHue PC</a>
 <nav aria-label="Các phần"><a href="#sosanh">Trước và sau</a><a href="#mau">Chỉnh màu</a><a href="#fx">Hiệu ứng</a><a href="#dung">Dựng phim</a><a href="#dienthoai">Điện thoại và PC</a><a href="#chucnang">Chức năng</a><a href="#hoidap">Hỏi đáp</a></nav>
-<a class="btn go" href="#mua">Đăng ký mua</a>
+<a class="lang" href="../en/cinehue-pc/" hreflang="en" lang="en">English</a><a class="btn go" href="#mua">Đăng ký mua</a>
 </div></header>
 
 <main id="dau">
@@ -137,6 +143,9 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 <div><h3>Tách nền AI</h3><p>Tô lên thứ muốn giữ, AI bám theo suốt clip. Phân tích chạy trên máy bạn, video không gửi đi đâu.</p></div>
 <div><h3>LUT và Log</h3><p>Có sẵn LUT cho S-Log3, LogC3, LogC4, V-Log và F-Log2. Nhập .cube của bạn, xuất LUT .cube 33 hoặc 65 điểm.</p></div>
 <div><h3>Khớp màu giữa các clip</h3><p>Đưa màu của clip này về gần clip kia, hoặc chép cả cây node sang cảnh quay cùng điều kiện sáng.</p></div>
+<div><h3>Bốn scope màu</h3><p>Waveform, RGB Parade, Vectorscope có vạch màu da và Histogram. Đo đúng hình đang hiện, kể cả khi đang phát.</p></div>
+<div><h3>Xem riêng clip đang chỉnh</h3><p>Tạm bỏ các lớp khác, chuyển động và blend khỏi khung xem để nhìn rõ màu. Bản xuất không đổi.</p></div>
+<div><h3>DCTL của bạn</h3><p>Chạy file .dctl riêng ngay trong node, dùng chung với các công cụ còn lại.</p></div>
 </div>
 </div></div></section>
 
@@ -189,6 +198,10 @@ kbd{font:600 14px/1 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(
 <div><h3>Chữ, chuyển cảnh, keyframe</h3><p>Chữ có hiệu ứng, chroma key, blend, lớp chỉnh màu; keyframe kéo thẳng trên timeline.</p></div>
 <div><h3>Thu giọng theo hình</h3><p>Đếm 3-2-1 rồi thu micro trong lúc video chạy. Bản thu nằm khớp trên track giọng.</p></div>
 <div><h3>Chống rung</h3><p>Phân tích ngay trên PC, chọn Mượt để giữ chuyển động hoặc Khoá máy như đặt chân máy.</p></div>
+<div><h3>Phụ đề tự động</h3><p>Nhận dạng tiếng Việt và tiếng Anh ngay trên máy. Mỗi câu thành một clip chữ sửa được.</p></div>
+<div><h3>Tua ngược</h3><p>Đảo chiều cả hình lẫn tiếng. Bấm lần nữa để trở về như cũ.</p></div>
+<div><h3>Dừng hình</h3><p>Giữ khung hình tại playhead trong 2 giây, phần phía sau tự dời theo.</p></div>
+<div><h3>Khung hình tự nhập</h3><p>Gõ kích thước bạn cần khi tạo dự án hoặc khi xuất. Lệch tỉ lệ thì thêm viền đen, hình không méo.</p></div>
 </div>
 <div class="keys" aria-label="Phím tắt"><span><kbd>J K L</kbd>tua và phát</span><span><kbd>C</kbd>dao cắt</span><span><kbd>Q W</kbd>cắt dồn đầu, đuôi</span><span><kbd>Ctrl K</kbd>cắt tại playhead</span><span><kbd>Alt S</kbd>thêm node</span><span><kbd>Shift D</kbd>so với bản gốc</span><span>Bảng phím đầy đủ có sẵn trong app.</span></div>
 </div></section>
@@ -231,7 +244,10 @@ kbd{font:600 14px/1 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(
 .all .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px;margin-top:38px}.all ul{margin:12px 0 0;padding:0;list-style:none;color:var(--soft);font-size:16px}.all li{padding:9px 0;border-top:1px solid var(--line)}
 @media(max-width:980px){.all .g{grid-template-columns:1fr 1fr}}@media(max-width:560px){.all .g{grid-template-columns:1fr}}
 </style>
-<section class="all band" id="chucnang"><div class="w"><h2>Toàn bộ chức năng</h2><div class="g"><div><h3>Chỉnh màu</h3><ul><li>Cây node nhiều hàng, đổi tên, tắt, đặt lại từng node</li><li>Primaries dạng bánh xe hoặc thanh</li><li>Đường cong Luma, Red, Green, Blue</li><li>HSL cho 8 vùng màu</li><li>Qualifier, window elip, chữ nhật, gradient, bút vẽ</li><li>Track window tới và lùi</li><li>Khớp màu theo clip mẫu</li><li>Dán màu cho mọi clip, lấy màu clip trước</li><li>Preset cả cây node, nhập và xuất ra file</li></ul></div><div><h3>Dựng phim</h3><ul><li>Nhiều track hình và tiếng, có hít</li><li>Cắt, xoá dồn, nhân đôi, đặt mốc</li><li>Đổi tốc độ và speed ramp</li><li>10 chuyển cảnh: dissolve, dip, wipe, slide, push, zoom, iris, blur</li><li>Keyframe vị trí, tỉ lệ, xoay, độ mờ</li><li>Motion blur 0–360°</li><li>Chế độ hoà trộn, lớp chỉnh màu</li><li>Chroma key và tách nền AI</li><li>Chống rung Mượt hoặc Khoá máy</li></ul></div><div><h3>Chữ và âm thanh</h3><ul><li>11 mẫu chữ, dùng font riêng của bạn</li><li>Viền, bóng, phát sáng, nền chữ</li><li>Hiệu ứng vào, ra và lặp</li><li>Lồng tiếng theo hình, có đếm ngược</li><li>Nhạc tự nhỏ lại khi có lời nói</li><li>Fade và keyframe âm lượng</li><li>Tách tiếng khỏi hình</li><li>Đổi tốc độ vẫn giữ cao độ</li></ul></div><div><h3>Media và xuất</h3><ul><li>Kéo thả video, ảnh, nhạc vào cửa sổ</li><li>Ảnh RAW và CinemaDNG</li><li>Mở và lưu dự án .cinehue của điện thoại</li><li>Bố cục ngang hoặc dọc</li><li>Proxy 720p và render cache</li><li>Xuất H.264, HEVC từ 480p đến 4K</li><li>Ba mức chất lượng, tự chọn bộ mã hoá nhanh nhất</li></ul></div></div></div></section>
+<section class="raw band" id="xuat"><div class="w"><div><h2>Xuất cho mạng xã hội, hậu kỳ và truyền hình</h2><p class="lead" style="margin-top:16px">Các định dạng từ 10-bit trở lên được dựng từ hình 16-bit. Tốc độ từ 23.976 đến 60 hình/giây.</p></div>
+<ul><li><b>Chia sẻ</b>H.264, H.265/HEVC, AV1 10-bit</li><li><b>Phim và hậu kỳ</b>ProRes từ Proxy đến 4444 XQ, DNxHR từ LB đến 444, CineForm, FFV1, không nén 10-bit</li><li><b>Truyền hình</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p hoặc 720p</li><li><b>Dãy ảnh và âm thanh</b>DPX 10-bit, TIFF và PNG 16-bit, WAV 24-bit</li><li><b>Chưa có</b>1080i, HDR, HEVC 10-bit và DCP</li></ul></div></section>
+
+<section class="all band" id="chucnang"><div class="w"><h2>Toàn bộ chức năng</h2><div class="g"><div><h3>Chỉnh màu</h3><ul><li>Cây node nhiều hàng, đổi tên, tắt, đặt lại từng node</li><li>Primaries dạng bánh xe hoặc thanh</li><li>Đường cong Luma, Red, Green, Blue</li><li>HSL cho 8 vùng màu</li><li>Qualifier, window elip, chữ nhật, gradient, bút vẽ</li><li>Track window tới và lùi</li><li>Waveform, Parade, Vectorscope, Histogram</li><li>Khớp màu theo clip mẫu</li><li>Dán màu cho mọi clip, lấy màu clip trước</li><li>Preset cả cây node, nhập và xuất ra file</li></ul></div><div><h3>Dựng phim</h3><ul><li>Nhiều track hình và tiếng, có hít</li><li>Cắt, xoá dồn, nhân đôi, đặt mốc</li><li>Đổi tốc độ và speed ramp</li><li>Tua ngược và dừng hình</li><li>10 chuyển cảnh: dissolve, dip, wipe, slide, push, zoom, iris, blur</li><li>Keyframe vị trí, tỉ lệ, xoay, độ mờ</li><li>Motion blur 0–360°</li><li>Chế độ hoà trộn, lớp chỉnh màu</li><li>Chroma key và tách nền AI</li><li>Chống rung Mượt hoặc Khoá máy</li></ul></div><div><h3>Chữ và âm thanh</h3><ul><li>11 mẫu chữ, dùng font riêng của bạn</li><li>Viền, bóng, phát sáng, nền chữ</li><li>Hiệu ứng vào, ra và lặp</li><li>Phụ đề tự động tiếng Việt và tiếng Anh</li><li>Lồng tiếng theo hình, có đếm ngược</li><li>Nhạc tự nhỏ lại khi có lời nói</li><li>Fade và keyframe âm lượng</li><li>Tách tiếng khỏi hình</li><li>Đổi tốc độ vẫn giữ cao độ</li></ul></div><div><h3>Media và xuất</h3><ul><li>Kéo thả video, ảnh, nhạc vào cửa sổ</li><li>Ảnh RAW và CinemaDNG</li><li>Mở và lưu dự án .cinehue của điện thoại</li><li>Bố cục ngang hoặc dọc</li><li>Proxy 720p và render cache</li><li>Xuất H.264, HEVC, AV1, ProRes, DNxHR</li><li>Dãy ảnh DPX, TIFF, PNG và tiếng WAV</li><li>Kích thước khung hình tự nhập</li><li>Ba mức chất lượng, tự chọn bộ mã hoá nhanh nhất</li></ul></div></div></div></section>
 
 <style>
 .buy{background:var(--paper);color:#1b1a1d}.buy .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 72px;align-items:start}
@@ -260,7 +276,8 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:18px 34p
 <div><dt>Hệ điều hành</dt><dd>Windows 10 hoặc 11, 64-bit</dd></div>
 <div><dt>Card đồ hoạ</dt><dd>Hỗ trợ OpenGL 3.3, thường là máy từ khoảng 2012 trở lên, driver đã cập nhật</dd></div>
 <div><dt>Xuất bằng card</dt><dd>NVIDIA (NVENC), Intel (Quick Sync), AMD và card khác qua Media Foundation</dd></div>
-<div><dt>Định dạng xuất</dt><dd>MP4 H.264 hoặc HEVC, đến 4K tuỳ footage</dd></div>
+<div><dt>Định dạng xuất</dt><dd>MP4, MOV, MXF, MKV, dãy ảnh và WAV; <a href="#xuat">xem danh sách</a></dd></div>
+<div><dt>Internet</dt><dd>Chỉ cần khi tải mô hình phụ đề lần đầu: 74 MB cho tiếng Việt, 41 MB cho tiếng Anh</dd></div>
 <div><dt>Ổ đĩa</dt><dd>Render cache mặc định dùng tối đa 10 GB, đổi được trong app</dd></div>
 </dl></div></section>
 
@@ -269,6 +286,7 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:18px 34p
 <details><summary>Có cần điện thoại hay bản Android để dùng không?</summary><p>Không. Bạn tạo dự án mới trên PC và kéo thả video, ảnh, nhạc vào cửa sổ. File .cinehue chỉ cần khi muốn làm tiếp dự án giữa hai máy.</p></details>
 <details><summary>Windows báo “Windows protected your PC” khi cài thì sao?</summary><p>App hiện chưa có chứng chỉ ký mã nên SmartScreen có thể cảnh báo. Chỉ cài file nhận trực tiếp từ CineApps, khi đó chọn More info rồi Run anyway.</p></details>
 <details><summary>Video HDR có giữ được HDR không?</summary><p>Chưa. Video HLG và HDR10 được chuyển về SDR khi xem trước và khi xuất.</p></details>
+<details><summary>CineHue PC có gửi video của tôi đi đâu không?</summary><p>Không. Chỉnh màu, phân tích AI và phụ đề đều chạy trên máy bạn. App chỉ lên mạng để tải mô hình phụ đề khi bạn dùng lần đầu. Xem <a href="../privacy/#pc-vi">chính sách quyền riêng tư</a>.</p></details>
 <details><summary>Có bản cho macOS không?</summary><p>Hiện chỉ có bản Windows.</p></details>
 </div></div></section>
 </main>
@@ -276,7 +294,7 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:18px 34p
 <style>
 .foot{border-top:1px solid var(--line);padding:34px var(--g) 40px;color:var(--dim);font-size:15px}.foot .w{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}.foot a{color:var(--soft);padding:8px 0}.foot .logo{color:var(--ink)}.foot small{flex-basis:100%;font-size:14px}
 </style>
-<footer class="foot"><div class="w"><a class="logo" href="https://cineapps-studio.github.io/"><img src="img/cineapps-icon.svg" alt="" width="32" height="32">CineApps</a><a href="https://cineapps-studio.github.io/apps/cinehue/">CineHue cho Android</a><a href="https://cineapps-studio.github.io/privacy/">Quyền riêng tư</a><a href="https://www.youtube.com/@cineappsvn" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener">Facebook</a><small>© 2026 Võ Tuấn Quốc · CineApps. Windows và tên các chuẩn, định dạng được nhắc tới thuộc về chủ sở hữu tương ứng.</small></div></footer>
+<footer class="foot"><div class="w"><a class="logo" href="https://cineapps-studio.github.io/"><img src="img/cineapps-icon.svg" alt="" width="32" height="32">CineApps</a><a href="https://cineapps-studio.github.io/apps/cinehue/">CineHue cho Android</a><a href="https://cineapps-studio.github.io/privacy/#pc-vi">Quyền riêng tư</a><a href="https://www.youtube.com/@cineappsvn" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener">Facebook</a><small>© 2026 Võ Tuấn Quốc · CineApps. Windows và tên các chuẩn, định dạng được nhắc tới thuộc về chủ sở hữu tương ứng.</small></div></footer>
 
 <script>
 {

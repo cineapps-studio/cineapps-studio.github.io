@@ -1,0 +1,295 @@
+"""English text of cinehue-pc/index.html. build.py swaps each Vietnamese string for its English one and
+stops if any Vietnamese is left, so a change on the Vietnamese page must be followed here."""
+import re
+
+PAIRS = [l.split(" ||| ") for l in r'''
+<html lang="vi"> ||| <html lang="en">
+CineHue PC – Chỉnh màu bằng node trên Windows ||| CineHue PC – Node-based colour grading on Windows
+Trang giới thiệu và bán CineHue PC, phần mềm chỉnh màu và dựng video cho Windows của CineApps. Khách kéo thử bánh xe màu, bật tắt node trên video S-Log3 thật và kéo vạch so sánh trước sau của bốn cảnh ngay trong trang, rồi xem tính năng, cấu hình, hỏi đáp và cách đăng ký mua. Nền xám than kiểu phòng chỉnh màu. ||| Product page for CineHue PC, the CineApps colour grading and video editing software for Windows. Visitors try the colour wheels and nodes on real S-Log3 video, compare four shots before and after, then read features, requirements, FAQ and how to register. Charcoal, grading-room look.
+CineHue PC: chỉnh màu bằng node và dựng video trên Windows 10/11. Scope màu, phụ đề tự động, mở tiếp dự án từ điện thoại, xuất H.264, HEVC, ProRes và DNxHR. ||| CineHue PC: node-based grading and video editing on Windows 10/11. Colour scopes, automatic captions, phone projects, and H.264, HEVC, ProRes and DNxHR export.
+Chỉnh màu trong Log và dựng video trên Windows. Mở tiếp dự án từ điện thoại. ||| Grade in Log and edit video on Windows. Carry on with projects from your phone.
+Phần mềm chỉnh màu bằng node và dựng video cho Windows. ||| Node-based colour grading and video editing software for Windows.
+Các phần ||| Sections
+<a href="#sosanh">Trước và sau</a> ||| <a href="#sosanh">Before and after</a>
+<a href="#mau">Chỉnh màu</a> ||| <a href="#mau">Grading</a>
+<a href="#fx">Hiệu ứng</a> ||| <a href="#fx">Effects</a>
+<a href="#dung">Dựng phim</a> ||| <a href="#dung">Editing</a>
+<a href="#dienthoai">Điện thoại và PC</a> ||| <a href="#dienthoai">Phone and PC</a>
+<a href="#chucnang">Chức năng</a> ||| <a href="#chucnang">Features</a>
+<a href="#hoidap">Hỏi đáp</a> ||| <a href="#hoidap">FAQ</a>
+<a class="lang" href="../en/cinehue-pc/" hreflang="en" lang="en">English</a> ||| <a class="lang" href="../../cinehue-pc/" hreflang="vi" lang="vi">Tiếng Việt</a>
+href="#mua">Đăng ký mua</a> ||| href="#mua">Register</a>
+<h1>Chỉnh màu bằng node trên máy tính Windows</h1> ||| <h1>Node-based colour grading on your Windows PC</h1>
+CineHue PC là phần mềm chỉnh màu và dựng video của CineApps. Mở tiếp dự án từ điện thoại, hoặc bắt đầu từ footage và ảnh RAW trên máy. ||| CineHue PC is colour grading and video editing software by CineApps. Carry on with a project from your phone, or start from the footage and RAW photos on your computer.
+Xem trước và sau ||| See before and after
+Bản mô phỏng trang Color của CineHue PC ||| Simulation of the CineHue PC Color page
+Sài Gòn sáng sớm<small>Trang Color</small> ||| Saigon, early morning<small>Color page</small>
+<button id="play">Dừng</button> ||| <button id="play">Pause</button>
+So với gốc ||| Compare
+Đặt lại</button> ||| Reset</button>
+Người dắt chó trong công viên ven đường, đã chỉnh màu ||| Someone walking a dog in a roadside park, graded
+S-Log3 gốc ||| Original S-Log3
+Đã chỉnh</em> ||| Graded</em>
+Kéo để so sánh trước và sau ||| Drag to compare before and after
+Bản mô phỏng chạy trong trình duyệt: chọn node, kéo bánh xe màu, đổi clip, kéo vạch trắng để so sánh. Hình là clip S-Log3 thật của CineApps, được chỉnh màu trực tiếp trong Log khi phát, node cuối chuyển sang Rec.709 bằng công thức của CineHue; footage đã khử nhiễu trước. App thật có nhiều công cụ hơn. ||| A simulation that runs in your browser: pick a node, drag the colour wheels, change clips, and drag the white line to compare. The picture is real CineApps S-Log3 footage, graded live in Log, with the last node converting to Rec.709 by CineHue’s own formula. The footage was denoised first. The real app has more tools.
+Từ S-Log3 xám tới khung hình có không khí ||| From flat S-Log3 to a frame with atmosphere
+Bốn cảnh quay buổi sáng ở Sài Gòn, cùng một họ tông ấm, vùng đen giữ sâu. Kéo vạch trắng để xem trước và sau. ||| Four morning shots in Saigon, one family of warm tones, deep blacks. Drag the white line to see before and after.
+Người đứng một mình trên cây cầu, nền trời vàng, đã chỉnh màu ||| Someone alone on a bridge against a golden sky, graded
+Clip S-Log3 của CineApps. Bản chỉnh làm riêng cho trang này: cân bằng, tạo tông ấm và halation trong Log, rồi mới chuyển sang Rec.709 bằng công thức của CineHue. Cả hai bên đã khử nhiễu. ||| CineApps S-Log3 clips. Graded for this page: balance, warm tones and halation in Log, then converted to Rec.709 by CineHue’s own formula. Both sides are denoised.
+type="button">Dừng video</button> ||| type="button">Pause video</button>
+Mỗi quyết định về màu nằm ở một node riêng ||| Every colour decision gets its own node
+Mỗi node có hình xem trước tại đúng bước đó. Chỉnh trong Log trước, đặt node chuyển Rec.709 ở cuối để giữ trọn vùng sáng và vùng tối. ||| Each node shows the picture at that step. Grade in Log first and convert to Rec.709 in the last node, so highlights and shadows stay intact.
+Primaries, đường cong, HSL ||| Primaries, curves, HSL
+Bánh xe Shadows, Midtones, Highlights và Global, hoặc dạng thanh. Đường cong và HSL cho từng vùng màu. ||| Shadows, Midtones, Highlights and Global as wheels or bars. Curves, and HSL for each range of colour.
+Qualifier và window ||| Qualifier and windows
+Chọn đúng một dải màu, hoặc khoanh vùng bằng elip, chữ nhật, gradient hay bút vẽ ngay trên khung hình. ||| Isolate one range of colour, or an area with an ellipse, rectangle, gradient or pen drawn right on the picture.
+Window tự bám chủ thể ||| Windows that follow the subject
+Track tới hoặc lùi từ playhead. Vùng chọn dời, đổi cỡ và xoay theo người hay vật bạn đã khoanh. ||| Track forward or back from the playhead. The window moves, scales and rotates with the person or object you marked.
+<h3>Tách nền AI</h3> ||| <h3>AI background removal</h3>
+Tô lên thứ muốn giữ, AI bám theo suốt clip. Phân tích chạy trên máy bạn, video không gửi đi đâu. ||| Paint over what you want to keep and the AI follows it through the clip. It runs on your PC and your video goes nowhere.
+LUT và Log ||| LUTs and Log
+Có sẵn LUT cho S-Log3, LogC3, LogC4, V-Log và F-Log2. Nhập .cube của bạn, xuất LUT .cube 33 hoặc 65 điểm. ||| Built-in LUTs for S-Log3, LogC3, LogC4, V-Log and F-Log2. Import your own .cube files and export 33- or 65-point .cube LUTs.
+Khớp màu giữa các clip ||| Match colour between clips
+Đưa màu của clip này về gần clip kia, hoặc chép cả cây node sang cảnh quay cùng điều kiện sáng. ||| Bring one clip close to another, or copy the whole node tree to shots in the same light.
+Bốn scope màu ||| Four colour scopes
+Waveform, RGB Parade, Vectorscope có vạch màu da và Histogram. Đo đúng hình đang hiện, kể cả khi đang phát. ||| Waveform, RGB Parade, Vectorscope with a skin tone line, and Histogram. They measure the picture on screen, during playback too.
+Xem riêng clip đang chỉnh ||| See only the clip you are grading
+Tạm bỏ các lớp khác, chuyển động và blend khỏi khung xem để nhìn rõ màu. Bản xuất không đổi. ||| Hide other layers, motion and blending in the viewer to judge colour clearly. The export does not change.
+DCTL của bạn ||| Your own DCTLs
+Chạy file .dctl riêng ngay trong node, dùng chung với các công cụ còn lại. ||| Run your own .dctl files in a node, alongside every other tool.
+Ánh sáng và chất phim nằm ngay trong node ||| Light and film character, right in the node
+Chọn một hiệu ứng rồi kéo vạch trắng. Qualifier và window giới hạn được vùng áp dụng. ||| Pick an effect and drag the white line. Qualifiers and windows can limit where it applies.
+Dòng kênh với tia nắng, hiệu ứng Light Rays ||| A canal with sunbeams, Light Rays effect
+Cùng khung hình, chưa có hiệu ứng ||| The same frame without the effect
+Chưa có hiệu ứng ||| No effect
+Kéo để so sánh khi có và không có hiệu ứng ||| Drag to compare with and without the effect
+Hình được dựng bằng chính công thức hiệu ứng trong mã nguồn CineHue, cường độ tăng nhẹ để dễ thấy. ||| Rendered with the effect formulas from CineHue’s own code, slightly stronger so they are easy to see.
+<h3>Ánh sáng</h3> ||| <h3>Light</h3>
+Phim và ống kính ||| Film and lens
+Da và chân dung ||| Skin and portraits
+Face Refinement tự bám khuôn mặt: mịn da, sáng mắt, hồng môi. Beauty giữ kết cấu da. ||| Face Refinement follows the face: smoother skin, brighter eyes, fuller lip colour. Beauty keeps skin texture.
+<h3>Màu</h3> ||| <h3>Colour</h3>
+DCTL riêng của bạn ||| your own DCTLs
+Làm mờ và che ||| Blur and hide
+Mosaic che mặt hoặc biển số và bám theo chủ thể ||| Mosaic that hides a face or number plate and follows it
+Sửa lỗi ||| Repair
+Khử nhiễu theo thời gian và không gian, Sharpen, Deflicker, khử viền tím ||| Temporal and spatial denoise, Sharpen, Deflicker, purple fringe removal
+Dựng xong phim mà không phải đổi phần mềm ||| Finish the edit without changing software
+Bốn trang Media, Edit, Color, Deliver. Bố cục tự đổi theo dự án ngang hay dọc 9:16. ||| Four pages: Media, Edit, Color, Deliver. The layout adapts to landscape or 9:16 vertical projects.
+Minh hoạ timeline: track chữ, hai track hình, track giọng và track nhạc; vạch xanh trên thước là đoạn đã dựng sẵn, vạch đỏ là đoạn chưa dựng ||| Timeline illustration: a title track, two video tracks, a voice track and a music track; the green line on the ruler is rendered, the red line is not
+Chữ: Sài Gòn sáng sớm ||| Title: Saigon, early morning
+Lớp chỉnh màu</span> ||| Adjustment layer</span>
+>Cảnh 01< ||| >Shot 01<
+>Cảnh 02< ||| >Shot 02<
+>Cảnh 03< ||| >Shot 03<
+>Lồng tiếng< ||| >Voice-over<
+>Nhạc nền< ||| >Music<
+Cắt ghép nhiều track ||| Multi-track editing
+Kéo thả có hít, cắt dồn, đổi tốc độ và speed ramp mà vẫn giữ cao độ tiếng. ||| Drag with snapping, ripple trim, speed changes and speed ramps that keep the pitch of the sound.
+Chữ, chuyển cảnh, keyframe ||| Titles, transitions, keyframes
+Chữ có hiệu ứng, chroma key, blend, lớp chỉnh màu; keyframe kéo thẳng trên timeline. ||| Animated titles, chroma key, blending, adjustment layers, and keyframes you drag on the timeline.
+Thu giọng theo hình ||| Record voice to picture
+Đếm 3-2-1 rồi thu micro trong lúc video chạy. Bản thu nằm khớp trên track giọng. ||| A 3-2-1 count, then the microphone records while the video plays. The take lands in place on the voice track.
+<h3>Chống rung</h3> ||| <h3>Stabilisation</h3>
+Phân tích ngay trên PC, chọn Mượt để giữ chuyển động hoặc Khoá máy như đặt chân máy. ||| Analysed on your PC. Choose Smooth to keep the movement, or Tripod for a locked-off shot.
+<h3>Phụ đề tự động</h3> ||| <h3>Automatic captions</h3>
+Nhận dạng tiếng Việt và tiếng Anh ngay trên máy. Mỗi câu thành một clip chữ sửa được. ||| Vietnamese and English speech, recognised on your PC. Each sentence becomes a title clip you can edit.
+<h3>Tua ngược</h3> ||| <h3>Reverse</h3>
+Đảo chiều cả hình lẫn tiếng. Bấm lần nữa để trở về như cũ. ||| Play picture and sound backwards. Press again to go back.
+<h3>Dừng hình</h3> ||| <h3>Freeze frame</h3>
+Giữ khung hình tại playhead trong 2 giây, phần phía sau tự dời theo. ||| Hold the frame at the playhead for 2 seconds. What follows moves along.
+Khung hình tự nhập ||| Custom frame size
+Gõ kích thước bạn cần khi tạo dự án hoặc khi xuất. Lệch tỉ lệ thì thêm viền đen, hình không méo. ||| Type the size you need for a project or an export. A different shape gets black bars, never a stretched picture.
+aria-label="Phím tắt" ||| aria-label="Shortcuts"
+tua và phát ||| shuttle and play
+dao cắt ||| blade
+cắt dồn đầu, đuôi ||| ripple trim start, end
+cắt tại playhead ||| cut at playhead
+thêm node ||| add node
+so với bản gốc ||| compare with original
+Bảng phím đầy đủ có sẵn trong app. ||| The full shortcut list is in the app.
+Mở thẳng file RAW từ máy ảnh ||| Open RAW files straight from the camera
+Chỉnh phơi sáng, nhiệt độ màu, tint và vùng cháy trên dữ liệu gốc, trước khi ảnh vào chuỗi node. ||| Set exposure, colour temperature, tint and highlight recovery on the original data, before the picture reaches the nodes.
+<b>Ảnh RAW</b> ||| <b>RAW photos</b>
+CinemaDNG và chuỗi ảnh RAW ||| CinemaDNG and RAW sequences
+Ghép thành video ProRes 422 HQ 10-bit để dựng và tua mượt, file gốc giữ nguyên ||| Turned into 10-bit ProRes 422 HQ video that cuts and plays smoothly; the originals stay as they are
+<b>Chưa hỗ trợ</b>BRAW, R3D và ARRIRAW ||| <b>Not supported yet</b>BRAW, R3D and ARRIRAW
+Bắt đầu trên điện thoại, hoàn thiện trên PC ||| Start on the phone, finish on the PC
+Sao lưu dự án trên điện thoại ||| Back up the project on your phone
+CineHue Android gói dự án thành một file .cinehue. ||| CineHue for Android packs the project into one .cinehue file.
+Mở đúng dự án đó trên PC ||| Open the same project on the PC
+Timeline, node và window được đọc lại. Phần chỉnh màu dùng chung công thức với bản điện thoại. ||| The timeline, nodes and windows are read back. Grading uses the same formulas as the phone.
+Mang ngược về máy ||| Take it back
+Lưu lại rồi mở tiếp trên điện thoại khi cần. ||| Save it and carry on with it on the phone when you need to.
+Minh hoạ dự án khu phố bên cầu mở trong CineHue PC ||| Illustration of a street project open in CineHue PC
+Minh hoạ cùng dự án đó trong CineHue trên điện thoại ||| Illustration of the same project in CineHue on a phone
+Card đồ hoạ làm phần nặng ||| The graphics card does the heavy lifting
+Khi driver hỗ trợ, hình ở lại trên card từ lúc giải mã tới lúc chỉnh màu, không phải chép qua lại bộ nhớ máy. ||| When the driver supports it, the picture stays on the card from decoding to grading, with no copying back and forth through memory.
+File gốc</b><span>Video trên ổ của bạn ||| Source file</b><span>Video on your drive
+<b>Giải mã</b><span>Trên card ||| <b>Decode</b><span>On the card
+<b>Chỉnh màu</b><span>Trên card ||| <b>Grade</b><span>On the card
+Xuất video</b><span>H.264 hoặc HEVC trên card ||| Export</b><span>H.264 or HEVC on the card
+Ngừng tay 2 giây, app tự dựng sẵn đoạn nặng rồi phát từ ổ đĩa. ||| Pause for 2 seconds and the app renders the heavy parts, then plays them from disk.
+Phát 1/1, 1/2, 1/4 ||| Playback at 1/1, 1/2, 1/4
+Giảm nét khi phát cho mượt. Dừng lại là nét đủ, bản xuất không đổi. ||| Lower resolution while playing, for smoothness. Full sharpness when paused, and the export does not change.
+<h3>Proxy 720p</h3> ||| <h3>720p proxies</h3>
+Tự tạo cho video lớn hơn 1080p khi bật. Trang Color luôn dùng file gốc. ||| Made automatically for video above 1080p when turned on. The Color page always uses the original.
+Không có card phù hợp ||| No suitable card?
+App chuyển sang xuất H.264 bằng bộ xử lý. ||| The app exports H.264 on the processor instead.
+Xuất cho mạng xã hội, hậu kỳ và truyền hình ||| Export for social media, post-production and broadcast
+Các định dạng từ 10-bit trở lên được dựng từ hình 16-bit. Tốc độ từ 23.976 đến 60 hình/giây. ||| Formats of 10 bits and more are rendered from a 16-bit picture. Frame rates from 23.976 to 60 fps.
+<b>Chia sẻ</b> ||| <b>Sharing</b>
+Phim và hậu kỳ</b>ProRes từ Proxy đến 4444 XQ, DNxHR từ LB đến 444, CineForm, FFV1, không nén 10-bit ||| Film and post</b>ProRes from Proxy to 4444 XQ, DNxHR from LB to 444, CineForm, FFV1, 10-bit uncompressed
+Truyền hình</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p hoặc 720p ||| Broadcast</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p or 720p
+Dãy ảnh và âm thanh</b>DPX 10-bit, TIFF và PNG 16-bit, WAV 24-bit ||| Image sequences and sound</b>10-bit DPX, 16-bit TIFF and PNG, 24-bit WAV
+Chưa có</b>1080i, HDR, HEVC 10-bit và DCP ||| Not yet</b>1080i, HDR, 10-bit HEVC and DCP
+Toàn bộ chức năng ||| Every feature
+<h3>Chỉnh màu</h3> ||| <h3>Grading</h3>
+Cây node nhiều hàng, đổi tên, tắt, đặt lại từng node ||| Multi-row node tree; rename, disable or reset each node
+Primaries dạng bánh xe hoặc thanh ||| Primaries as wheels or bars
+Đường cong Luma, Red, Green, Blue ||| Luma, Red, Green and Blue curves
+HSL cho 8 vùng màu ||| HSL for 8 colour ranges
+Qualifier, window elip, chữ nhật, gradient, bút vẽ ||| Qualifier; ellipse, rectangle, gradient and pen windows
+Track window tới và lùi ||| Track windows forward and back
+Khớp màu theo clip mẫu ||| Match colour to a reference clip
+Dán màu cho mọi clip, lấy màu clip trước ||| Paste a grade to every clip, or take the previous clip’s
+Preset cả cây node, nhập và xuất ra file ||| Node tree presets, imported and exported as files
+<h3>Dựng phim</h3> ||| <h3>Editing</h3>
+Nhiều track hình và tiếng, có hít ||| Multiple video and audio tracks with snapping
+Cắt, xoá dồn, nhân đôi, đặt mốc ||| Cut, ripple delete, duplicate, markers
+<li>Đổi tốc độ và speed ramp</li> ||| <li>Speed changes and speed ramps</li>
+<li>Tua ngược và dừng hình</li> ||| <li>Reverse and freeze frame</li>
+10 chuyển cảnh: ||| 10 transitions:
+Keyframe vị trí, tỉ lệ, xoay, độ mờ ||| Keyframes for position, scale, rotation and opacity
+Chế độ hoà trộn, lớp chỉnh màu ||| Blend modes and adjustment layers
+Chroma key và tách nền AI ||| Chroma key and AI background removal
+Chống rung Mượt hoặc Khoá máy ||| Smooth or Tripod stabilisation
+Chữ và âm thanh ||| Titles and sound
+11 mẫu chữ, dùng font riêng của bạn ||| 11 title styles, and your own fonts
+Viền, bóng, phát sáng, nền chữ ||| Outline, shadow, glow and text background
+Hiệu ứng vào, ra và lặp ||| In, out and loop animations
+Phụ đề tự động tiếng Việt và tiếng Anh ||| Automatic captions in Vietnamese and English
+Lồng tiếng theo hình, có đếm ngược ||| Voice-over to picture, with a countdown
+Nhạc tự nhỏ lại khi có lời nói ||| Music that ducks under speech
+Fade và keyframe âm lượng ||| Volume fades and keyframes
+Tách tiếng khỏi hình ||| Detach sound from picture
+Đổi tốc độ vẫn giữ cao độ ||| Speed changes that keep pitch
+Media và xuất ||| Media and export
+Kéo thả video, ảnh, nhạc vào cửa sổ ||| Drop video, photos and music into the window
+Ảnh RAW và CinemaDNG ||| RAW photos and CinemaDNG
+Mở và lưu dự án .cinehue của điện thoại ||| Open and save .cinehue projects from the phone
+Bố cục ngang hoặc dọc ||| Landscape or portrait layout
+Proxy 720p và render cache ||| 720p proxies and render cache
+Xuất H.264, HEVC, AV1, ProRes, DNxHR ||| Export H.264, HEVC, AV1, ProRes, DNxHR
+Dãy ảnh DPX, TIFF, PNG và tiếng WAV ||| DPX, TIFF and PNG sequences, WAV sound
+Kích thước khung hình tự nhập ||| Custom frame sizes
+Ba mức chất lượng, tự chọn bộ mã hoá nhanh nhất ||| Three quality levels, and the fastest encoder picked for you
+Đăng ký mua CineHue PC ||| Register for CineHue PC
+CineHue PC đang hoàn thiện trước ngày mở bán. Gửi email đăng ký, bạn sẽ nhận giá và link mua khi app sẵn sàng. ||| CineHue PC is being finished before it goes on sale. Send us an email and you will get the price and a link to buy when it is ready.
+Bộ cài .msi, hoặc bản portable giải nén là chạy ||| An .msi installer, or a portable version you unzip and run
+Giao diện tiếng Việt và tiếng Anh ||| Interface in English and Vietnamese
+Video, ảnh và phân tích AI xử lý trên máy bạn ||| Video, photos and AI analysis stay on your PC
+Sắp mở bán ||| On sale soon
+Giá được công bố khi mở bán. ||| The price will be announced at launch.
+?subject=%C4%90%C4%83ng%20k%C3%BD%20mua%20CineHue%20PC&body=Ch%C3%A0o%20CineApps%2C%20m%C3%ACnh%20mu%E1%BB%91n%20nh%E1%BA%ADn%20tin%20khi%20CineHue%20PC%20m%E1%BB%9F%20b%C3%A1n.%0A%0ACard%20%C4%91%E1%BB%93%20ho%E1%BA%A1%20c%E1%BB%A7a%20m%C3%ACnh%3A%20 ||| ?subject=CineHue%20PC%20registration&body=Hi%20CineApps%2C%20please%20tell%20me%20when%20CineHue%20PC%20goes%20on%20sale.%0A%0AMy%20graphics%20card%3A%20
+Gửi email đăng ký ||| Register by email
+Chép địa chỉ email ||| Copy the email address
+Hoặc hỏi trong ||| Or ask in the
+nhóm Facebook CineApps Crew ||| CineApps Crew Facebook group (in Vietnamese)
+Máy của bạn chạy được không ||| Will it run on your PC?
+Hệ điều hành ||| Operating system
+Windows 10 hoặc 11, 64-bit ||| Windows 10 or 11, 64-bit
+<dt>Card đồ hoạ</dt> ||| <dt>Graphics card</dt>
+Hỗ trợ OpenGL 3.3, thường là máy từ khoảng 2012 trở lên, driver đã cập nhật ||| OpenGL 3.3, usually a PC from about 2012 or later, with an up-to-date driver
+Xuất bằng card ||| Export on the card
+NVIDIA (NVENC), Intel (Quick Sync), AMD và card khác qua Media Foundation ||| NVIDIA (NVENC), Intel (Quick Sync), AMD and others through Media Foundation
+Định dạng xuất ||| Export formats
+MP4, MOV, MXF, MKV, dãy ảnh và WAV; ||| MP4, MOV, MXF, MKV, image sequences and WAV;
+xem danh sách ||| see the list
+Chỉ cần khi tải mô hình phụ đề lần đầu: 74 MB cho tiếng Việt, 41 MB cho tiếng Anh ||| Only to download the caption model the first time: 41 MB for English, 74 MB for Vietnamese
+Ổ đĩa ||| Disk
+Render cache mặc định dùng tối đa 10 GB, đổi được trong app ||| The render cache uses up to 10 GB by default; you can change it in the app
+<h2>Hỏi đáp</h2> ||| <h2>FAQ</h2>
+Mua Pro trên điện thoại có dùng được bản PC không? ||| Does Pro on the phone include the PC version?
+CineHue Pro trên Google Play và CineHue PC là hai sản phẩm riêng. Quyền lợi cho người đã mua Pro, nếu có, sẽ được công bố cùng giá bán. ||| CineHue Pro on Google Play and CineHue PC are separate products. Any benefit for Pro owners will be announced together with the price.
+Có cần điện thoại hay bản Android để dùng không? ||| Do I need a phone or the Android app?
+Không. Bạn tạo dự án mới trên PC và kéo thả video, ảnh, nhạc vào cửa sổ. File .cinehue chỉ cần khi muốn làm tiếp dự án giữa hai máy. ||| No. Create a project on the PC and drop video, photos and music into the window. You only need a .cinehue file to move a project between the two.
+Windows báo “Windows protected your PC” khi cài thì sao? ||| What if Windows says “Windows protected your PC”?
+App hiện chưa có chứng chỉ ký mã nên SmartScreen có thể cảnh báo. Chỉ cài file nhận trực tiếp từ CineApps, khi đó chọn More info rồi Run anyway. ||| The app has no code-signing certificate yet, so SmartScreen may warn you. Install only files you got directly from CineApps; then choose More info and Run anyway.
+Video HDR có giữ được HDR không? ||| Does HDR video stay HDR?
+Chưa. Video HLG và HDR10 được chuyển về SDR khi xem trước và khi xuất. ||| Not yet. HLG and HDR10 video is converted to SDR in the viewer and in the export.
+CineHue PC có gửi video của tôi đi đâu không? ||| Does CineHue PC send my video anywhere?
+Không. Chỉnh màu, phân tích AI và phụ đề đều chạy trên máy bạn. App chỉ lên mạng để tải mô hình phụ đề khi bạn dùng lần đầu. Xem <a href="../privacy/#pc-vi">chính sách quyền riêng tư</a>. ||| No. Grading, AI analysis and captions all run on your PC. The app goes online only to download the caption model the first time you use it. See the <a href="../privacy/#pc-en">privacy policy</a>.
+Có bản cho macOS không? ||| Is there a macOS version?
+Hiện chỉ có bản Windows. ||| Only Windows for now.
+"https://cineapps-studio.github.io/"><img ||| "https://cineapps-studio.github.io/en/"><img
+https://cineapps-studio.github.io/apps/cinehue/">CineHue cho Android ||| https://cineapps-studio.github.io/en/apps/cinehue/">CineHue for Android
+privacy/#pc-vi">Quyền riêng tư ||| privacy/#pc-en">Privacy
+Windows và tên các chuẩn, định dạng được nhắc tới thuộc về chủ sở hữu tương ứng. ||| Windows and the names of standards and formats mentioned belong to their owners.
+MỞ BÁN: điền giá và link thanh toán rồi đổi open thành true ||| ON SALE: fill in the price and payment link, then set open to true
+Mua CineHue PC ||| Buy CineHue PC
+Đã chép ||| Copied
+Hãy chép địa chỉ bên dưới ||| Copy the address below
+Một mình trên cầu ||| Alone on the bridge
+Hổ phách nhạt, bóng sâu ||| Pale amber, deep shadows
+'Người đứng một mình trên cây cầu, nền trời vàng' ||| 'Someone alone on a bridge against a golden sky'
+Dòng kênh buổi sáng ||| Morning canal
+Mật ong, nắng sớm ||| Honey, early sun
+'Dòng kênh, hàng cây và lan can trắng' ||| 'A canal, a row of trees and a white railing'
+'Công viên' ||| 'The park'
+Phim nhựa ấm, cỏ ngả vàng ||| Warm film, golden grass
+'Người dắt chó trong công viên ven đường' ||| 'Someone walking a dog in a roadside park'
+Khu phố bên cầu ||| Streets by the bridge
+Kem và cam đất ||| Cream and terracotta
+'Cây cầu và khu phố phía sau' ||| 'A bridge with the streets behind it'
+'Dừng video':'Phát video' ||| 'Pause video':'Play video'
+', đã chỉnh màu' ||| ', graded'
+Tia nắng xuyên khung hình ||| Sunbeams across the frame
+Quầng cam quanh vùng sáng ||| An orange halo around highlights
+Vùng sáng loang mềm ||| Highlights that bloom softly
+Ánh sáng loang như kính lọc ||| Light spreading like a filter
+Nguồn sáng loé trong ống kính ||| A light flaring in the lens
+Đặt thêm một nguồn sáng ||| Add a light source
+Khung hình có hiệu ứng ${e[0]} ||| The frame with the ${e[0]} effect
+'Cân bằng' ||| 'Balance'
+['Bánh xe màu'] ||| ['Colour wheels']
+Hue vùng chọn ||| Selection hue
+Độ đậm vùng chọn ||| Selection saturation
+'Cường độ' ||| 'Strength'
+Chuyển S-Log3 / S-Gamut3.Cine sang Rec.709. Luôn nằm cuối, nên mọi node phía trước đều chỉnh trên dữ liệu Log còn đủ dải sáng. ||| Converts S-Log3 / S-Gamut3.Cine to Rec.709. It always comes last, so every node before it works on Log data with the full range of light.
+'Quần cam' ||| 'Orange trousers'
+'Nắng và nước' ||| 'Sun and water'
+'Nền trời' ||| 'Sky'
+'Cây xanh' ||| 'Greenery'
+play?'Dừng':'Phát' ||| play?'Pause':'Play'
+'Tắt node':'Bật node' ||| 'Disable node':'Enable node'
+Trình duyệt này không bật WebGL nên không chỉnh màu trực tiếp được. Bạn vẫn đổi clip và kéo vạch trắng để so sánh. ||| WebGL is off in this browser, so live grading is not available. You can still change clips and drag the white line to compare.
+Vùng chọn của clip này: ||| Selection on this clip:
+Bánh xe màu ${w}, dùng phím mũi tên hoặc kéo ||| ${w} colour wheel; use the arrow keys or drag
+'''.strip().split("\n")]
+
+VI = re.compile("[À-ỹĐđ]")
+
+
+def translate(s):
+    for a in PAIRS:
+        assert len(a) == 2, a
+    unused = []
+    # comments first: they are for whoever edits the Vietnamese page
+    s = re.sub(r"/\* (?!=).*?\*/", "", s)
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+    s = s.replace('canonical" href="https://cineapps-studio.github.io/cinehue-pc/', 'canonical" href="https://cineapps-studio.github.io/en/cinehue-pc/')
+    s = s.replace('og:url" content="https://cineapps-studio.github.io/cinehue-pc/', 'og:url" content="https://cineapps-studio.github.io/en/cinehue-pc/')
+    s = s.replace('"url":"https://cineapps-studio.github.io/cinehue-pc/"', '"url":"https://cineapps-studio.github.io/en/cinehue-pc/"')
+    for vi, en in sorted(PAIRS, key=lambda p: -len(p[0])):
+        if vi not in s:
+            unused.append(vi)
+        s = s.replace(vi, en)
+    s = re.sub(r"(?<![\w/.-])img/", "../../cinehue-pc/img/", s)
+    s = s.replace("url(img/", "url(../../cinehue-pc/img/")
+    s = s.replace('"../assets/', '"../../assets/').replace('"../privacy/', '"../../privacy/')
+    left = [l.strip()[:160] for l in s.replace("Tiếng Việt", "").replace("Võ Tuấn Quốc", "").split("\n") if VI.search(l)]
+    if left or unused:
+        raise SystemExit("cinehue-pc: _src/pc_en.py is out of step.\nNot translated:\n  %s\nNot found on the page:\n  %s"
+                         % ("\n  ".join(left), "\n  ".join(unused)))
+    return s
