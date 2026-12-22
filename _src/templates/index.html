@@ -4,7 +4,6 @@
 {% block head %}{{ ld_site(lang) }}
 {% endblock %}
 {% block content %}
-{{ scene_defs() }}
 
 <style>
 .hero{padding:clamp(36px,6vw,80px) 0 clamp(48px,6vw,88px);background:radial-gradient(120% 60% at 70% 100%,#3a1b2e 0,transparent 60%),var(--bg)}
@@ -103,15 +102,17 @@
 </ul>
 <p style="display:flex;gap:22px;flex-wrap:wrap"><a class="go" href="{{ u('apps/cineraw/index.html') }}">{{ T('Mọi tính năng của CineRAW', 'Everything in CineRAW') }}</a><a class="go" href="{{ u('cineraw/index.html') }}">{{ T('Hướng dẫn sử dụng', 'User guide') }}</a></p>
 </div>
+<div><img src="{{ ua('assets/shots/raw-detail-1.webp') }}" width="1120" height="700" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:18px;margin-bottom:18px" alt="{{ T('Khung hình quay bằng CineRAW: vòng quay và hàng cây trước nền trời hoàng hôn', 'A frame shot with CineRAW: a Ferris wheel and trees against a dusk sky') }}">
 <div class="menu-card" aria-label="{{ T('Thiết lập ghi hình của CineRAW', 'CineRAW recording settings') }}">
 <div class="mh"><span>{{ T('Ghi hình', 'Record') }}</span><b>● REC</b></div>
 <div class="row sel"><span>{{ T('Định dạng', 'Format') }}</span><div>DLog · DirectLog 10-bit</div></div>
 <div class="row"><span>{{ T('Khác', 'Also') }}</span><div>RAW CinemaDNG · H.265 / H.264 · HLG · APV 4:2:2</div></div>
 <div class="row"><span>{{ T('Đường cong', 'Curve') }}</span><div>S-Log3 · LogC3 · LogC4 · V-Log · F-Log2</div></div>
 <div class="row"><span>{{ T('Vùng ghi', 'Area') }}</span><div>FULL · DCI 4K · UHD · 2.7K · FHD · FHD·BIN</div></div>
-<div class="row"><span>{{ T('Chế độ', 'Mode') }}</span><div>{{ T('Tự động · Chỉnh tay · S&amp;Q · Time-lapse', 'Auto · Manual · S&amp;Q · Time-lapse') }}</div></div>
+<div class="row"><span>{{ T('Chế độ', 'Mode') }}</span><div>{{ T('Tự động · Chỉnh tay · S&Q · Time-lapse', 'Auto · Manual · S&Q · Time-lapse') }}</div></div>
 <div class="row"><span>{{ T('Lưu', 'Save to') }}</span><div>{{ T('Máy · ổ SSD ngoài', 'Phone · external SSD') }}</div></div>
 <div class="mf">{{ T('RAW và DirectLog 10-bit chạy tốt nhất trên máy chip Snapdragon 8 Gen 1 trở lên. Mục Kiểm tra máy trong app báo rõ máy bạn làm được gì.', 'RAW and 10-bit DirectLog work best on Snapdragon 8 Gen 1 or newer. Device check in the app shows exactly what yours can do.') }}</div>
+</div>
 </div>
 </div>
 </section>

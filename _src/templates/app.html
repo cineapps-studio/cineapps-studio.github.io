@@ -6,7 +6,6 @@
 {% block head %}{{ ld_app(a, lang, canonical) }}
 {% endblock %}
 {% block content %}
-{{ scene_defs() }}
 <style>
 .ahero{padding:clamp(36px,6vw,76px) 0 clamp(44px,6vw,80px);background:radial-gradient(90% 60% at 80% 0,color-mix(in srgb,var(--accent) 22%,transparent) 0,transparent 60%),var(--bg)}
 .ahead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 28px;align-items:center;padding-inline:var(--gut);max-width:calc(var(--wrap) + 2 * var(--gut));margin-bottom:clamp(24px,3.4vw,44px)}
@@ -59,6 +58,71 @@
 </div>
 </div>
 </section>
+
+{% if app == 'raw' %}
+<style>
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.frames figure{margin:0}.frames .big{grid-column:span 2}
+.frames img{width:100%;height:auto;display:block;border-radius:14px}
+.frames figcaption{color:var(--soft);font-size:15px;line-height:1.5;margin-top:10px}
+@media (max-width:760px){.frames{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band {{ a.cls }}" aria-labelledby="h-foot">
+<div class="wrap">
+<h2 id="h-foot">{{ T('Khung hình thật, quay bằng CineRAW', 'Real frames, shot with CineRAW') }}</h2>
+<p class="lead" style="margin-top:14px">{{ T('Năm clip S-Log3 quay ở Sài Gòn, khử nhiễu và chỉnh màu trong Log, chuyển sang Rec.709 ở bước cuối.', 'Five S-Log3 clips shot in Saigon, denoised and graded in Log, with Rec.709 as the last step.') }}</p>
+<div class="frames">
+<figure class="big"><img src="{{ ua('assets/shots/raw-detail-1.webp') }}" width="1120" height="700" loading="lazy" decoding="async" alt="{{ T('Vòng quay và hàng cây trước nền trời hoàng hôn', 'A Ferris wheel and trees against a dusk sky') }}"><figcaption>{{ T('Cắt đúng điểm ảnh gốc: 1120 × 700 trong khung hình 4032 × 3024.', 'Cropped at original pixels: 1120 × 700 out of a 4032 × 3024 frame.') }}</figcaption></figure>
+<figure class="big"><img src="{{ ua('assets/shots/raw-detail-2.webp') }}" width="1120" height="700" loading="lazy" decoding="async" alt="{{ T('Dòng xe trên đại lộ lúc chạng vạng', 'Traffic on an avenue at dusk') }}"><figcaption>{{ T('Cùng clip đó, đoạn đường phía dưới. Vùng tối được nâng nhẹ.', 'The same clip, the road below, with the shadows lifted a little.') }}</figcaption></figure>
+{% for c in [(1, 'Dòng kênh buổi sáng', 'Morning canal'), (2, 'Trên cầu', 'On the bridge'), (3, 'Công viên', 'The park'), (4, 'Khu phố bên cầu', 'Streets by the bridge')] %}<figure><img src="{{ ua('assets/shots/slog3-' ~ c[0] ~ '-done.webp') }}" width="1280" height="720" loading="lazy" decoding="async" alt="{{ T(c[1], c[2]) }}"><figcaption>{{ T(c[1], c[2]) }}</figcaption></figure>
+{% endfor %}</div>
+</div>
+</section>
+{% endif %}
+
+{% if app == 'hue' %}
+<style>
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;margin-top:36px}
+.mk img{width:100%;height:auto;display:block;border-radius:14px;margin-bottom:14px}
+.mk p,.sp p{color:var(--soft);margin-top:6px;font-size:16px}
+.fxn{columns:3;column-gap:36px;margin-top:36px}
+.fxn>div{break-inside:avoid;margin-bottom:34px}
+.fxn dl{margin:12px 0 0}.fxn dl div{padding:10px 0;border-top:1px solid var(--line)}
+.fxn dt{font:600 16px/1.35 var(--display)}.fxn dd{margin:3px 0 0;color:var(--soft);font-size:15px;line-height:1.5}
+.fxp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.fxp figure{margin:0}.fxp img{width:100%;height:auto;display:block;border-radius:14px}.fxp figcaption{margin-top:8px;font:600 15px/1.4 var(--display)}
+.sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 28px;margin-top:32px}
+.mknote{color:var(--dim);font-size:14px;margin-top:28px;max-width:80ch}
+@media (max-width:900px){.mk{grid-template-columns:1fr 1fr}.fxn{columns:2}.sp{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.mk{grid-template-columns:1fr}.fxn{columns:1}.fxp{grid-template-columns:1fr 1fr}.sp{grid-template-columns:1fr}}
+</style>
+<section class="band {{ a.cls }}" id="masking" aria-labelledby="h-mask">
+<div class="wrap">
+<h2 id="h-mask">{{ T('Masking: chỉ chỉnh đúng chỗ cần chỉnh', 'Masking: grade only what needs it') }}</h2>
+<p class="lead" style="margin-top:14px">{{ T('Mỗi node có vùng chọn riêng. Chọn theo màu, khoanh bằng hình, tự vẽ, hoặc để AI tách giúp.', 'Every node has its own selection. Pick a colour, use a shape, draw it yourself, or let the AI cut it out.') }}</p>
+<div class="mk">{% for m in MASKS %}<div><img src="{{ ua('assets/shots/' ~ m[0]) }}" width="960" height="540" loading="lazy" decoding="async" alt="{{ T(m[3][0], m[3][1]) }}"><h3>{{ T(m[1][0], m[1][1]) }}</h3><p>{{ T(m[2][0], m[2][1]) }}</p></div>
+{% endfor %}</div>
+<p class="mknote">{{ T(MASK_NOTE[0], MASK_NOTE[1]) }}</p>
+</div>
+</section>
+<section class="band alt {{ a.cls }}" id="fx-node" aria-labelledby="h-fx">
+<div class="wrap">
+<h2 id="h-fx">{{ T('FX node: ' ~ FX_COUNT ~ ' hiệu ứng, đặt ở đâu trong chuỗi cũng được', 'FX nodes: ' ~ FX_COUNT ~ ' effects, anywhere in the chain') }}</h2>
+<p class="lead" style="margin-top:14px">{{ T('Mỗi hiệu ứng là một node. Bật tắt, đổi thứ tự, hoặc giới hạn vùng áp dụng bằng mask.', 'Each effect is a node. Switch it off, move it, or limit where it applies with a mask.') }}</p>
+<div class="fxp">{% for f in [('rays', 'Light Rays'), ('flare', 'Lens Flare'), ('softglow', 'Soft Glow'), ('halation', 'Halation'), ('mist', 'Mist'), ('relight', 'Relight')] %}<figure><img src="{{ ua('cinehue-pc/img/fx-' ~ f[0] ~ '.jpg') }}" width="1280" height="720" loading="lazy" decoding="async" alt="{{ T('Khung hình có hiệu ứng ' ~ f[1], 'A frame with the ' ~ f[1] ~ ' effect') }}"><figcaption>{{ f[1] }}</figcaption></figure>
+{% endfor %}</div>
+<div class="fxn">{% for g in FX %}<div><h3>{{ T(g[0][0], g[0][1]) }}</h3><dl>{% for e in g[1] %}<div><dt>{{ e[0] }}</dt><dd>{{ T(e[1][0], e[1][1]) }}</dd></div>{% endfor %}</dl></div>
+{% endfor %}</div>
+</div>
+</section>
+<section class="band {{ a.cls }}" aria-labelledby="h-sp">
+<div class="wrap">
+<h2 id="h-sp">{{ T('Những công cụ đặc biệt khác', 'More special tools') }}</h2>
+<div class="sp">{% for e in SPECIAL %}<div><h3>{{ T(e[0][0], e[0][1]) }}</h3><p>{{ T(e[1][0], e[1][1]) }}</p></div>
+{% endfor %}</div>
+</div>
+</section>
+{% endif %}
 
 {% if a.shots %}
 <style>

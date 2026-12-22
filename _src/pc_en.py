@@ -2,6 +2,8 @@
 stops if any Vietnamese is left, so a change on the Vietnamese page must be followed here."""
 import re
 
+import hue_tools
+
 PAIRS = [l.split(" ||| ") for l in r'''
 <html lang="vi"> ||| <html lang="en">
 CineHue PC – Chỉnh màu bằng node trên Windows ||| CineHue PC – Node-based colour grading on Windows
@@ -33,20 +35,11 @@ S-Log3 gốc ||| Original S-Log3
 Kéo để so sánh trước và sau ||| Drag to compare before and after
 Bản mô phỏng chạy trong trình duyệt: chọn node, kéo bánh xe màu, đổi clip, kéo vạch trắng để so sánh. Hình là clip S-Log3 thật của CineApps, được chỉnh màu trực tiếp trong Log khi phát, node cuối chuyển sang Rec.709 bằng công thức của CineHue; footage đã khử nhiễu trước. App thật có nhiều công cụ hơn. ||| A simulation that runs in your browser: pick a node, drag the colour wheels, change clips, and drag the white line to compare. The picture is real CineApps S-Log3 footage, graded live in Log, with the last node converting to Rec.709 by CineHue’s own formula. The footage was denoised first. The real app has more tools.
 Từ S-Log3 xám tới khung hình có không khí ||| From flat S-Log3 to a frame with atmosphere
-Bốn cảnh quay buổi sáng ở Sài Gòn, cùng một họ tông ấm, vùng đen giữ sâu. Kéo vạch trắng để xem trước và sau. ||| Four morning shots in Saigon, one family of warm tones, deep blacks. Drag the white line to see before and after.
-Người đứng một mình trên cây cầu, nền trời vàng, đã chỉnh màu ||| Someone alone on a bridge against a golden sky, graded
-Clip S-Log3 của CineApps. Bản chỉnh làm riêng cho trang này: cân bằng, tạo tông ấm và halation trong Log, rồi mới chuyển sang Rec.709 bằng công thức của CineHue. Cả hai bên đã khử nhiễu. ||| CineApps S-Log3 clips. Graded for this page: balance, warm tones and halation in Log, then converted to Rec.709 by CineHue’s own formula. Both sides are denoised.
 type="button">Dừng video</button> ||| type="button">Pause video</button>
 Mỗi quyết định về màu nằm ở một node riêng ||| Every colour decision gets its own node
 Mỗi node có hình xem trước tại đúng bước đó. Chỉnh trong Log trước, đặt node chuyển Rec.709 ở cuối để giữ trọn vùng sáng và vùng tối. ||| Each node shows the picture at that step. Grade in Log first and convert to Rec.709 in the last node, so highlights and shadows stay intact.
 Primaries, đường cong, HSL ||| Primaries, curves, HSL
 Bánh xe Shadows, Midtones, Highlights và Global, hoặc dạng thanh. Đường cong và HSL cho từng vùng màu. ||| Shadows, Midtones, Highlights and Global as wheels or bars. Curves, and HSL for each range of colour.
-Qualifier và window ||| Qualifier and windows
-Chọn đúng một dải màu, hoặc khoanh vùng bằng elip, chữ nhật, gradient hay bút vẽ ngay trên khung hình. ||| Isolate one range of colour, or an area with an ellipse, rectangle, gradient or pen drawn right on the picture.
-Window tự bám chủ thể ||| Windows that follow the subject
-Track tới hoặc lùi từ playhead. Vùng chọn dời, đổi cỡ và xoay theo người hay vật bạn đã khoanh. ||| Track forward or back from the playhead. The window moves, scales and rotates with the person or object you marked.
-<h3>Tách nền AI</h3> ||| <h3>AI background removal</h3>
-Tô lên thứ muốn giữ, AI bám theo suốt clip. Phân tích chạy trên máy bạn, video không gửi đi đâu. ||| Paint over what you want to keep and the AI follows it through the clip. It runs on your PC and your video goes nowhere.
 LUT và Log ||| LUTs and Log
 Có sẵn LUT cho S-Log3, LogC3, LogC4, V-Log và F-Log2. Nhập .cube của bạn, xuất LUT .cube 33 hoặc 65 điểm. ||| Built-in LUTs for S-Log3, LogC3, LogC4, V-Log and F-Log2. Import your own .cube files and export 33- or 65-point .cube LUTs.
 Khớp màu giữa các clip ||| Match colour between clips
@@ -57,23 +50,12 @@ Xem riêng clip đang chỉnh ||| See only the clip you are grading
 Tạm bỏ các lớp khác, chuyển động và blend khỏi khung xem để nhìn rõ màu. Bản xuất không đổi. ||| Hide other layers, motion and blending in the viewer to judge colour clearly. The export does not change.
 DCTL của bạn ||| Your own DCTLs
 Chạy file .dctl riêng ngay trong node, dùng chung với các công cụ còn lại. ||| Run your own .dctl files in a node, alongside every other tool.
-Ánh sáng và chất phim nằm ngay trong node ||| Light and film character, right in the node
 Chọn một hiệu ứng rồi kéo vạch trắng. Qualifier và window giới hạn được vùng áp dụng. ||| Pick an effect and drag the white line. Qualifiers and windows can limit where it applies.
 Dòng kênh với tia nắng, hiệu ứng Light Rays ||| A canal with sunbeams, Light Rays effect
 Cùng khung hình, chưa có hiệu ứng ||| The same frame without the effect
 Chưa có hiệu ứng ||| No effect
 Kéo để so sánh khi có và không có hiệu ứng ||| Drag to compare with and without the effect
 Hình được dựng bằng chính công thức hiệu ứng trong mã nguồn CineHue, cường độ tăng nhẹ để dễ thấy. ||| Rendered with the effect formulas from CineHue’s own code, slightly stronger so they are easy to see.
-<h3>Ánh sáng</h3> ||| <h3>Light</h3>
-Phim và ống kính ||| Film and lens
-Da và chân dung ||| Skin and portraits
-Face Refinement tự bám khuôn mặt: mịn da, sáng mắt, hồng môi. Beauty giữ kết cấu da. ||| Face Refinement follows the face: smoother skin, brighter eyes, fuller lip colour. Beauty keeps skin texture.
-<h3>Màu</h3> ||| <h3>Colour</h3>
-DCTL riêng của bạn ||| your own DCTLs
-Làm mờ và che ||| Blur and hide
-Mosaic che mặt hoặc biển số và bám theo chủ thể ||| Mosaic that hides a face or number plate and follows it
-Sửa lỗi ||| Repair
-Khử nhiễu theo thời gian và không gian, Sharpen, Deflicker, khử viền tím ||| Temporal and spatial denoise, Sharpen, Deflicker, purple fringe removal
 Dựng xong phim mà không phải đổi phần mềm ||| Finish the edit without changing software
 Bốn trang Media, Edit, Color, Deliver. Bố cục tự đổi theo dự án ngang hay dọc 9:16. ||| Four pages: Media, Edit, Color, Deliver. The layout adapts to landscape or 9:16 vertical projects.
 Minh hoạ timeline: track chữ, hai track hình, track giọng và track nhạc; vạch xanh trên thước là đoạn đã dựng sẵn, vạch đỏ là đoạn chưa dựng ||| Timeline illustration: a title track, two video tracks, a voice track and a music track; the green line on the ruler is rendered, the red line is not
@@ -147,7 +129,6 @@ Toàn bộ chức năng ||| Every feature
 <h3>Chỉnh màu</h3> ||| <h3>Grading</h3>
 Cây node nhiều hàng, đổi tên, tắt, đặt lại từng node ||| Multi-row node tree; rename, disable or reset each node
 Primaries dạng bánh xe hoặc thanh ||| Primaries as wheels or bars
-Đường cong Luma, Red, Green, Blue ||| Luma, Red, Green and Blue curves
 HSL cho 8 vùng màu ||| HSL for 8 colour ranges
 Qualifier, window elip, chữ nhật, gradient, bút vẽ ||| Qualifier; ellipse, rectangle, gradient and pen windows
 Track window tới và lùi ||| Track windows forward and back
@@ -266,7 +247,25 @@ play?'Dừng':'Phát' ||| play?'Pause':'Play'
 Trình duyệt này không bật WebGL nên không chỉnh màu trực tiếp được. Bạn vẫn đổi clip và kéo vạch trắng để so sánh. ||| WebGL is off in this browser, so live grading is not available. You can still change clips and drag the white line to compare.
 Vùng chọn của clip này: ||| Selection on this clip:
 Bánh xe màu ${w}, dùng phím mũi tên hoặc kéo ||| ${w} colour wheel; use the arrow keys or drag
+FX node: <!--fxcount--> ||| FX nodes: <!--fxcount-->
+hiệu ứng nằm ngay trong chuỗi node ||| effects, right in the node chain
+Masking: chỉ chỉnh đúng chỗ cần chỉnh ||| Masking: grade only what needs it
+Mỗi node có vùng chọn riêng. Chọn theo màu, khoanh bằng hình, tự vẽ, hoặc để AI tách giúp. ||| Every node has its own selection. Pick a colour, use a shape, draw it yourself, or let the AI cut it out.
+8 đường cong: Luma, RGB, ||| 8 curves: Luma, RGB,
+Đại lộ Sài Gòn lúc hoàng hôn, đã chỉnh màu ||| A Saigon avenue at dusk, graded
+Hoàng hôn trên đại lộ ||| Dusk on the avenue
+Hổ phách và bóng lạnh ||| Amber light, cool shadows
+'Đại lộ Sài Gòn lúc hoàng hôn, các toà nhà cao bên trái' ||| 'A Saigon avenue at dusk, with towers on the left'
+Năm cảnh quay ở Sài Gòn, từ sáng sớm tới hoàng hôn: nắng hổ phách, bóng hơi lạnh, vùng đen giữ sâu. Kéo vạch trắng để xem trước và sau. ||| Five shots in Saigon, from early morning to dusk: amber light, slightly cool shadows, deep blacks. Drag the white line to see before and after.
+Clip S-Log3 của CineApps. Bản chỉnh làm riêng cho trang này: cân bằng, hạ trời bằng gradient, tách tông sáng tối và halation trong Log, rồi mới chuyển sang Rec.709 bằng công thức của CineHue. Cả hai bên đã khử nhiễu. ||| CineApps S-Log3 clips. Graded for this page: balance, a gradient on the sky, split tones and halation in Log, then converted to Rec.709 by CineHue’s own formula. Both sides are denoised.
 '''.strip().split("\n")]
+
+# masks and effect nodes: written once, in hue_tools.py
+PAIRS += [[f'alt="{m[3][0]}"', f'alt="{m[3][1]}"'] for m in hue_tools.MASKS]
+PAIRS += [[f"<h3>{m[1][0]}</h3><p>{m[2][0]}</p>", f"<h3>{m[1][1]}</h3><p>{m[2][1]}</p>"] for m in hue_tools.MASKS]
+PAIRS += [[f"<h3>{g[0]}</h3><dl>", f"<h3>{g[1]}</h3><dl>"] for g, _ in hue_tools.FX]
+PAIRS += [[f"<dt>{n}</dt><dd>{t[0]}</dd>", f"<dt>{n}</dt><dd>{t[1]}</dd>"] for _, r in hue_tools.FX for n, t in r]
+PAIRS += [list(hue_tools.MASK_NOTE)]
 
 VI = re.compile("[À-ỹĐđ]")
 
@@ -277,7 +276,6 @@ def translate(s):
     unused = []
     # comments first: they are for whoever edits the Vietnamese page
     s = re.sub(r"/\* (?!=).*?\*/", "", s)
-    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
     s = s.replace('canonical" href="https://cineapps-studio.github.io/cinehue-pc/', 'canonical" href="https://cineapps-studio.github.io/en/cinehue-pc/')
     s = s.replace('og:url" content="https://cineapps-studio.github.io/cinehue-pc/', 'og:url" content="https://cineapps-studio.github.io/en/cinehue-pc/')
     s = s.replace('"url":"https://cineapps-studio.github.io/cinehue-pc/"', '"url":"https://cineapps-studio.github.io/en/cinehue-pc/"')
@@ -285,6 +283,7 @@ def translate(s):
         if vi not in s:
             unused.append(vi)
         s = s.replace(vi, en)
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
     s = re.sub(r"(?<![\w/.-])img/", "../../cinehue-pc/img/", s)
     s = s.replace("url(img/", "url(../../cinehue-pc/img/")
     s = s.replace('"../assets/', '"../../assets/').replace('"../privacy/', '"../../privacy/')

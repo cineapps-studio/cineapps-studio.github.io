@@ -13,52 +13,113 @@
     $$('a', nav).forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
   }
 
-  // viewfinder: monitoring modes and a 7-second timecode
+  // video helpers: a clip loads when its picture comes into view and pauses when it leaves
+  const save = navigator.connection && navigator.connection.saveData;
+  const clip = src => { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; if (src) v.src = src; return v; };
+  const onView = (el, fn) => new IntersectionObserver(e => fn(e[e.length - 1].isIntersecting), { rootMargin: '80px' }).observe(el);
+  const ready = v => v && v.readyState > 1 && v.videoHeight;
+
+  // viewfinder: four monitoring modes stacked in one clip, a waveform measured from the picture shown, timecode
   const vf = $('#vf');
   if (vf) {
-    const g = $('.sg', vf), label = $('#vfmode'), tc = $('#tc');
-    const modes = {
-      log: ['url(#fLog)', 'DLog 10-bit · S-Log3'],
-      '709': ['', 'DLog 10-bit · LUT 709'],
-      false: ['url(#fFalse)', 'False color'],
-      peak: ['url(#fPeak)', 'Focus peaking']
+    const H = 536, label = $('#vfmode'), tc = $('#tc'), poster = $('#vfi'), c = $('#vfc'), x = c.getContext('2d'), w = $('#vfw'), wx = w.getContext('2d');
+    const modes = { log: [0, 'S-Log3'], '709': [1, 'S-Log3 · LUT 709'], false: [2, 'False color'], peak: [3, 'Focus peaking'] };
+    const small = document.createElement('canvas'); small.width = 110; small.height = 55;
+    const sx = small.getContext('2d', { willReadFrequently: true });
+    let mode = '709', v, seen = false, n = 0;
+    const wave = (src, y) => {
+      sx.drawImage(src, 0, y, 1280, H, 0, 0, 110, 55);
+      const d = sx.getImageData(0, 0, 110, 55).data, o = wx.createImageData(220, 110), a = o.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const l = (d[i] * .2126 + d[i + 1] * .7152 + d[i + 2] * .0722) / 255, px = ((i / 4) % 110) * 2, k = (Math.round((1 - l) * 105) + 2) * 220 + px;
+        for (const q of [k * 4, k * 4 + 4]) { a[q] = 170; a[q + 1] = 255; a[q + 2] = 190; a[q + 3] = Math.min(255, a[q + 3] + 70); }
+      }
+      wx.putImageData(o, 0, 0);
     };
+    const pad = t => String(t).padStart(2, '0');
+    const paint = () => {
+      if (!ready(v)) return;
+      x.drawImage(v, 0, modes[mode][0] * H, 1280, H, 0, 0, 1280, H);
+      if (n++ % 5 === 0) wave(v, (mode === 'log' ? 0 : 1) * H);
+      if (tc) tc.textContent = '00:00:' + pad(Math.floor(v.currentTime)) + ':' + pad(Math.floor((v.currentTime % 1) * 24));
+    };
+    const loop = () => { paint(); if (seen && v && !v.paused) requestAnimationFrame(loop); };
+    const stillWave = () => { if (poster.complete && poster.naturalWidth && !ready(v)) wave(poster, 0); };
+    poster.addEventListener('load', stillWave); stillWave();
+    if (tc) tc.textContent = '00:00:01:14';
     const set = m => {
-      const v = modes[m] || modes['709'];
-      if (v[0]) g.setAttribute('filter', v[0]); else g.removeAttribute('filter');
-      vf.dataset.mode = m;
-      if (label) label.textContent = v[1];
-      $$('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'));
+      mode = modes[m] ? m : '709'; vf.dataset.mode = mode;
+      if (label) label.textContent = modes[mode][1];
+      $$('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
+      if (ready(v)) { n = 0; paint(); } else poster.src = c.dataset.stills + mode + '.webp';
     };
     $$('.modes button').forEach(b => b.addEventListener('click', () => set(b.dataset.mode)));
-    if (tc) {
-      const pad = n => String(n).padStart(2, '0');
-      let start = performance.now();
-      const tick = now => {
-        const t = ((now - start) / 1000) % 7.5;
-        const s = Math.min(7, Math.floor(t)), f = t >= 7 ? 0 : Math.floor((t % 1) * 24);
-        tc.textContent = '00:00:' + pad(s) + ':' + pad(f);
-        requestAnimationFrame(tick);
-      };
-      if (!still) requestAnimationFrame(tick); else tc.textContent = '00:00:06:18';
+    if (!still && !save) {
+      const go = () => onView(vf, s => {
+        seen = s;
+        if (!s) { if (v) v.pause(); return; }
+        if (!v) v = clip(c.dataset.src);
+        v.play().then(loop).catch(() => {});
+      });
+      if (document.readyState === 'complete') go(); else addEventListener('load', go);
     }
+  }
+
+  // monitor: the clip carries its zebra; the vectorscope is measured from it
+  const mv = $('#monv');
+  if (mv) {
+    const g = $('#monvs'), gx = g.getContext('2d'), q = document.createElement('canvas'); q.width = 96; q.height = 54;
+    const qx = q.getContext('2d', { willReadFrequently: true });
+    const scope = src => {
+      qx.drawImage(src, 0, 0, 96, 54); const d = qx.getImageData(0, 0, 96, 54).data;
+      gx.clearRect(0, 0, 160, 160); gx.strokeStyle = '#ffffff40'; gx.beginPath(); gx.moveTo(80, 8); gx.lineTo(80, 152); gx.moveTo(8, 80); gx.lineTo(152, 80); gx.stroke();
+      gx.strokeStyle = '#ffb06a90'; gx.beginPath(); gx.moveTo(80, 80); gx.lineTo(80 - 72 * Math.cos(57 * Math.PI / 180), 80 - 72 * Math.sin(57 * Math.PI / 180)); gx.stroke();
+      gx.fillStyle = '#a8ffc060';
+      for (let i = 0; i < d.length; i += 4) {
+        const y = d[i] * .2126 + d[i + 1] * .7152 + d[i + 2] * .0722;
+        gx.fillRect(80 + (d[i + 2] - y) / 1.8556 / 128 * 130, 80 - (d[i] - y) / 1.5748 / 128 * 130, 1.6, 1.6);
+      }
+    };
+    const pic = new Image(); pic.onload = () => { if (!ready(mv)) scope(pic); }; pic.src = mv.poster;
+    let t = 0;
+    if (!still && !save) onView(mv, s => {
+      clearInterval(t);
+      if (!s) { mv.pause(); return; }
+      if (!mv.src) mv.src = mv.dataset.src;
+      mv.play().catch(() => {}); t = setInterval(() => ready(mv) && scope(mv), 160);
+    });
   }
 
   // before / after
   const cmp = $('#cmp'), cr = $('#cmpRange');
   if (cmp && cr) {
-    const upd = () => cmp.style.setProperty('--x', cr.value + '%');
+    const cc = $('#cmpc'), cx = cc.getContext('2d'); let cv, seen = false;
+    // stacked clip: Log on top, the grade below, so both sides always show the same frame
+    const paint = () => {
+      if (!ready(cv)) return;
+      const k = Math.round(1280 * cr.value / 100);
+      cx.drawImage(cv, 0, 720, 1280, 720, 0, 0, 1280, 720); if (k) cx.drawImage(cv, 0, 0, k, 720, 0, 0, k, 720);
+    };
+    const loop = () => { paint(); if (seen && cv && !cv.paused) requestAnimationFrame(loop); };
+    const play = src => {
+      if (still || save) return;
+      if (src) { if (cv) { cv.pause(); cv.removeAttribute('src'); cv.load(); } cv = clip(src); cx.clearRect(0, 0, 1280, 720); }
+      if (seen && cv) cv.play().then(loop).catch(() => {});
+    };
+    onView(cmp, s => { seen = s; if (!s) { if (cv) cv.pause(); } else play(cv ? '' : $('#cmpTabs button[aria-pressed=true]').dataset.clip); });
+    const upd = () => { cmp.style.setProperty('--x', cr.value + '%'); paint(); };
     cr.addEventListener('input', upd);
     upd();
     $$('#cmpTabs button').forEach((b, i, all) => b.addEventListener('click', () => {
       $('#cmpLog').src = b.dataset.log;
       $('#cmpDone').src = b.dataset.done;
+      play(b.dataset.clip);
       all.forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
     }));
   }
 
   // darkroom sliders
-  const shot = $('.ph .scene');
+  const shot = $('.ph .shot img');
   if (shot && $('#kExp')) {
     const ids = ['kExp', 'kCon', 'kTmp', 'kSat'];
     const el = Object.fromEntries(ids.map(i => [i, $('#' + i)]));
