@@ -162,7 +162,7 @@
 <span class="verb">Chỉnh ảnh</span>
 <h3>CinePicture</h3>
 <p>RAW 16-bit, HSL, đường cong, mặt nạ AI, xoá vết, xuất look thành LUT .cube.</p>
-<span class="pill dev"><i></i>Đang phát triển</span>
+<span class="pill test"><i></i>Sắp thử nghiệm kín</span>
 <span class="more">Xem chi tiết</span>
 </a>
 </div>
@@ -326,7 +326,7 @@
 <section class="band alt c-pic" aria-labelledby="h-pic">
 <div class="wrap feat">
 <div class="txt">
-<div class="app"><img src="assets/img/cinepicture-icon.svg" alt="" width="44" height="44">CinePicture <span class="pill dev"><i></i>Đang phát triển</span></div>
+<div class="app"><img src="assets/img/cinepicture-icon.svg" alt="" width="44" height="44">CinePicture <span class="pill test"><i></i>Sắp thử nghiệm kín</span></div>
 <h2 id="h-pic">Phòng tối trong túi, và look của ảnh đi thẳng sang video</h2>
 <ul class="ticks">
 <li><b>RAW 16-bit</b>: DNG và Sony ARW, kể cả cRAW</li>
@@ -394,20 +394,20 @@
 </section>
 
 <style>
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
 .price{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:20px;align-content:start}
 .price .ph2{display:flex;align-items:center;gap:14px}
 .price .ph2 img{width:52px;height:52px;border-radius:14px}
 .price .amt{font:700 clamp(34px,4vw,46px)/1 var(--display);letter-spacing:-.02em}
 .price .amt small{font:500 15px/1 var(--text);color:var(--dim);margin-left:8px;letter-spacing:0}
-.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tiers{display:grid;grid-template-columns:1fr;gap:16px}
 .tier{border-radius:16px;padding:18px;background:var(--card2);display:grid;gap:10px;align-content:start}
 .tier h4{margin:0;font:700 16px/1 var(--display)}
 .tier.pro{background:color-mix(in srgb,var(--accent) 14%,var(--card2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
 .tier.pro h4{color:var(--accent)}
 .tier ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px;display:grid;gap:6px}
 .pnote{margin-top:24px;color:var(--dim);font-size:15px;max-width:80ch}
-@media (max-width:900px){.prices{grid-template-columns:1fr}}
+@media (max-width:900px){.prices{grid-template-columns:1fr}.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:460px){.tiers{grid-template-columns:1fr}}
 </style>
 <section class="band alt" id="video" aria-labelledby="h-vid">
@@ -435,6 +435,14 @@
 <h2 id="h-price">Tải miễn phí. Mua Pro một lần, dùng mãi.</h2>
 <p class="lead" style="margin-top:16px">Không thuê bao, không quảng cáo. Bản miễn phí là một app hoàn chỉnh; Pro mở thêm cho người làm nghề.</p>
 <div class="prices">
+<div class="price c-pic">
+<div class="ph2"><img src="assets/img/cinepicture-icon.svg" alt="" width="52" height="52"><div><h3>CinePicture Pro</h3><span class="muted" style="font-size:14px">Mua một lần trong app</span></div></div>
+<div class="amt">89.000đ<small>tại Việt Nam</small></div>
+<div class="tiers">
+<div class="tier"><h4>Miễn phí</h4><ul><li>Mọi công cụ chỉnh màu, xoá vết, cắt ảnh, đọc RAW và máy ảnh</li><li>1 mặt nạ mỗi ảnh</li><li>Xuất JPEG, PNG, WebP tối đa 2048 px, từng ảnh một</li><li>Không chèn watermark</li></ul></div>
+<div class="tier pro"><h4>Pro</h4><ul><li>Xuất độ phân giải gốc và TIFF 16-bit</li><li>Mặt nạ AI chủ thể và bầu trời, tối đa 8 mặt nạ</li><li>Xuất và áp preset cho nhiều ảnh một lần</li><li>Nhập LUT .cube và xuất look thành LUT</li><li>Mua một lần, không gia hạn</li></ul></div>
+</div>
+</div>
 <div class="price c-raw">
 <div class="ph2"><img src="assets/img/cineraw-icon.svg" alt="" width="52" height="52"><div><h3>CineRAW Pro</h3><span class="muted" style="font-size:14px">Mua một lần trong app</span></div></div>
 <div class="amt">149.000đ<small>tại Việt Nam</small></div>
@@ -531,10 +539,10 @@
 <div class="wrap faq">
 <div><h2 id="h-faq">Hỏi đáp</h2><p class="lead" style="margin-top:16px">Chưa thấy câu bạn cần? Gửi email cho chúng tôi.</p></div>
 <div class="qa">
-<details open><summary>Khi nào các app có trên Google Play?</summary><p>CineRAW và CineHue sẽ lên trước, sau đợt thử nghiệm kín 14 ngày mà Google yêu cầu. CineMonitor và CinePicture đang được hoàn thiện. Tham gia CineApps Crew để biết ngày mở đầu tiên.</p></details>
+<details open><summary>Khi nào các app có trên Google Play?</summary><p>CinePicture sẽ lên trước, sau đợt thử nghiệm kín 14 ngày mà Google yêu cầu, rồi đến CineRAW và CineHue. CineMonitor đang được hoàn thiện. Tham gia CineApps Crew để biết ngày mở đầu tiên.</p></details>
 <details><summary>Máy của tôi có quay RAW được không?</summary><p>Chạy tốt nhất trên máy chip Snapdragon 8 Gen 1 trở lên như Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5. Máy tầm trung thường quay được Log và DirectLog 8-bit. Một số máy giá rẻ và vài dòng Oppo, Realme, Vivo khoá camera với app bên ngoài. Cần Android 9 trở lên. Xem <a href="cineraw/index.html#supported-phones">danh sách đầy đủ</a>.</p></details>
 <details><summary>Có bản cho iPhone không?</summary><p>Chưa. CineApps hiện chỉ làm cho Android.</p></details>
-<details><summary>Mua Pro rồi đổi máy thì sao?</summary><p>Pro gắn với tài khoản Google. Cài app trên máy mới bằng cùng tài khoản là Pro được khôi phục; trong CineRAW còn có nút Khôi phục giao dịch ở Cài đặt để kiểm tra lại.</p></details>
+<details><summary>Mua Pro rồi đổi máy thì sao?</summary><p>Pro gắn với tài khoản Google. Cài app trên máy mới bằng cùng tài khoản là Pro được khôi phục; CineRAW (trong Cài đặt) và CinePicture (trong cửa sổ Pro) còn có nút khôi phục giao dịch để kiểm tra lại.</p></details>
 <details><summary>Tôi có được hoàn tiền không?</summary><p>Trong 48 giờ đầu, bạn có thể yêu cầu hoàn tiền ngay trên Google Play. Sau đó, nếu Pro không hoạt động trên máy của bạn, gửi email trong 14 ngày kể từ ngày mua. Chi tiết ở trang chính sách hoàn tiền.</p></details>
 <details><summary>App có gửi video của tôi đi đâu không?</summary><p>Không. Mọi xử lý chạy trên máy, không qua máy chủ nào. Khi bạn nối CineRAW với CineMonitor, hình xem trước đi thẳng giữa hai máy trong cùng mạng Wi-Fi.</p></details>
 <details><summary>Tôi báo lỗi ở đâu?</summary><p>Trong CineApps Crew, hoặc gửi email kèm đời máy, phiên bản Android, các bước gặp lỗi và ảnh chụp màn hình. Khi app gặp sự cố, bạn có thể gửi báo cáo lỗi qua ứng dụng email của mình.</p></details>

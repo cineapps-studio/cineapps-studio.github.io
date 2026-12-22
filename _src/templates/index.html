@@ -176,7 +176,7 @@
 <section class="band alt c-pic" aria-labelledby="h-pic">
 <div class="wrap feat">
 <div class="txt">
-<div class="app"><img src="{{ ua('assets/img/cinepicture-icon.svg') }}" alt="" width="44" height="44">CinePicture <span class="pill dev"><i></i>{{ T('Đang phát triển', 'In development') }}</span></div>
+<div class="app"><img src="{{ ua('assets/img/cinepicture-icon.svg') }}" alt="" width="44" height="44">CinePicture <span class="pill test"><i></i>{{ T('Sắp thử nghiệm kín', 'Closed testing soon') }}</span></div>
 <h2 id="h-pic">{{ T('Phòng tối trong túi, và look của ảnh đi thẳng sang video', 'A darkroom in your pocket, and your photo’s look goes straight to video') }}</h2>
 <ul class="ticks">
 <li>{{ T('<b>RAW 16-bit</b>: DNG và Sony ARW, kể cả cRAW', '<b>16-bit RAW</b>: DNG and Sony ARW, cRAW included') }}</li>
@@ -213,20 +213,20 @@
 </section>
 
 <style>
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
 .price{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:20px;align-content:start}
 .price .ph2{display:flex;align-items:center;gap:14px}
 .price .ph2 img{width:52px;height:52px;border-radius:14px}
 .price .amt{font:700 clamp(34px,4vw,46px)/1 var(--display);letter-spacing:-.02em}
 .price .amt small{font:500 15px/1 var(--text);color:var(--dim);margin-left:8px;letter-spacing:0}
-.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tiers{display:grid;grid-template-columns:1fr;gap:16px}
 .tier{border-radius:16px;padding:18px;background:var(--card2);display:grid;gap:10px;align-content:start}
 .tier h4{margin:0;font:700 16px/1 var(--display)}
 .tier.pro{background:color-mix(in srgb,var(--accent) 14%,var(--card2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
 .tier.pro h4{color:var(--accent)}
 .tier ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px;display:grid;gap:6px}
 .pnote{margin-top:24px;color:var(--dim);font-size:15px;max-width:80ch}
-@media (max-width:900px){.prices{grid-template-columns:1fr}}
+@media (max-width:900px){.prices{grid-template-columns:1fr}.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:460px){.tiers{grid-template-columns:1fr}}
 </style>
 <section class="band alt" id="video" aria-labelledby="h-vid">
@@ -238,7 +238,7 @@
 <h2 id="h-price">{{ T('Tải miễn phí. Mua Pro một lần, dùng mãi.', 'Free to download. Buy Pro once, keep it.') }}</h2>
 <p class="lead" style="margin-top:16px">{{ T('Không thuê bao, không quảng cáo. Bản miễn phí là một app hoàn chỉnh; Pro mở thêm cho người làm nghề.', 'No subscription, no ads. The free version is a complete app; Pro opens more for working filmmakers.') }}</p>
 <div class="prices">
-{% for k in ['raw','hue'] %}{% set a = APPS[k] %}
+{% for k in ['pic','raw','hue'] %}{% set a = APPS[k] %}
 <div class="price {{ a.cls }}">
 <div class="ph2"><img src="{{ ua('assets/img/' ~ a.icon) }}" alt="" width="52" height="52"><div><h3>{{ a.name }} Pro</h3><span class="muted" style="font-size:14px">{{ T('Mua một lần trong app', 'One-time in-app purchase') }}</span></div></div>
 <div class="amt">{{ a.price.amount }}<small>{{ T('tại Việt Nam', 'in Vietnam') }}</small></div>
@@ -328,10 +328,10 @@
 <div class="wrap faq">
 <div><h2 id="h-faq">{{ T('Hỏi đáp', 'Questions') }}</h2><p class="lead" style="margin-top:16px">{{ T('Chưa thấy câu bạn cần? Gửi email cho chúng tôi.', 'Not here? Send us an email.') }}</p></div>
 <div class="qa">
-<details open><summary>{{ T('Khi nào các app có trên Google Play?', 'When will the apps be on Google Play?') }}</summary><p>{{ T('CineRAW và CineHue sẽ lên trước, sau đợt thử nghiệm kín 14 ngày mà Google yêu cầu. CineMonitor và CinePicture đang được hoàn thiện. Tham gia CineApps Crew để biết ngày mở đầu tiên.', 'CineRAW and CineHue come first, after the 14-day closed test Google requires. CineMonitor and CinePicture are still being finished. Join CineApps Crew to hear the dates first.') }}</p></details>
+<details open><summary>{{ T('Khi nào các app có trên Google Play?', 'When will the apps be on Google Play?') }}</summary><p>{{ T('CinePicture sẽ lên trước, sau đợt thử nghiệm kín 14 ngày mà Google yêu cầu, rồi đến CineRAW và CineHue. CineMonitor đang được hoàn thiện. Tham gia CineApps Crew để biết ngày mở đầu tiên.', 'CinePicture comes first, after the 14-day closed test Google requires, followed by CineRAW and CineHue. CineMonitor is still being finished. Join CineApps Crew to hear the dates first.') }}</p></details>
 <details><summary>{{ T('Máy của tôi có quay RAW được không?', 'Can my phone shoot RAW?') }}</summary><p>{{ T('Chạy tốt nhất trên máy chip Snapdragon 8 Gen 1 trở lên như Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5. Máy tầm trung thường quay được Log và DirectLog 8-bit. Một số máy giá rẻ và vài dòng Oppo, Realme, Vivo khoá camera với app bên ngoài. Cần Android 9 trở lên. Xem <a href="' ~ u('cineraw/index.html') ~ '#supported-phones">danh sách đầy đủ</a>.', 'Best on Snapdragon 8 Gen 1 or newer, such as Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+ and Sony Xperia 1/5. Mid-range phones usually do Log and 8-bit DirectLog. Some budget phones and some Oppo, Realme and Vivo models lock the camera for third-party apps. Android 9 or later is required. See the <a href="' ~ u('cineraw/index.html') ~ '#supported-phones">full list</a>.') }}</p></details>
 <details><summary>{{ T('Có bản cho iPhone không?', 'Is there an iPhone version?') }}</summary><p>{{ T('Chưa. CineApps hiện chỉ làm cho Android.', 'Not yet. CineApps currently builds for Android only.') }}</p></details>
-<details><summary>{{ T('Mua Pro rồi đổi máy thì sao?', 'I bought Pro. What if I change phones?') }}</summary><p>{{ T('Pro gắn với tài khoản Google. Cài app trên máy mới bằng cùng tài khoản là Pro được khôi phục; trong CineRAW còn có nút Khôi phục giao dịch ở Cài đặt để kiểm tra lại.', 'Pro is tied to your Google account. Install on the new phone with the same account and Pro comes back; CineRAW also has a Restore purchase button in Settings to check again.') }}</p></details>
+<details><summary>{{ T('Mua Pro rồi đổi máy thì sao?', 'I bought Pro. What if I change phones?') }}</summary><p>{{ T('Pro gắn với tài khoản Google. Cài app trên máy mới bằng cùng tài khoản là Pro được khôi phục; CineRAW (trong Cài đặt) và CinePicture (trong cửa sổ Pro) còn có nút khôi phục giao dịch để kiểm tra lại.', 'Pro is tied to your Google account. Install on the new phone with the same account and Pro comes back; CineRAW (in Settings) and CinePicture (in the Pro window) also have a restore button to check again.') }}</p></details>
 <details><summary>{{ T('Tôi có được hoàn tiền không?', 'Can I get a refund?') }}</summary><p>{{ T('Trong 48 giờ đầu, bạn có thể yêu cầu hoàn tiền ngay trên Google Play. Sau đó, nếu Pro không hoạt động trên máy của bạn, gửi email trong 14 ngày kể từ ngày mua. Chi tiết ở trang chính sách hoàn tiền.', 'Within the first 48 hours you can request a refund on Google Play. After that, if Pro does not work on your phone, email us within 14 days of purchase. Details are on the refund policy page.') }}</p></details>
 <details><summary>{{ T('App có gửi video của tôi đi đâu không?', 'Do the apps send my videos anywhere?') }}</summary><p>{{ T('Không. Mọi xử lý chạy trên máy, không qua máy chủ nào. Khi bạn nối CineRAW với CineMonitor, hình xem trước đi thẳng giữa hai máy trong cùng mạng Wi-Fi.', 'No. Everything runs on the phone, through no server. When you link CineRAW to CineMonitor, the preview goes straight between the two devices on the same Wi-Fi network.') }}</p></details>
 <details><summary>{{ T('Tôi báo lỗi ở đâu?', 'Where do I report a bug?') }}</summary><p>{{ T('Trong CineApps Crew, hoặc gửi email kèm đời máy, phiên bản Android, các bước gặp lỗi và ảnh chụp màn hình. Khi app gặp sự cố, bạn có thể gửi báo cáo lỗi qua ứng dụng email của mình.', 'In CineApps Crew, or by email with your phone model, Android version, the steps that led to the bug and a screenshot. When an app crashes, you can send the crash report through your own email app.') }}</p></details>

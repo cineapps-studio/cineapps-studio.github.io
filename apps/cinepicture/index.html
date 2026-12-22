@@ -54,7 +54,7 @@
 <img src="../../assets/img/cinepicture-icon.svg" alt="" width="112" height="112">
 <div><h1 id="h1">CinePicture</h1><p class="tg">Chỉnh ảnh như phòng tối, có RAW 16-bit, trên điện thoại.</p></div>
 <div class="side">
-<span class="pill dev"><i></i>Đang phát triển</span>
+<span class="pill test"><i></i>Sắp thử nghiệm kín</span>
 <a class="btn rec" href="../../index.html#crew"><span class="dot"></span>Đăng ký thử sớm</a>
 </div>
 </div>
@@ -131,18 +131,39 @@
 <div class="wrap specs">
 <div>
 <h2 id="h-spec">Thông số</h2>
-<p class="callout">CinePicture đang được hoàn thiện. Tính năng có thể thay đổi trước khi phát hành.</p>
+<p class="callout">CinePicture sắp vào đợt thử nghiệm kín trên Google Play. Tính năng có thể thay đổi trước khi phát hành.</p>
 </div>
 <table class="spec">
 <tbody>
 <tr><th scope="row">RAW</th><td>DNG · Sony ARW (gồm cRAW)</td></tr>
 <tr><th scope="row">Xuất</th><td>JPEG · PNG · WebP · TIFF 16-bit · LUT .cube</td></tr>
 <tr><th scope="row">Xử lý</th><td>GPU (OpenGL ES 3), trên máy</td></tr>
+<tr><th scope="row">Mạng và tài khoản</th><td>Không cần tài khoản. Ảnh ở lại trên máy; app chỉ dùng mạng để mua Pro và cho thư viện Google ML Kit</td></tr>
 </tbody>
 </table>
 </div>
 </section>
 
+<style>
+.pbox{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-top:36px}
+.pbox .amt{font:700 clamp(40px,5vw,60px)/1 var(--display);letter-spacing:-.02em}
+.pbox .tier{border-radius:20px;padding:24px;background:var(--card);border:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.pbox .tier h3{font-size:20px}
+.pbox .tier.pro{background:color-mix(in srgb,var(--accent) 12%,var(--card));border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.pbox .tier.pro h3{color:var(--accent)}
+.pbox ul{margin:0;padding-left:18px;color:var(--soft);display:grid;gap:8px}
+@media (max-width:860px){.pbox{grid-template-columns:1fr}}
+</style>
+<section class="band alt c-pic" aria-labelledby="h-price">
+<div class="wrap">
+<h2 id="h-price">Miễn phí, hoặc Pro mua một lần</h2>
+<div class="pbox">
+<div class="tier"><span class="muted">CinePicture Pro</span><div class="amt">89.000đ</div><p class="muted">Mua một lần trong app, không gia hạn. Giá dự kiến tại Việt Nam khi ra mắt.</p><a href="../../refund/index.html" style="font-weight:600">Chính sách hoàn tiền</a></div>
+<div class="tier"><h3>Miễn phí</h3><ul><li>Mọi công cụ chỉnh màu, xoá vết, cắt ảnh, đọc RAW và máy ảnh</li><li>1 mặt nạ mỗi ảnh</li><li>Xuất JPEG, PNG, WebP tối đa 2048 px, từng ảnh một</li><li>Không chèn watermark</li></ul></div>
+<div class="tier pro"><h3>Pro</h3><ul><li>Xuất độ phân giải gốc và TIFF 16-bit</li><li>Mặt nạ AI chủ thể và bầu trời, tối đa 8 mặt nạ</li><li>Xuất và áp preset cho nhiều ảnh một lần</li><li>Nhập LUT .cube và xuất look thành LUT</li><li>Mua một lần, không gia hạn</li></ul></div>
+</div>
+</div>
+</section>
 
 <style>
 .qa2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,64px)}
@@ -161,7 +182,7 @@
 <div class="wrap">
 <div class="qa2">
 <h2 id="h-qa">Hỏi đáp</h2>
-<dl><dt>LUT xuất từ ảnh dùng để làm gì?</dt><dd>Bạn chỉnh một bức ảnh ưng ý, xuất look đó thành LUT .cube, rồi áp lên video trong CineHue để ảnh và phim cùng một màu.</dd></dl>
+<dl><dt>Bản miễn phí khác gì bản Pro?</dt><dd>Bản miễn phí có đủ công cụ chỉnh màu, đọc RAW và máy ảnh, mỗi ảnh 1 mặt nạ, xuất từng ảnh tối đa 2048 px cạnh dài và không chèn watermark. Pro mở xuất độ phân giải gốc, TIFF 16-bit, mặt nạ AI, tối đa 8 mặt nạ, xử lý nhiều ảnh cùng lúc và LUT .cube.</dd><dt>LUT xuất từ ảnh dùng để làm gì?</dt><dd>Bạn chỉnh một bức ảnh ưng ý, xuất look đó thành LUT .cube (cần Pro), rồi áp lên video trong CineHue để ảnh và phim cùng một màu.</dd></dl>
 </div>
 <h3 style="margin-top:72px">Cùng đường đi</h3>
 <div class="others">

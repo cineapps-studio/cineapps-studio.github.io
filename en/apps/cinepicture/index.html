@@ -54,7 +54,7 @@
 <img src="../../../assets/img/cinepicture-icon.svg" alt="" width="112" height="112">
 <div><h1 id="h1">CinePicture</h1><p class="tg">Darkroom-grade photo editing on your phone, with 16-bit RAW.</p></div>
 <div class="side">
-<span class="pill dev"><i></i>In development</span>
+<span class="pill test"><i></i>Closed testing soon</span>
 <a class="btn rec" href="../../../en/index.html#crew"><span class="dot"></span>Join early testing</a>
 </div>
 </div>
@@ -131,18 +131,39 @@
 <div class="wrap specs">
 <div>
 <h2 id="h-spec">Specs</h2>
-<p class="callout">CinePicture is still being finished. Features may change before release.</p>
+<p class="callout">CinePicture is about to enter closed testing on Google Play. Features may change before release.</p>
 </div>
 <table class="spec">
 <tbody>
 <tr><th scope="row">RAW</th><td>DNG · Sony ARW (including cRAW)</td></tr>
 <tr><th scope="row">Export</th><td>JPEG · PNG · WebP · 16-bit TIFF · .cube LUT</td></tr>
 <tr><th scope="row">Processing</th><td>GPU (OpenGL ES 3), on device</td></tr>
+<tr><th scope="row">Network and account</th><td>No account. Photos stay on the phone; the app only goes online to buy Pro and for Google&#39;s ML Kit library</td></tr>
 </tbody>
 </table>
 </div>
 </section>
 
+<style>
+.pbox{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-top:36px}
+.pbox .amt{font:700 clamp(40px,5vw,60px)/1 var(--display);letter-spacing:-.02em}
+.pbox .tier{border-radius:20px;padding:24px;background:var(--card);border:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.pbox .tier h3{font-size:20px}
+.pbox .tier.pro{background:color-mix(in srgb,var(--accent) 12%,var(--card));border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.pbox .tier.pro h3{color:var(--accent)}
+.pbox ul{margin:0;padding-left:18px;color:var(--soft);display:grid;gap:8px}
+@media (max-width:860px){.pbox{grid-template-columns:1fr}}
+</style>
+<section class="band alt c-pic" aria-labelledby="h-price">
+<div class="wrap">
+<h2 id="h-price">Free, or Pro once</h2>
+<div class="pbox">
+<div class="tier"><span class="muted">CinePicture Pro</span><div class="amt">89.000đ</div><p class="muted">One-time in-app purchase, no renewal. Planned price in Vietnam at launch.</p><a href="../../../en/refund/index.html" style="font-weight:600">Refund policy</a></div>
+<div class="tier"><h3>Free</h3><ul><li>Every colour tool, healing, crop, RAW and the camera</li><li>1 mask per photo</li><li>JPEG, PNG and WebP export up to 2048 px, one photo at a time</li><li>No added watermark</li></ul></div>
+<div class="tier pro"><h3>Pro</h3><ul><li>Full-resolution and 16-bit TIFF export</li><li>AI subject and sky masks, up to 8 masks</li><li>Export and apply presets to many photos at once</li><li>Import .cube LUTs and export a look as a LUT</li><li>One-time purchase, no renewal</li></ul></div>
+</div>
+</div>
+</section>
 
 <style>
 .qa2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,64px)}
@@ -161,7 +182,7 @@
 <div class="wrap">
 <div class="qa2">
 <h2 id="h-qa">Questions</h2>
-<dl><dt>What is a LUT exported from a photo for?</dt><dd>Grade one photo the way you like, export that look as a .cube LUT, and apply it to video in CineHue so stills and footage match.</dd></dl>
+<dl><dt>How does the free version differ from Pro?</dt><dd>The free version has every colour tool, RAW and the camera, 1 mask per photo, and exports one photo at a time up to 2048 px on the long side with no added watermark. Pro opens full-resolution export, 16-bit TIFF, AI masks, up to 8 masks, working on many photos at once and .cube LUTs.</dd><dt>What is a LUT exported from a photo for?</dt><dd>Grade one photo the way you like, export that look as a .cube LUT (needs Pro), and apply it to video in CineHue so stills and footage match.</dd></dl>
 </div>
 <h3 style="margin-top:72px">Along the same road</h3>
 <div class="others">

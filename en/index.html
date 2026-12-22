@@ -162,7 +162,7 @@
 <span class="verb">Develop</span>
 <h3>CinePicture</h3>
 <p>16-bit RAW, HSL, curves, AI masks, healing, look export as a .cube LUT.</p>
-<span class="pill dev"><i></i>In development</span>
+<span class="pill test"><i></i>Closed testing soon</span>
 <span class="more">Learn more</span>
 </a>
 </div>
@@ -326,7 +326,7 @@
 <section class="band alt c-pic" aria-labelledby="h-pic">
 <div class="wrap feat">
 <div class="txt">
-<div class="app"><img src="../assets/img/cinepicture-icon.svg" alt="" width="44" height="44">CinePicture <span class="pill dev"><i></i>In development</span></div>
+<div class="app"><img src="../assets/img/cinepicture-icon.svg" alt="" width="44" height="44">CinePicture <span class="pill test"><i></i>Closed testing soon</span></div>
 <h2 id="h-pic">A darkroom in your pocket, and your photo’s look goes straight to video</h2>
 <ul class="ticks">
 <li><b>16-bit RAW</b>: DNG and Sony ARW, cRAW included</li>
@@ -394,20 +394,20 @@
 </section>
 
 <style>
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
 .price{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:20px;align-content:start}
 .price .ph2{display:flex;align-items:center;gap:14px}
 .price .ph2 img{width:52px;height:52px;border-radius:14px}
 .price .amt{font:700 clamp(34px,4vw,46px)/1 var(--display);letter-spacing:-.02em}
 .price .amt small{font:500 15px/1 var(--text);color:var(--dim);margin-left:8px;letter-spacing:0}
-.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tiers{display:grid;grid-template-columns:1fr;gap:16px}
 .tier{border-radius:16px;padding:18px;background:var(--card2);display:grid;gap:10px;align-content:start}
 .tier h4{margin:0;font:700 16px/1 var(--display)}
 .tier.pro{background:color-mix(in srgb,var(--accent) 14%,var(--card2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
 .tier.pro h4{color:var(--accent)}
 .tier ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px;display:grid;gap:6px}
 .pnote{margin-top:24px;color:var(--dim);font-size:15px;max-width:80ch}
-@media (max-width:900px){.prices{grid-template-columns:1fr}}
+@media (max-width:900px){.prices{grid-template-columns:1fr}.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:460px){.tiers{grid-template-columns:1fr}}
 </style>
 <section class="band alt" id="video" aria-labelledby="h-vid">
@@ -435,6 +435,14 @@
 <h2 id="h-price">Free to download. Buy Pro once, keep it.</h2>
 <p class="lead" style="margin-top:16px">No subscription, no ads. The free version is a complete app; Pro opens more for working filmmakers.</p>
 <div class="prices">
+<div class="price c-pic">
+<div class="ph2"><img src="../assets/img/cinepicture-icon.svg" alt="" width="52" height="52"><div><h3>CinePicture Pro</h3><span class="muted" style="font-size:14px">One-time in-app purchase</span></div></div>
+<div class="amt">89.000đ<small>in Vietnam</small></div>
+<div class="tiers">
+<div class="tier"><h4>Free</h4><ul><li>Every colour tool, healing, crop, RAW and the camera</li><li>1 mask per photo</li><li>JPEG, PNG and WebP export up to 2048 px, one photo at a time</li><li>No added watermark</li></ul></div>
+<div class="tier pro"><h4>Pro</h4><ul><li>Full-resolution and 16-bit TIFF export</li><li>AI subject and sky masks, up to 8 masks</li><li>Export and apply presets to many photos at once</li><li>Import .cube LUTs and export a look as a LUT</li><li>One-time purchase, no renewal</li></ul></div>
+</div>
+</div>
 <div class="price c-raw">
 <div class="ph2"><img src="../assets/img/cineraw-icon.svg" alt="" width="52" height="52"><div><h3>CineRAW Pro</h3><span class="muted" style="font-size:14px">One-time in-app purchase</span></div></div>
 <div class="amt">149.000đ<small>in Vietnam</small></div>
@@ -531,10 +539,10 @@
 <div class="wrap faq">
 <div><h2 id="h-faq">Questions</h2><p class="lead" style="margin-top:16px">Not here? Send us an email.</p></div>
 <div class="qa">
-<details open><summary>When will the apps be on Google Play?</summary><p>CineRAW and CineHue come first, after the 14-day closed test Google requires. CineMonitor and CinePicture are still being finished. Join CineApps Crew to hear the dates first.</p></details>
+<details open><summary>When will the apps be on Google Play?</summary><p>CinePicture comes first, after the 14-day closed test Google requires, followed by CineRAW and CineHue. CineMonitor is still being finished. Join CineApps Crew to hear the dates first.</p></details>
 <details><summary>Can my phone shoot RAW?</summary><p>Best on Snapdragon 8 Gen 1 or newer, such as Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+ and Sony Xperia 1/5. Mid-range phones usually do Log and 8-bit DirectLog. Some budget phones and some Oppo, Realme and Vivo models lock the camera for third-party apps. Android 9 or later is required. See the <a href="../en/cineraw/index.html#supported-phones">full list</a>.</p></details>
 <details><summary>Is there an iPhone version?</summary><p>Not yet. CineApps currently builds for Android only.</p></details>
-<details><summary>I bought Pro. What if I change phones?</summary><p>Pro is tied to your Google account. Install on the new phone with the same account and Pro comes back; CineRAW also has a Restore purchase button in Settings to check again.</p></details>
+<details><summary>I bought Pro. What if I change phones?</summary><p>Pro is tied to your Google account. Install on the new phone with the same account and Pro comes back; CineRAW (in Settings) and CinePicture (in the Pro window) also have a restore button to check again.</p></details>
 <details><summary>Can I get a refund?</summary><p>Within the first 48 hours you can request a refund on Google Play. After that, if Pro does not work on your phone, email us within 14 days of purchase. Details are on the refund policy page.</p></details>
 <details><summary>Do the apps send my videos anywhere?</summary><p>No. Everything runs on the phone, through no server. When you link CineRAW to CineMonitor, the preview goes straight between the two devices on the same Wi-Fi network.</p></details>
 <details><summary>Where do I report a bug?</summary><p>In CineApps Crew, or by email with your phone model, Android version, the steps that led to the bug and a screenshot. When an app crashes, you can send the crash report through your own email app.</p></details>
