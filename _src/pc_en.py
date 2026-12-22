@@ -24,16 +24,57 @@ href="#mua">Đăng ký mua</a> ||| href="#mua">Register</a>
 <h1>Chỉnh màu bằng node trên máy tính Windows</h1> ||| <h1>Node-based colour grading on your Windows PC</h1>
 CineHue PC là phần mềm chỉnh màu và dựng video của CineApps. Mở tiếp dự án từ điện thoại, hoặc bắt đầu từ footage và ảnh RAW trên máy. ||| CineHue PC is colour grading and video editing software by CineApps. Carry on with a project from your phone, or start from the footage and RAW photos on your computer.
 Xem trước và sau ||| See before and after
-Bản mô phỏng trang Color của CineHue PC ||| Simulation of the CineHue PC Color page
-Sài Gòn sáng sớm<small>Trang Color</small> ||| Saigon, early morning<small>Color page</small>
-<button id="play">Dừng</button> ||| <button id="play">Pause</button>
-So với gốc ||| Compare
-Đặt lại</button> ||| Reset</button>
 Người dắt chó trong công viên ven đường, đã chỉnh màu ||| Someone walking a dog in a roadside park, graded
+Trang Color của CineHue PC, bản chạy thử ||| The CineHue PC Color page, try it here
+Sài Gòn sáng sớm<small>1920 ||| Saigon, early morning<small>1920
+Mặc định<svg ||| Standard<svg
+>Xuất video</span> ||| >Export</span>
+<b>Xem trước</b> ||| <b>Viewer</b>
+<b>Node</b> ||| <b>Nodes</b>
+<b>Dải clip</b> ||| <b>Clips</b>
+<b>Bảng màu</b> ||| <b>Palettes</b>
+ĐANG TẮT MÀU ||| GRADE BYPASSED
+>Gốc</span> ||| >Original</span>
+"Về đầu" ||| "To start"
+"Lùi 1 hình" ||| "Back one frame"
+"Tới 1 hình" ||| "Forward one frame"
+"Về cuối" ||| "To end"
+"Đặt lại node" ||| "Reset node"
+"Tắt toàn bộ màu để so sánh" ||| "Bypass all grades to compare"
+id="play" aria-label="Dừng" ||| id="play" aria-label="Pause"
+Scope đo đúng hình đang hiện ||| A scope measuring the picture shown
+<span>Sẵn sàng</span> ||| <span>Ready</span>
+</svg>Dựng</b> ||| </svg>Edit</b>
+</svg>Màu</b> ||| </svg>Color</b>
+</svg>Xuất</b> ||| </svg>Deliver</b>
+Trang Color của CineHue PC dựng lại theo giao diện thật và chạy ngay trong trình duyệt: chọn node, kéo bánh xe màu, uốn đường cong, tắt từng node, đổi clip, xem scope. Hình là clip S-Log3 8-bit thật của CineApps, chỉnh trong Log, node LUT ở cuối chuyển sang Rec.709. App thật có đầy đủ công cụ hơn. ||| The CineHue PC Color page, rebuilt from the real interface and running in your browser: pick a node, drag the colour wheels, bend the curves, switch nodes off, change clips and watch the scopes. The picture is real 8-bit S-Log3 footage from CineApps, graded in Log, with a LUT node converting to Rec.709 at the end. The real app has the full set of tools.
+Năm scope màu ||| Five colour scopes
+Waveform, RGB Parade, Vectorscope có vạch màu da, Histogram và CIE. Đo đúng hình đang hiện, kể cả khi đang phát. ||| Waveform, RGB Parade, Vectorscope with a skin tone line, Histogram and CIE. They measure the picture on screen, also during playback.
+'Khớp & Xuất' ||| 'Match & Export'
+'Tương phản' ||| 'Tone'
+t.push('Bánh xe') ||| t.push('Wheels')
+'Vùng chọn' ||| 'Key'
+Bật hoặc tắt node ||| Node on or off:
+Trình duyệt này không bật WebGL nên không chỉnh màu trực tiếp được. ||| WebGL is off in this browser, so live grading is not available.
+<b>ÁNH SÁNG</b> ||| <b>LIGHT</b>
+Quầng đỏ cam quanh vùng sáng như phim nhựa. ||| A red-orange halo around bright areas, as on film stock.
+<div class="gt">Vùng sáng</div> ||| <div class="gt">Highlights</div>
+<div class="gt">Quầng</div> ||| <div class="gt">Halo</div>
+<div class="gt">Màu</div> ||| <div class="gt">Colour</div>
+${w}, độ sáng ||| ${w}, luminance
+Đồ thị đường cong ||| Curve graph
+Bấm lên đường cong để thêm điểm, kéo để chỉnh. Chuột phải để xoá điểm, bấm đúp để đặt lại. ||| Click the curve to add a point and drag to move it. Right-click removes a point, double-click resets.
+Vùng màu:  ||| Range: 
+Chấm lên hình để chọn vùng theo màu, rồi node chỉ chỉnh trong vùng đó. Bản mô phỏng này không có phần chọn vùng. ||| Click the picture to select by colour, and the node grades only that selection. This web version leaves the picker out.
+['Elip','Chữ nhật','Gradient','Bút vẽ'] ||| ['Circle','Linear box','Gradient','Pen']
+Node này chỉ chỉnh trong vùng gradient ở nền trời. Kéo bánh xe Global hoặc thanh Exposure bên trái để đổi màu trời. ||| This node only grades inside a gradient on the sky. Drag the Global wheel or the Exposure slider on the left to change it.
+Vẽ vùng ngay trên hình, có Track bám theo chủ thể. Xem hình thật ở mục Masking bên dưới. ||| Draw the shape on the picture, and Track follows the subject. See real pictures under Masking below.
+LUT đầu vào (Log → Rec.709) ||| Input LUT (Log → Rec.709)
+Không dùng ||| None
+Khớp màu giữa các clip, chép cả cây node sang clip khác, xuất LUT .cube và lưu preset node. ||| Match colour between clips, copy the whole node tree to another clip, export a .cube LUT and save node presets.
 S-Log3 gốc ||| Original S-Log3
 Đã chỉnh</em> ||| Graded</em>
 Kéo để so sánh trước và sau ||| Drag to compare before and after
-Bản mô phỏng chạy trong trình duyệt: chọn node, kéo bánh xe màu, đổi clip, kéo vạch trắng để so sánh. Hình là clip S-Log3 thật của CineApps, được chỉnh màu trực tiếp trong Log khi phát, node cuối chuyển sang Rec.709 bằng công thức của CineHue; footage chỉ lọc nhẹ nhiễu màu. App thật có nhiều công cụ hơn. ||| A simulation that runs in your browser: pick a node, drag the colour wheels, change clips, and drag the white line to compare. The picture is real CineApps S-Log3 footage, graded live in Log, with the last node converting to Rec.709 by CineHue’s own formula. The footage only had a light clean-up of colour noise. The real app has more tools.
 Từ S-Log3 xám tới khung hình có không khí ||| From flat S-Log3 to a frame with atmosphere
 type="button">Dừng video</button> ||| type="button">Pause video</button>
 Mỗi quyết định về màu nằm ở một node riêng ||| Every colour decision gets its own node
@@ -44,8 +85,6 @@ LUT và Log ||| LUTs and Log
 Có sẵn LUT cho S-Log3, LogC3, LogC4, V-Log và F-Log2. Nhập .cube của bạn, xuất LUT .cube 33 hoặc 65 điểm. ||| Built-in LUTs for S-Log3, LogC3, LogC4, V-Log and F-Log2. Import your own .cube files and export 33- or 65-point .cube LUTs.
 Khớp màu giữa các clip ||| Match colour between clips
 Đưa màu của clip này về gần clip kia, hoặc chép cả cây node sang cảnh quay cùng điều kiện sáng. ||| Bring one clip close to another, or copy the whole node tree to shots in the same light.
-Bốn scope màu ||| Four colour scopes
-Waveform, RGB Parade, Vectorscope có vạch màu da và Histogram. Đo đúng hình đang hiện, kể cả khi đang phát. ||| Waveform, RGB Parade, Vectorscope with a skin tone line, and Histogram. They measure the picture on screen, during playback too.
 Xem riêng clip đang chỉnh ||| See only the clip you are grading
 Tạm bỏ các lớp khác, chuyển động và blend khỏi khung xem để nhìn rõ màu. Bản xuất không đổi. ||| Hide other layers, motion and blending in the viewer to judge colour clearly. The export does not change.
 DCTL của bạn ||| Your own DCTLs
@@ -103,7 +142,7 @@ Mở đúng dự án đó trên PC ||| Open the same project on the PC
 Timeline, node và window được đọc lại. Phần chỉnh màu dùng chung công thức với bản điện thoại. ||| The timeline, nodes and windows are read back. Grading uses the same formulas as the phone.
 Mang ngược về máy ||| Take it back
 Lưu lại rồi mở tiếp trên điện thoại khi cần. ||| Save it and carry on with it on the phone when you need to.
-Minh hoạ dự án khu phố bên cầu mở trong CineHue PC ||| Illustration of a street project open in CineHue PC
+Minh hoạ dự án mở trong trang Color của CineHue PC ||| Illustration of a street project open in CineHue PC
 Minh hoạ cùng dự án đó trong CineHue trên điện thoại ||| Illustration of the same project in CineHue on a phone
 Card đồ hoạ làm phần nặng ||| The graphics card does the heavy lifting
 Khi driver hỗ trợ, hình ở lại trên card từ lúc giải mã tới lúc chỉnh màu, không phải chép qua lại bộ nhớ máy. ||| When the driver supports it, the picture stays on the card from decoding to grading, with no copying back and forth through memory.
@@ -232,20 +271,7 @@ Vùng sáng loang mềm ||| Highlights that bloom softly
 Nguồn sáng loé trong ống kính ||| A light flaring in the lens
 Đặt thêm một nguồn sáng ||| Add a light source
 Khung hình có hiệu ứng ${e[0]} ||| The frame with the ${e[0]} effect
-'Cân bằng' ||| 'Balance'
-['Bánh xe màu'] ||| ['Colour wheels']
-Hue vùng chọn ||| Selection hue
-Độ đậm vùng chọn ||| Selection saturation
-'Cường độ' ||| 'Strength'
-Chuyển S-Log3 / S-Gamut3.Cine sang Rec.709. Luôn nằm cuối, nên mọi node phía trước đều chỉnh trên dữ liệu Log còn đủ dải sáng. ||| Converts S-Log3 / S-Gamut3.Cine to Rec.709. It always comes last, so every node before it works on Log data with the full range of light.
-'Quần cam' ||| 'Orange trousers'
-'Nắng và nước' ||| 'Sun and water'
-'Nền trời' ||| 'Sky'
-'Cây xanh' ||| 'Greenery'
 play?'Dừng':'Phát' ||| play?'Pause':'Play'
-'Tắt node':'Bật node' ||| 'Disable node':'Enable node'
-Trình duyệt này không bật WebGL nên không chỉnh màu trực tiếp được. Bạn vẫn đổi clip và kéo vạch trắng để so sánh. ||| WebGL is off in this browser, so live grading is not available. You can still change clips and drag the white line to compare.
-Vùng chọn của clip này: ||| Selection on this clip:
 Bánh xe màu ${w}, dùng phím mũi tên hoặc kéo ||| ${w} colour wheel; use the arrow keys or drag
 FX node: <!--fxcount--> ||| FX nodes: <!--fxcount-->
 hiệu ứng nằm ngay trong chuỗi node ||| effects, right in the node chain
