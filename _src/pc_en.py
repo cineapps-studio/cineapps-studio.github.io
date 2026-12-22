@@ -33,7 +33,7 @@ Người dắt chó trong công viên ven đường, đã chỉnh màu ||| Someo
 S-Log3 gốc ||| Original S-Log3
 Đã chỉnh</em> ||| Graded</em>
 Kéo để so sánh trước và sau ||| Drag to compare before and after
-Bản mô phỏng chạy trong trình duyệt: chọn node, kéo bánh xe màu, đổi clip, kéo vạch trắng để so sánh. Hình là clip S-Log3 thật của CineApps, được chỉnh màu trực tiếp trong Log khi phát, node cuối chuyển sang Rec.709 bằng công thức của CineHue; footage đã khử nhiễu trước. App thật có nhiều công cụ hơn. ||| A simulation that runs in your browser: pick a node, drag the colour wheels, change clips, and drag the white line to compare. The picture is real CineApps S-Log3 footage, graded live in Log, with the last node converting to Rec.709 by CineHue’s own formula. The footage was denoised first. The real app has more tools.
+Bản mô phỏng chạy trong trình duyệt: chọn node, kéo bánh xe màu, đổi clip, kéo vạch trắng để so sánh. Hình là clip S-Log3 thật của CineApps, được chỉnh màu trực tiếp trong Log khi phát, node cuối chuyển sang Rec.709 bằng công thức của CineHue; footage chỉ lọc nhẹ nhiễu màu. App thật có nhiều công cụ hơn. ||| A simulation that runs in your browser: pick a node, drag the colour wheels, change clips, and drag the white line to compare. The picture is real CineApps S-Log3 footage, graded live in Log, with the last node converting to Rec.709 by CineHue’s own formula. The footage only had a light clean-up of colour noise. The real app has more tools.
 Từ S-Log3 xám tới khung hình có không khí ||| From flat S-Log3 to a frame with atmosphere
 type="button">Dừng video</button> ||| type="button">Pause video</button>
 Mỗi quyết định về màu nằm ở một node riêng ||| Every colour decision gets its own node
@@ -212,7 +212,7 @@ Mua CineHue PC ||| Buy CineHue PC
 Đã chép ||| Copied
 Hãy chép địa chỉ bên dưới ||| Copy the address below
 Một mình trên cầu ||| Alone on the bridge
-Hổ phách nhạt, bóng sâu ||| Pale amber, deep shadows
+Kem ấm, bóng sâu ||| Warm cream, deep shadows
 'Người đứng một mình trên cây cầu, nền trời vàng' ||| 'Someone alone on a bridge against a golden sky'
 Dòng kênh buổi sáng ||| Morning canal
 Mật ong, nắng sớm ||| Honey, early sun
@@ -254,10 +254,10 @@ Mỗi node có vùng chọn riêng. Chọn theo màu, khoanh bằng hình, tự 
 8 đường cong: Luma, RGB, ||| 8 curves: Luma, RGB,
 Đại lộ Sài Gòn lúc hoàng hôn, đã chỉnh màu ||| A Saigon avenue at dusk, graded
 Hoàng hôn trên đại lộ ||| Dusk on the avenue
-Hổ phách và bóng lạnh ||| Amber light, cool shadows
+Trời kem, bóng xanh sâu ||| Creamy sky, deep blue shadows
 'Đại lộ Sài Gòn lúc hoàng hôn, các toà nhà cao bên trái' ||| 'A Saigon avenue at dusk, with towers on the left'
-Năm cảnh quay ở Sài Gòn, từ sáng sớm tới hoàng hôn: nắng hổ phách, bóng hơi lạnh, vùng đen giữ sâu. Kéo vạch trắng để xem trước và sau. ||| Five shots in Saigon, from early morning to dusk: amber light, slightly cool shadows, deep blacks. Drag the white line to see before and after.
-Clip S-Log3 của CineApps. Bản chỉnh làm riêng cho trang này: cân bằng, hạ trời bằng gradient, tách tông sáng tối và halation trong Log, rồi mới chuyển sang Rec.709 bằng công thức của CineHue. Cả hai bên đã khử nhiễu. ||| CineApps S-Log3 clips. Graded for this page: balance, a gradient on the sky, split tones and halation in Log, then converted to Rec.709 by CineHue’s own formula. Both sides are denoised.
+Năm cảnh quay ở Sài Gòn, từ sáng sớm tới hoàng hôn: nắng ấm, trời màu kem, vùng đen giữ sâu. Kéo vạch trắng để xem trước và sau. ||| Five shots in Saigon, from early morning to dusk: warm light, creamy skies, deep blacks. Drag the white line to see before and after.
+Clip S-Log3 của CineApps. Cân bằng và chỉnh màu trong Log, chuyển sang Rec.709 ở bước cuối. Giữ nguyên hạt và chi tiết của máy, chỉ lọc nhẹ nhiễu màu. ||| CineApps S-Log3 clips. Balanced and graded in Log, converted to Rec.709 last. The camera’s grain and detail are kept, with only a light clean-up of colour noise.
 '''.strip().split("\n")]
 
 # masks and effect nodes: written once, in hue_tools.py

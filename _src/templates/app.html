@@ -70,10 +70,10 @@
 <section class="band {{ a.cls }}" aria-labelledby="h-foot">
 <div class="wrap">
 <h2 id="h-foot">{{ T('Khung hình thật, quay bằng CineRAW', 'Real frames, shot with CineRAW') }}</h2>
-<p class="lead" style="margin-top:14px">{{ T('Năm clip S-Log3 quay ở Sài Gòn, khử nhiễu và chỉnh màu trong Log, chuyển sang Rec.709 ở bước cuối.', 'Five S-Log3 clips shot in Saigon, denoised and graded in Log, with Rec.709 as the last step.') }}</p>
+<p class="lead" style="margin-top:14px">{{ T('Năm clip S-Log3 quay ở Sài Gòn, chỉnh màu trong Log, chuyển sang Rec.709 ở bước cuối. Hạt và chi tiết của máy được giữ nguyên.', 'Five S-Log3 clips shot in Saigon, graded in Log, with Rec.709 as the last step. The camera’s grain and detail are kept.') }}</p>
 <div class="frames">
 <figure class="big"><img src="{{ ua('assets/shots/raw-detail-1.webp') }}" width="1120" height="700" loading="lazy" decoding="async" alt="{{ T('Vòng quay và hàng cây trước nền trời hoàng hôn', 'A Ferris wheel and trees against a dusk sky') }}"><figcaption>{{ T('Cắt đúng điểm ảnh gốc: 1120 × 700 trong khung hình 4032 × 3024.', 'Cropped at original pixels: 1120 × 700 out of a 4032 × 3024 frame.') }}</figcaption></figure>
-<figure class="big"><img src="{{ ua('assets/shots/raw-detail-2.webp') }}" width="1120" height="700" loading="lazy" decoding="async" alt="{{ T('Dòng xe trên đại lộ lúc chạng vạng', 'Traffic on an avenue at dusk') }}"><figcaption>{{ T('Cùng clip đó, đoạn đường phía dưới. Vùng tối được nâng nhẹ.', 'The same clip, the road below, with the shadows lifted a little.') }}</figcaption></figure>
+<figure class="big"><img src="{{ ua('assets/shots/raw-detail-2.webp') }}" width="1120" height="700" loading="lazy" decoding="async" alt="{{ T('Dòng xe trên đại lộ lúc chạng vạng', 'Traffic on an avenue at dusk') }}"><figcaption>{{ T('Cùng clip đó, đoạn đường phía dưới.', 'The same clip, the road below.') }}</figcaption></figure>
 {% for c in [(1, 'Dòng kênh buổi sáng', 'Morning canal'), (2, 'Trên cầu', 'On the bridge'), (3, 'Công viên', 'The park'), (4, 'Khu phố bên cầu', 'Streets by the bridge')] %}<figure><img src="{{ ua('assets/shots/slog3-' ~ c[0] ~ '-done.webp') }}" width="1280" height="720" loading="lazy" decoding="async" alt="{{ T(c[1], c[2]) }}"><figcaption>{{ T(c[1], c[2]) }}</figcaption></figure>
 {% endfor %}</div>
 </div>

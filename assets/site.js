@@ -19,41 +19,47 @@
   const onView = (el, fn) => new IntersectionObserver(e => fn(e[e.length - 1].isIntersecting), { rootMargin: '80px' }).observe(el);
   const ready = v => v && v.readyState > 1 && v.videoHeight;
 
-  // viewfinder: four monitoring modes stacked in one clip, a waveform measured from the picture shown, timecode
+  // viewfinder: CineRAW's screen; four views stacked in one clip, an RGB histogram measured from the picture shown
   const vf = $('#vf');
   if (vf) {
-    const H = 536, label = $('#vfmode'), tc = $('#tc'), poster = $('#vfi'), c = $('#vfc'), x = c.getContext('2d'), w = $('#vfw'), wx = w.getContext('2d');
-    const modes = { log: [0, 'S-Log3'], '709': [1, 'S-Log3 · LUT 709'], false: [2, 'False color'], peak: [3, 'Focus peaking'] };
-    const small = document.createElement('canvas'); small.width = 110; small.height = 55;
+    const H = 720, tc = $('#tc'), tcf = $('#tcf'), chip = $('#vfl'), poster = $('#vfi'), c = $('#vfc'), x = c.getContext('2d'), w = $('#vfw'), wx = w.getContext('2d');
+    const row = { log: 0, '709': 1, false: 2, peak: 3 };
+    const small = document.createElement('canvas'); small.width = 128; small.height = 72;
     const sx = small.getContext('2d', { willReadFrequently: true });
-    let mode = '709', v, seen = false, n = 0;
-    const wave = (src, y) => {
-      sx.drawImage(src, 0, y, 1280, H, 0, 0, 110, 55);
-      const d = sx.getImageData(0, 0, 110, 55).data, o = wx.createImageData(220, 110), a = o.data;
-      for (let i = 0; i < d.length; i += 4) {
-        const l = (d[i] * .2126 + d[i + 1] * .7152 + d[i + 2] * .0722) / 255, px = ((i / 4) % 110) * 2, k = (Math.round((1 - l) * 105) + 2) * 220 + px;
-        for (const q of [k * 4, k * 4 + 4]) { a[q] = 170; a[q + 1] = 255; a[q + 2] = 190; a[q + 3] = Math.min(255, a[q + 3] + 70); }
-      }
-      wx.putImageData(o, 0, 0);
+    let mode = '709', lut = true, v, seen = false, n = 0;
+    const hist = (src, y) => {
+      sx.drawImage(src, 0, y, 1280, H, 0, 0, 128, 72);
+      const d = sx.getImageData(0, 0, 128, 72).data;
+      wx.clearRect(0, 0, 256, 116); wx.globalCompositeOperation = 'lighter';
+      ['#b02828', '#289038', '#2850b8'].forEach((col, k) => {
+        const h = new Float32Array(64); for (let i = k; i < d.length; i += 4) h[d[i] >> 2]++;
+        wx.fillStyle = col; wx.beginPath(); wx.moveTo(0, 116);
+        for (let i = 0; i < 64; i++) wx.lineTo(i * 256 / 63, 114 - Math.min(1, Math.pow(h[i] / 1100, .7)) * 106);
+        wx.lineTo(256, 116); wx.fill();
+      });
+      wx.globalCompositeOperation = 'source-over';
     };
     const pad = t => String(t).padStart(2, '0');
     const paint = () => {
       if (!ready(v)) return;
-      x.drawImage(v, 0, modes[mode][0] * H, 1280, H, 0, 0, 1280, H);
-      if (n++ % 5 === 0) wave(v, (mode === 'log' ? 0 : 1) * H);
-      if (tc) tc.textContent = '00:00:' + pad(Math.floor(v.currentTime)) + ':' + pad(Math.floor((v.currentTime % 1) * 24));
+      x.drawImage(v, 0, row[mode] * H, 1280, H, 0, 0, 1280, H);
+      if (n++ % 6 === 0) hist(v, (lut ? 1 : 0) * H);
+      const s = pad(Math.floor(v.currentTime));
+      tc.textContent = '00:00:' + s; tcf.textContent = 'TC 00:00:' + s + ':' + pad(Math.floor((v.currentTime % 1) * 24));
     };
     const loop = () => { paint(); if (seen && v && !v.paused) requestAnimationFrame(loop); };
-    const stillWave = () => { if (poster.complete && poster.naturalWidth && !ready(v)) wave(poster, 0); };
-    poster.addEventListener('load', stillWave); stillWave();
-    if (tc) tc.textContent = '00:00:01:14';
+    const stillHist = () => { if (poster.complete && poster.naturalWidth && !ready(v) && (mode === '709' || mode === 'log')) hist(poster, 0); };
+    poster.addEventListener('load', stillHist); stillHist();
     const set = m => {
-      mode = modes[m] ? m : '709'; vf.dataset.mode = mode;
-      if (label) label.textContent = modes[mode][1];
+      mode = m; if (m === 'log') lut = false; if (m === '709' || m === 'peak') lut = true;
+      vf.dataset.mode = mode; vf.dataset.lut = lut ? '1' : '0';
+      chip.textContent = lut ? 'LUT · → Rec.709' : 'LUT off';
       $$('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
       if (ready(v)) { n = 0; paint(); } else poster.src = c.dataset.stills + mode + '.webp';
     };
     $$('.modes button').forEach(b => b.addEventListener('click', () => set(b.dataset.mode)));
+    // the tool card works like the app: tap to turn on, tap again to turn off
+    $$('[data-tool]', vf).forEach(b => b.addEventListener('click', () => { const t = b.dataset.tool; set(t === '709' ? (mode === '709' ? 'log' : '709') : (mode === t ? '709' : t)); }));
     if (!still && !save) {
       const go = () => onView(vf, s => {
         seen = s;

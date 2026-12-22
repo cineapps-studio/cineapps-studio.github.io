@@ -113,7 +113,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 <div class="strip" id="strip"></div>
 <div class="pal" id="pal"></div>
 </div>
-<p class="sample">A simulation that runs in your browser: pick a node, drag the colour wheels, change clips, and drag the white line to compare. The picture is real CineApps S-Log3 footage, graded live in Log, with the last node converting to Rec.709 by CineHue’s own formula. The footage was denoised first. The real app has more tools.</p>
+<p class="sample">A simulation that runs in your browser: pick a node, drag the colour wheels, change clips, and drag the white line to compare. The picture is real CineApps S-Log3 footage, graded live in Log, with the last node converting to Rec.709 by CineHue’s own formula. The footage only had a light clean-up of colour noise. The real app has more tools.</p>
 </div></section>
 
 <style>
@@ -130,10 +130,10 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .tools p{color:var(--soft);margin-top:8px}
 @media(max-width:820px){.tools{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tools{grid-template-columns:1fr;gap:26px}}
 </style>
-<section id="sosanh"><div class="bah"><div class="w"><h2>From flat S-Log3 to a frame with atmosphere</h2><p class="lead">Five shots in Saigon, from early morning to dusk: amber light, slightly cool shadows, deep blacks. Drag the white line to see before and after.</p></div></div>
+<section id="sosanh"><div class="bah"><div class="w"><h2>From flat S-Log3 to a frame with atmosphere</h2><p class="lead">Five shots in Saigon, from early morning to dusk: warm light, creamy skies, deep blacks. Drag the white line to see before and after.</p></div></div>
 <div class="ba" id="ba"><img id="bai" src="../../cinehue-pc/img/done-5.jpg" alt="A Saigon avenue at dusk, graded"><canvas id="bac" width="1280" height="720" aria-hidden="true"></canvas><i></i><em class="l">Original S-Log3</em><em class="r">Graded</em><input type="range" id="bax" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
 <div class="tabs" id="tabs"></div>
-<div class="bafoot"><span>CineApps S-Log3 clips. Graded for this page: balance, a gradient on the sky, split tones and halation in Log, then converted to Rec.709 by CineHue’s own formula. Both sides are denoised.</span><button class="btn" id="bap" type="button">Pause video</button></div></section>
+<div class="bafoot"><span>CineApps S-Log3 clips. Balanced and graded in Log, converted to Rec.709 last. The camera’s grain and detail are kept, with only a light clean-up of colour noise.</span><button class="btn" id="bap" type="button">Pause video</button></div></section>
 <section id="mau"><div class="band"><div class="w">
 <h2>Every colour decision gets its own node</h2><p class="lead" style="margin:16px 0 40px">Each node shows the picture at that step. Grade in Log first and convert to Rec.709 in the last node, so highlights and shadows stay intact.</p>
 <div class="tools">
@@ -315,7 +315,7 @@ const vid=()=>{const v=document.createElement('video');v.muted=v.loop=v.playsInl
 const img=s=>{const m=new Image;m.src=s;return m};
 
 
-{const T=[['Dusk on the avenue','Amber light, cool shadows',5,'A Saigon avenue at dusk, with towers on the left'],['Alone on the bridge','Pale amber, deep shadows',2,'Someone alone on a bridge against a golden sky'],['Morning canal','Honey, early sun',1,'A canal, a row of trees and a white railing'],['The park','Warm film, golden grass',3,'Someone walking a dog in a roadside park'],['Streets by the bridge','Cream and terracotta',4,'A bridge with the streets behind it']];
+{const T=[['Dusk on the avenue','Creamy sky, deep blue shadows',5,'A Saigon avenue at dusk, with towers on the left'],['Alone on the bridge','Warm cream, deep shadows',2,'Someone alone on a bridge against a golden sky'],['Morning canal','Honey, early sun',1,'A canal, a row of trees and a white railing'],['The park','Warm film, golden grass',3,'Someone walking a dog in a roadside park'],['Streets by the bridge','Cream and terracotta',4,'A bridge with the streets behind it']];
 const c=$('bac'),x=c.getContext('2d'),v=vid(),box=$('ba');let k=0,cut=.5,on=false,run=!still,log,done;
 $('tabs').innerHTML=T.map((t,i)=>`<button data-b="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
 const paint=()=>{const w=Math.round(1280*cut);if(v.readyState>1&&v.videoHeight){x.drawImage(v,0,720,1280,720,0,0,1280,720);if(w)x.drawImage(v,0,0,w,720,0,0,w,720)}else if(done.complete&&log.complete&&done.width){x.drawImage(done,0,0,1280,720);if(w)x.drawImage(log,0,0,w,720,0,0,w,720)}};
@@ -338,10 +338,10 @@ const NODES=[['Balance',[['exp','Exposure',-100,100],['temp','Temperature',-100,
 const WH=['Shadows','Midtones','Highlights'];
 
 const LOOK=[
-{n:3,key:0.03,name:'Orange trousers',p:{exp:34,temp:24,con:36,sat:12,hue:0,fsat:10,hal:35,vig:25},w:[[0.02,-0.01],[0,0],[0.09,0.09]]},
-{n:1,key:0.12,name:'Sun and water',p:{exp:6,temp:40,con:44,sat:22,hue:0,fsat:0,hal:30,vig:25},w:[[0.03,0.0],[0,0],[0.13,0.21]]},
-{n:2,key:0.1,name:'Sky',p:{exp:-2,temp:46,con:68,sat:18,hue:0,fsat:0,hal:30,vig:30},w:[[0.03,0.0],[0,0],[0.37,0.25]]},
-{n:4,key:0.2,name:'Greenery',p:{exp:-26,temp:44,con:66,sat:26,hue:-4,fsat:-15,hal:25,vig:25},w:[[0.03,0.0],[0,0],[0.14,0.24]]}];
+{n:3,key:0.03,name:'Orange trousers',p:{exp:28,temp:13,con:30,sat:-4,hue:0,fsat:0,hal:15,vig:15},w:[[0.01,-0.01],[0,0],[0.04,0.03]]},
+{n:1,key:0.12,name:'Sun and water',p:{exp:4,temp:27,con:42,sat:0,hue:0,fsat:0,hal:12,vig:15},w:[[0.02,0.0],[0,0],[0.05,0.06]]},
+{n:2,key:0.1,name:'Sky',p:{exp:2,temp:32,con:52,sat:0,hue:0,fsat:0,hal:12,vig:15},w:[[0.02,0.0],[0,0],[0.10,0.07]]},
+{n:4,key:0.2,name:'Greenery',p:{exp:-16,temp:30,con:54,sat:4,hue:-4,fsat:-10,hal:10,vig:15},w:[[0.02,0.0],[0,0],[0.05,0.07]]}];
 let S,sel=1,clip=0,cmp=true,cut=.42,raf=0,play=!still,seen=true,tick=0;
 const fresh=()=>{const L=LOOK[clip];S={on:[1,1,1,1,1,1],w:L.w.map(a=>[...a]),...L.p}};fresh();
 $('nodes').innerHTML=NODES.map((n,i)=>`<div class="nd"><canvas width="224" height="126"></canvas><button class="pick" data-n="${i}">${i+1}. ${n[0]}</button><button class="sw" data-s="${i}"></button></div>`).join('');

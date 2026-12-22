@@ -61,52 +61,107 @@
 <a class="btn" href="../../../en/cineraw/index.html">User guide</a></div>
 </div>
 <style>
+@font-face{font-family:'Roboto App';src:url(../../../assets/fonts/roboto-app.woff2) format('woff2');font-weight:300 700;font-stretch:75% 100%;font-display:swap}
 .vf-wrap{max-width:1400px;margin-inline:auto;padding-inline:var(--gut)}
-.vf{position:relative;aspect-ratio:2.39/1;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff14,0 30px 80px -30px #ff6a4d55}
-.vf>img,.vf>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-.hud{position:absolute;inset:0;pointer-events:none;font:600 clamp(10px,1.15vw,15px)/1 var(--display);color:#fff;text-shadow:0 1px 2px #0008;letter-spacing:.02em}
-.hud>*{position:absolute}
-.hud .tl{left:3%;top:6%;display:flex;gap:.8em;align-items:center}
-.hud .tr{right:3%;top:6%;text-align:right;background:#0007;padding:.5em .7em;border-radius:.35em}
-.hud .bl{left:3%;bottom:6%;display:flex;gap:1.2em;flex-wrap:wrap}
-.hud .rec{display:inline-flex;align-items:center;gap:.45em;background:#ff3b30;padding:.35em .6em;border-radius:.35em}
-.hud .rec i{width:.6em;height:.6em;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:.2}}
-.hud .tc{font-variant-numeric:tabular-nums;background:#0007;padding:.35em .6em;border-radius:.35em}
-.hud .corner{width:4%;aspect-ratio:1;border:2px solid #fffc}
-.hud .c1{left:9%;top:19%;border-right:0;border-bottom:0}
-.hud .c2{right:9%;top:19%;border-left:0;border-bottom:0}
-.hud .c3{left:9%;bottom:19%;border-right:0;border-top:0}
-.hud .c4{right:9%;bottom:19%;border-left:0;border-top:0}
-.hud .wf{right:3%;bottom:6%;width:17%;aspect-ratio:2/1;background:#000a;border-radius:.4em;padding:.3em;display:block}
-.hud .wf canvas{width:100%;height:100%;display:block}
-.hud .legend{left:50%;top:6%;transform:translateX(-50%);display:none;height:.9em;width:28%;border-radius:.2em;background:linear-gradient(90deg,#801fc7 0 10%,#1f5cf2 10% 20%,#383838 20% 30%,#525252 30% 40%,#38cc57 40% 50%,#808080 50% 60%,#f58ca8 60% 70%,#a8a8a8 70% 80%,#ffdb1a 80% 90%,#ff2424 90%)}
-.vf[data-mode=false] .legend{display:block}
-.modes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+/* CineRAW's own landscape screen ("Cards"), measured in the app's dp on a 960 x 411 phone screen */
+.vf{container-type:inline-size;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 0 0 8px #15151a,0 0 0 9px #34343d,0 30px 80px -30px #ff6a4d55;margin:9px}
+.cam{--d:calc(100cqw / 960);position:relative;height:calc(411*var(--d));overflow:hidden;font-family:'Roboto App',Roboto,sans-serif;font-stretch:80%;color:#fff;line-height:1.1}
+.cam *{box-sizing:border-box}
+.cam .amb{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(22px) brightness(.42)}
+.cam .pic{position:absolute;top:0;bottom:0;left:calc(114.7*var(--d));right:calc(114.7*var(--d));overflow:hidden;background:#000}
+.cam .pic>img,.cam .pic>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.cam .thirds{position:absolute;inset:0;background:linear-gradient(#ffffff50,#ffffff50) 33.33% 0/1px 100% no-repeat,linear-gradient(#ffffff50,#ffffff50) 66.67% 0/1px 100% no-repeat,linear-gradient(#ffffff50,#ffffff50) 0 33.33%/100% 1px no-repeat,linear-gradient(#ffffff50,#ffffff50) 0 66.67%/100% 1px no-repeat,linear-gradient(#ffffffb0,#ffffffb0) 50% 50%/calc(16*var(--d)) 1px no-repeat,linear-gradient(#ffffffb0,#ffffffb0) 50% 50%/1px calc(16*var(--d)) no-repeat;box-shadow:inset 0 0 0 calc(3*var(--d)) #e53935}
+.cam .card{position:absolute;background:#121418c4;border:1px solid #ffffff24;border-radius:calc(14*var(--d))}
+.cam .i{width:calc(var(--s,20)*var(--d));height:calc(var(--s,20)*var(--d));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.cam .ch{--s:11;opacity:.7;margin-left:calc(1*var(--d))}
+.cam .bar1{top:calc(6*var(--d));left:calc(6*var(--d));right:calc(6*var(--d));height:calc(38*var(--d));display:flex;align-items:center;gap:calc(10*var(--d));padding:0 calc(12*var(--d));font-size:calc(14*var(--d));white-space:nowrap}
+.cam .bar1>*{display:flex;align-items:center}
+.cam .bar1 s{width:1px;height:calc(18*var(--d));background:#ffffff30}
+.cam .bar1 small{display:block;font-size:calc(9*var(--d));color:#aaaab0}
+.cam .chip{border-radius:calc(6*var(--d));padding:calc(3*var(--d)) calc(8*var(--d));font-size:calc(12*var(--d));font-weight:600}
+.cam .chip.y{background:#f5c518;color:#000}
+.cam .chip.o{border:1px solid #f5c518;color:#f5c518;font-size:calc(11*var(--d))}
+.cam .chip.lutc{border:1px solid #ffffff40;color:#aaaab0;font-size:calc(11*var(--d))}
+.vf[data-lut="1"] .lutc{border-color:#f5c518;color:#f5c518}
+.cam .bar1 .sp{flex:1}
+.cam .bar1 .st{--s:16;gap:calc(3*var(--d));font-size:calc(12*var(--d))}
+.cam .side{top:calc(50*var(--d));bottom:calc(6*var(--d));width:calc(102.7*var(--d));display:flex;flex-direction:column;align-items:center}
+.cam .tools{left:calc(6*var(--d));padding:calc(5*var(--d)) 0}
+.cam .tl{appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;flex:1;width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--d));color:#fff}
+.cam .tl b{font-size:calc(9.5*var(--d));font-weight:400;color:#d7d7d7;white-space:nowrap}
+.cam button.tl{cursor:pointer}
+.cam button.tl:hover{background:#ffffff12}
+.vf[data-lut="1"] [data-tool="709"],.vf[data-mode=false] [data-tool=false],.vf[data-mode=peak] [data-tool=peak]{color:#f5c518}
+.vf[data-lut="1"] [data-tool="709"] b,.vf[data-mode=false] [data-tool=false] b,.vf[data-mode=peak] [data-tool=peak] b{color:#f5c518}
+.cam .recp{right:calc(6*var(--d));justify-content:space-between;padding:calc(12*var(--d)) 0 calc(10*var(--d))}
+.cam .recp .row{display:flex;gap:calc(22*var(--d))}
+.cam .recp .th{width:calc(64*var(--d));height:calc(40*var(--d));border-radius:calc(6*var(--d));object-fit:cover;border:1px solid #ffffff40}
+.cam .rb{width:calc(70*var(--d));height:calc(70*var(--d));border-radius:50%;border:calc(3.5*var(--d)) solid #fff;display:grid;place-items:center}
+.cam .rb::after{content:"";width:55%;height:55%;border-radius:calc(6*var(--d));background:#e53935}
+.cam .recp small{font-size:calc(10*var(--d));color:#aaaab0}
+.cam .expo{left:calc(120.7*var(--d));right:calc(120.7*var(--d));bottom:calc(6*var(--d));height:calc(54*var(--d));display:flex;align-items:center}
+.cam .expo span{flex:1;text-align:center;position:relative}
+.cam .expo span+span::before{content:"";position:absolute;left:0;top:15%;bottom:15%;width:1px;background:#ffffff1f}
+.cam .expo i{display:block;font-style:normal;font-size:calc(10*var(--d));letter-spacing:.08em;color:#aaaab0;margin-bottom:calc(3*var(--d))}
+.cam .expo b{display:flex;justify-content:center;align-items:center;font-size:calc(17*var(--d));font-weight:300;font-stretch:90%}
+.cam .scol{position:absolute;left:calc(6*var(--d));top:calc(50*var(--d));width:calc(138*var(--d))}
+.cam .tcard{background:#121418a8;border:1px solid #ffffff24;border-radius:calc(10*var(--d));padding:calc(7*var(--d)) calc(9*var(--d));font-size:calc(10*var(--d));color:#aaaab0}
+.cam .tcard .r{display:flex;align-items:center;gap:calc(6*var(--d));color:#fff;font-weight:700;font-size:calc(12*var(--d))}
+.cam .tcard .r::before{content:"";width:calc(9*var(--d));height:calc(9*var(--d));border-radius:50%;background:#e53935}
+.cam .tcard b{display:block;font:400 calc(17*var(--d))/1.25 ui-monospace,'Roboto Mono',monospace;color:#fff}
+.cam .tcard em{display:block;font:400 calc(11*var(--d))/1.35 ui-monospace,'Roboto Mono',monospace;color:#f5c518}
+.cam .scol canvas{display:block;width:100%;height:calc(62*var(--d));margin-top:calc(5*var(--d));background:#0009;border-radius:calc(8*var(--d))}
+.cam .mm{position:absolute;left:50%;bottom:calc(66*var(--d));width:calc(250*var(--d));height:calc(34*var(--d));margin-left:calc(-125*var(--d));background:#0000008c;border-radius:calc(6*var(--d));font-size:calc(9*var(--d));color:#ffffffc8}
+.cam .mm>*{position:absolute}
+.cam .mm b{top:calc(6*var(--d));transform:translateX(-50%);font-size:calc(12*var(--d));color:#fff;font-weight:700}
+.cam .mm i{top:calc(11.7*var(--d));width:calc(2.6*var(--d));height:calc(2.6*var(--d));margin-left:calc(-1.3*var(--d));border-radius:50%;background:#fff}
+.cam .mm u{left:calc(121*var(--d));top:calc(20*var(--d));transform:translateX(-50%);border:calc(4.5*var(--d)) solid transparent;border-top:0;border-bottom:calc(6*var(--d)) solid #5adc6e}
+.modes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
 .modes button{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--soft);font:600 15px/1 var(--text);cursor:pointer}
 .modes button[aria-pressed=true]{background:var(--ink);color:#0A0A0C;border-color:var(--ink)}
 .modes .cap{margin-left:auto;color:var(--dim);font-size:14px}
-@media (max-width:600px){.vf{aspect-ratio:16/10}.hud .wf{width:30%}.hud .bl{gap:.7em}.modes .cap{margin-left:0;width:100%}}
+/* phone held upright: the app's own portrait order, top bar, picture, tools, exposure, REC */
+@media (max-width:640px){
+.vf-wrap{padding-inline:8px}
+.cam{--d:calc(100cqw / 411);height:auto;display:flex;flex-direction:column;gap:6px;padding:6px}
+.cam .card{position:relative;inset:auto;width:auto}
+.cam .pic{position:relative;inset:auto;order:2;aspect-ratio:4/3;border-radius:6px}
+.cam .bar1{order:1;margin:0;padding:0 calc(9*var(--d));gap:calc(8*var(--d))}
+.cam .bar1 .hm{display:none}
+.cam .tools{order:3;flex-direction:row;height:calc(58*var(--d));padding:0}
+.cam .tl b{font-size:calc(8.6*var(--d))}
+.cam .expo{order:4;height:calc(56*var(--d))}
+.cam .expo b{font-size:calc(16*var(--d))}
+.cam .expo i{font-size:calc(9*var(--d));letter-spacing:.02em}
+.cam .recp{order:5;flex-direction:row;height:calc(88*var(--d));padding:0 calc(16*var(--d))}
+.cam .recp>*{order:2}.cam .recp .th{order:1}.cam .recp small{display:none}.cam .recp .row{order:3;gap:calc(12*var(--d))}.cam .recp>.i{display:none}
+.cam .scol{top:calc(8*var(--d));width:calc(126*var(--d))}
+.cam .mm{bottom:calc(8*var(--d))}
+.modes{padding-inline:8px}.modes .cap{margin-left:0;width:100%}}
 </style>
 <div class="vf-wrap">
-<div class="vf" id="vf" data-mode="709">
-<img id="vfi" src="../../../assets/shots/vf-709.webp" width="1280" height="536" fetchpriority="high" alt="CineRAW viewfinder: dusk over a Saigon avenue, shot with CineRAW">
-<canvas id="vfc" width="1280" height="536" data-src="../../../assets/video/viewfinder.mp4" data-stills="../../../assets/shots/vf-" aria-hidden="true"></canvas>
-<div class="hud" aria-hidden="true">
-<div class="tl"><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span></div>
-<div class="tr"><div>FULL 4032 × 3024 · 24p</div><div id="vfmode" style="margin-top:.5em;opacity:.85">S-Log3 · LUT 709</div></div>
-<div class="legend"></div>
-<span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
-<div class="bl"><span>ISO 400</span><span>180° 1/48</span><span>5600K</span><span>AF-C</span></div>
-<div class="wf"><canvas id="vfw" width="220" height="110"></canvas></div>
+<div class="vf" id="vf" data-mode="709" data-lut="1">
+<div class="cam" aria-label="The CineRAW screen" role="group">
+<img class="amb" src="../../../assets/shots/vf-709.webp" width="1280" height="720" alt="">
+<div class="pic">
+<img id="vfi" src="../../../assets/shots/vf-709.webp" width="1280" height="720" fetchpriority="high" alt="The CineRAW screen recording dusk over a Saigon avenue">
+<canvas id="vfc" width="1280" height="720" data-src="../../../assets/video/viewfinder.mp4" data-stills="../../../assets/shots/vf-" aria-hidden="true"></canvas>
+<div class="thirds" aria-hidden="true"></div>
+<div class="scol" aria-hidden="true"><div class="tcard"><span class="r">REC</span><b id="tc">00:00:01</b><em id="tcf">TC 00:00:01:14</em>S-Log3 / S-Gamut3.Cine</div><canvas id="vfw" width="256" height="116"></canvas></div>
+<div class="mm" aria-hidden="true"><span style="left:calc(6*var(--d));top:calc(4*var(--d))">M.M.</span><b style="left:calc(38.0*var(--d))">-2</b><i style="left:calc(51.8*var(--d))"></i><i style="left:calc(65.7*var(--d))"></i><b style="left:calc(79.5*var(--d))">1</b><i style="left:calc(93.3*var(--d))"></i><i style="left:calc(107.2*var(--d))"></i><b style="left:calc(121.0*var(--d))">0</b><i style="left:calc(134.8*var(--d))"></i><i style="left:calc(148.7*var(--d))"></i><b style="left:calc(162.5*var(--d))">1</b><i style="left:calc(176.3*var(--d))"></i><i style="left:calc(190.2*var(--d))"></i><b style="left:calc(204.0*var(--d))">+2</b><u></u><span style="right:calc(6*var(--d));top:calc(8*var(--d))">±0.0</span></div>
+</div>
+<div class="card bar1" aria-hidden="true"><span class="chip y">M</span><span class="hm"><span>FULL<small>4032×2268</small></span></span><s class="hm"></s><span>24 fps<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></span><s class="hm"></s><span class="hm">160 Mbps</span><s></s><span>DirectLog<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></span><span class="chip o hm">8-BIT</span><span>S-Log3<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></span><span class="chip lutc" id="vfl">LUT · → Rec.709</span><span class="sp"></span><span class="st"><svg class="i" viewBox="0 0 24 24"><path d="M3,7.5h15v9h-15z M18,10.5h2v3h-2"/></svg>82%</span><s class="hm"></s><span class="st hm"><svg class="i" viewBox="0 0 24 24"><path d="M5,4.5h14v15h-14z M8,9h8 M8,12h8 M8,15h5"/></svg>1h 42m</span><s class="hm"></s><span class="st hm"><svg class="i" viewBox="0 0 24 24"><path d="M10,4.5a2,2 0 0,1 4,0v9a4,4 0 1,1 -4,0z M12,8v8"/></svg>36°</span></div>
+<div class="card side tools"><button type="button" class="tl" data-tool="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M4,19L11,5 M8,19L15,5 M12,19L19,5 M16,19L21,9"/></svg><b>False Color</b></button><button type="button" class="tl" data-tool="peak" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M4,8V4h4 M16,4h4v4 M20,16v4h-4 M8,20H4v-4 M12,10a2,2 0 1,1 -0.01,0z"/></svg><b>Peaking</b></button><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M4,4h16v16h-16z M9.3,4v16 M14.7,4v16 M4,9.3h16 M4,14.7h16"/></svg><b>Zebra</b></span><button type="button" class="tl" data-tool="709" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M12,3l8,4.5v9L12,21l-8,-4.5v-9z M12,12l8,-4.5 M12,12v9 M12,12L4,7.5"/></svg><b>LUT</b></button><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M10,3.5a6.5,6.5 0 1,1 -0.01,0z M15,15L20.5,20.5 M10,7.2L10,12.8 M7.2,10L12.8,10"/></svg><b>Punch-in</b></span><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M6,11h12v9h-12z M8.5,11V8a3.5,3.5 0 0,1 7,0v3"/></svg><b>AE-L</b></span><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M12,6.5a4,5.5 0 1,1 -0.01,0z M2.5,12L6,12 M2.5,12L4.3,10.2 M2.5,12L4.3,13.8 M21.5,12L18,12 M21.5,12L19.7,10.2 M21.5,12L19.7,13.8"/></svg><b>Anamorphic</b></span><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M2,12h5 M17,12h5 M8.5,13.6l7,-3.2 M12,8v1.2 M12,14.8v1.2 M10.4,12a1.6,1.6 0,1 1,3.2 0a1.6,1.6 0,1 1,-3.2 0"/></svg><b>Level</b></span></div>
+<div class="card side recp" aria-hidden="true"><div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M4,7H20 M4,12H20 M4,17H20"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M6,11h12v9h-12z M8.5,11V8a3.5,3.5 0 0,1 7,0v3"/></svg></div><img class="th" src="../../../assets/shots/slog3-1-done.webp" width="1280" height="720" alt=""><span class="rb"></span><svg class="i" viewBox="0 0 24 24"><path d="M5,10a7,7 0 0,1 13,-3 M18,3.5v3.5h-3.5 M19,14a7,7 0 0,1 -13,3 M6,20.5v-3.5h3.5"/></svg><small>SENSOR 24.0 fps</small></div>
+<div class="card expo" aria-hidden="true"><span><i>ISO</i><b>100<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>SHUTTER</i><b>1/48<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>APERTURE</i><b>F1.7</b></span><span><i>M.M.</i><b>±0.0<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>WB</i><b>5600K<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>FOCUS</i><b>∞<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>ZOOM</i><b>—</b></span></div>
 </div>
 </div>
 <div class="modes" role="group" aria-label="View mode">
 <button type="button" data-mode="log" aria-pressed="false">Log</button>
 <button type="button" data-mode="709" aria-pressed="true">LUT Rec.709</button>
-<button type="button" data-mode="false" aria-pressed="false">False color</button>
-<button type="button" data-mode="peak" aria-pressed="false">Focus peaking</button>
-<span class="cap">Real CineRAW footage, graded. The readings on the viewfinder are illustrative.</span>
+<button type="button" data-mode="false" aria-pressed="false">False Color</button>
+<button type="button" data-mode="peak" aria-pressed="false">Peaking</button>
+<span class="cap">The CineRAW interface rebuilt for the web, with real footage. The readings are illustrative.</span>
 </div>
 </div>
 
@@ -146,10 +201,10 @@
 <section class="band c-raw" aria-labelledby="h-foot">
 <div class="wrap">
 <h2 id="h-foot">Real frames, shot with CineRAW</h2>
-<p class="lead" style="margin-top:14px">Five S-Log3 clips shot in Saigon, denoised and graded in Log, with Rec.709 as the last step.</p>
+<p class="lead" style="margin-top:14px">Five S-Log3 clips shot in Saigon, graded in Log, with Rec.709 as the last step. The camera’s grain and detail are kept.</p>
 <div class="frames">
 <figure class="big"><img src="../../../assets/shots/raw-detail-1.webp" width="1120" height="700" loading="lazy" decoding="async" alt="A Ferris wheel and trees against a dusk sky"><figcaption>Cropped at original pixels: 1120 × 700 out of a 4032 × 3024 frame.</figcaption></figure>
-<figure class="big"><img src="../../../assets/shots/raw-detail-2.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Traffic on an avenue at dusk"><figcaption>The same clip, the road below, with the shadows lifted a little.</figcaption></figure>
+<figure class="big"><img src="../../../assets/shots/raw-detail-2.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Traffic on an avenue at dusk"><figcaption>The same clip, the road below.</figcaption></figure>
 <figure><img src="../../../assets/shots/slog3-1-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Morning canal"><figcaption>Morning canal</figcaption></figure>
 <figure><img src="../../../assets/shots/slog3-2-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt="On the bridge"><figcaption>On the bridge</figcaption></figure>
 <figure><img src="../../../assets/shots/slog3-3-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The park"><figcaption>The park</figcaption></figure>
