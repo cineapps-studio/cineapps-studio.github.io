@@ -95,7 +95,7 @@
 <div class="app"><img src="{{ ua('assets/img/cineraw-icon.svg') }}" alt="" width="44" height="44">CineRAW</div>
 <h2 id="h-raw">{{ T('Quay như máy cine, bằng chiếc máy trong túi', 'Shoot like a cine camera, with the phone in your pocket') }}</h2>
 <ul class="ticks">
-<li>{{ T('<b>DirectLog 10-bit</b>: CineRAW tự xử lý RAW của cảm biến thành Log thật, có khử noise riêng', '<b>10-bit DirectLog</b>: CineRAW develops the sensor RAW into real Log, with its own noise reduction') }}</li>
+<li>{{ T('<b>DirectLog 8-bit - 10-bit</b>: CineRAW tự xử lý RAW của cảm biến thành Log thật, có khử noise riêng', '<b>8-bit - 10-bit DirectLog</b>: CineRAW develops the sensor RAW into real Log, with its own noise reduction') }}</li>
 <li>{{ T('<b>RAW CinemaDNG</b>, H.265 Log hoặc HLG; S-Log3, LogC, V-Log, F-Log2', '<b>CinemaDNG RAW</b>, H.265 Log or HLG; S-Log3, LogC, V-Log, F-Log2') }}</li>
 <li>{{ T('<b>Chỉnh tay</b> ISO, màn trập 180°, WB; lấy nét khuôn mặt, mắt, bám chủ thể', '<b>Manual</b> ISO, 180° shutter, WB; face, eye and subject tracking AF') }}</li>
 <li>{{ T('<b>Thang M.M., false color, zebra, peaking, waveform</b> và LUT khi quay Log', '<b>M.M. meter, false colour, zebra, peaking, waveform</b> and LUTs on Log') }}</li>
@@ -105,13 +105,13 @@
 <div><img src="{{ ua('assets/shots/raw-detail-1.webp') }}" width="1120" height="700" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:18px;margin-bottom:18px" alt="{{ T('Khung hình quay bằng CineRAW: vòng quay và hàng cây trước nền trời hoàng hôn', 'A frame shot with CineRAW: a Ferris wheel and trees against a dusk sky') }}">
 <div class="menu-card" aria-label="{{ T('Thiết lập ghi hình của CineRAW', 'CineRAW recording settings') }}">
 <div class="mh"><span>{{ T('Ghi hình', 'Record') }}</span><b>● REC</b></div>
-<div class="row sel"><span>{{ T('Định dạng', 'Format') }}</span><div>DLog · DirectLog 10-bit</div></div>
+<div class="row sel"><span>{{ T('Định dạng', 'Format') }}</span><div>DLog · DirectLog 8-bit - 10-bit</div></div>
 <div class="row"><span>{{ T('Khác', 'Also') }}</span><div>RAW CinemaDNG · H.265 / H.264 · HLG · APV 4:2:2</div></div>
 <div class="row"><span>{{ T('Đường cong', 'Curve') }}</span><div>S-Log3 · LogC3 · LogC4 · V-Log · F-Log2</div></div>
 <div class="row"><span>{{ T('Vùng ghi', 'Area') }}</span><div>FULL · DCI 4K · UHD · 2.7K · FHD · FHD·BIN</div></div>
 <div class="row"><span>{{ T('Chế độ', 'Mode') }}</span><div>{{ T('Tự động · Chỉnh tay · S&Q · Time-lapse', 'Auto · Manual · S&Q · Time-lapse') }}</div></div>
 <div class="row"><span>{{ T('Lưu', 'Save to') }}</span><div>{{ T('Máy · ổ SSD ngoài', 'Phone · external SSD') }}</div></div>
-<div class="mf">{{ T('RAW và DirectLog 10-bit chạy tốt nhất trên máy chip Snapdragon 8 Gen 1 trở lên. Mục Kiểm tra máy trong app báo rõ máy bạn làm được gì.', 'RAW and 10-bit DirectLog work best on Snapdragon 8 Gen 1 or newer. Device check in the app shows exactly what yours can do.') }}</div>
+<div class="mf">{{ T('RAW và DirectLog chạy tốt nhất trên máy chip Snapdragon 8 Gen 1 trở lên. DirectLog ghi 8-bit hoặc 10-bit tuỳ máy; mục Kiểm tra máy trong app báo rõ máy bạn làm được gì.', 'RAW and DirectLog work best on Snapdragon 8 Gen 1 or newer. Device check in the app shows exactly what yours can do.') }}</div>
 </div>
 </div>
 </div>
@@ -142,7 +142,7 @@
 </div>
 {{ parts.compare(lang) }}
 <div class="nodes" aria-label="{{ T('Chuỗi node mẫu', 'Sample node tree') }}">
-<div class="node"><b>Clip</b><span>S-Log3 · 10-bit</span></div><span class="wire"></span>
+<div class="node"><b>Clip</b><span>S-Log3 · 8-bit</span></div><span class="wire"></span>
 <div class="node on"><b>{{ T('Cân màu', 'Balance') }}</b><span>{{ T('Bánh xe màu · đường cong', 'Wheels · curves') }}</span></div><span class="wire"></span>
 <div class="node on"><b>{{ T('Màu da', 'Skin') }}</b><span>{{ T('Mặt nạ khuôn mặt AI', 'AI face mask') }}</span></div><span class="wire"></span>
 <div class="node on"><b>Film look</b><span>{{ T('Halation · hạt · vignette', 'Halation · grain · vignette') }}</span></div><span class="wire"></span>

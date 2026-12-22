@@ -4,8 +4,8 @@ plus supported phones and editing on a computer. The app opens this page from Se
 SECTIONS = [
     ("supported-phones", ("Máy hỗ trợ", "Supported phones"), [
         ("ul", [
-            ("Tốt nhất (RAW, DirectLog 10-bit, Log): máy cao cấp chip Snapdragon 8 Gen 1 trở lên — Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5.",
-             "Best (RAW, 10-bit DirectLog, Log): flagships with Snapdragon 8 Gen 1 or newer — Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5."),
+            ("Tốt nhất (RAW, DirectLog, Log): máy cao cấp chip Snapdragon 8 Gen 1 trở lên — Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5.",
+             "Best (RAW, DirectLog, Log): flagships with Snapdragon 8 Gen 1 or newer — Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5."),
             ("Máy tầm trung: thường quay được Log và DirectLog 8-bit. RAW 4K có thể rớt khung vì bộ nhớ chậm — dùng DirectLog hoặc H.265.",
              "Mid-range phones: usually Log and 8-bit DirectLog. 4K RAW may drop frames on slower storage — use DirectLog or H.265."),
             ("Máy giá rẻ và một số dòng Oppo, Realme, Vivo khoá camera với app bên ngoài: chỉ quay H.264 / H.265 cơ bản.",
@@ -72,8 +72,8 @@ SECTIONS = [
         ("ul", [
             ("H.265 / H.264 — file nhỏ, chia sẻ ngay. Bộ xử lý ảnh của máy tạo hình; chọn Profile › Log nếu muốn chỉnh màu sau.",
              "H.265 / H.264 — small files, ready to share. The phone's image processor does the picture; choose Profile › Log to grade later."),
-            ("DLog (DirectLog) — CineRAW tự xử lý RAW của cảm biến thành Log 10-bit thật, có khử noise riêng. Tốt nhất để chỉnh màu.",
-             "DLog (DirectLog) — CineRAW develops the sensor's RAW itself into real 10-bit Log with its own noise reduction. Best for colour grading."),
+            ("DLog (DirectLog) — CineRAW tự xử lý RAW của cảm biến thành Log thật 8-bit hoặc 10-bit tuỳ máy, có khử noise riêng. Tốt nhất để chỉnh màu.",
+             "DLog (DirectLog) — CineRAW develops the sensor's RAW itself into real Log, 8-bit or 10-bit depending on the phone, with its own noise reduction. Best for colour grading."),
             ("RAW — dữ liệu cảm biến nguyên bản (CinemaDNG). Chất lượng tối đa, file rất nặng; xuất DNG hoặc H.265 trong mục Xem lại.",
              "RAW — the sensor data as is (CinemaDNG). Maximum quality, very large files; export to DNG or H.265 in Review."),
             ("10-bit — chỉ thật ở DLog (và HLG). Ở H.265 thường máy chỉ cho 8-bit, nên 10-bit gần như không lợi gì.",

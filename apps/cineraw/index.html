@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CineRAW · CineApps</title>
 <meta name="claude:search" content="Trang giới thiệu ứng dụng Android CineRAW của CineApps: tính năng, thông số, bảng giá và hỏi đáp. Nền tối kiểu màn hình máy quay, có hình minh hoạ tương tác.">
-<meta name="description" content="CineRAW lấy hình thẳng từ cảm biến, tự xử lý thành Log 10-bit thật bằng DirectLog, cho bạn chỉnh tay mọi thông số và đo sáng như máy quay chuyên nghiệp. Không tài khoản, không quảng cáo, video nằm trên máy bạn.">
+<meta name="description" content="CineRAW lấy hình thẳng từ cảm biến, tự xử lý thành Log thật 8-bit hoặc 10-bit bằng DirectLog, cho bạn chỉnh tay mọi thông số và đo sáng như máy quay chuyên nghiệp. Không tài khoản, không quảng cáo, video nằm trên máy bạn.">
 <meta name="theme-color" content="#0A0A0C">
 <link rel="canonical" href="https://cineapps-studio.github.io/apps/cineraw/">
 <link rel="alternate" hreflang="vi" href="https://cineapps-studio.github.io/apps/cineraw/">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CineApps">
 <meta property="og:title" content="CineRAW · CineApps">
-<meta property="og:description" content="CineRAW lấy hình thẳng từ cảm biến, tự xử lý thành Log 10-bit thật bằng DirectLog, cho bạn chỉnh tay mọi thông số và đo sáng như máy quay chuyên nghiệp. Không tài khoản, không quảng cáo, video nằm trên máy bạn.">
+<meta property="og:description" content="CineRAW lấy hình thẳng từ cảm biến, tự xử lý thành Log thật 8-bit hoặc 10-bit bằng DirectLog, cho bạn chỉnh tay mọi thông số và đo sáng như máy quay chuyên nghiệp. Không tài khoản, không quảng cáo, video nằm trên máy bạn.">
 <meta property="og:image" content="https://cineapps-studio.github.io/assets/img/og.png">
 <link rel="preload" href="../../assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -180,10 +180,10 @@
 </style>
 <section class="band alt c-raw" aria-labelledby="h-feat">
 <div class="wrap">
-<p class="intro">CineRAW lấy hình thẳng từ cảm biến, tự xử lý thành Log 10-bit thật bằng DirectLog, cho bạn chỉnh tay mọi thông số và đo sáng như máy quay chuyên nghiệp. Không tài khoản, không quảng cáo, video nằm trên máy bạn.</p>
+<p class="intro">CineRAW lấy hình thẳng từ cảm biến, tự xử lý thành Log thật 8-bit hoặc 10-bit bằng DirectLog, cho bạn chỉnh tay mọi thông số và đo sáng như máy quay chuyên nghiệp. Không tài khoản, không quảng cáo, video nằm trên máy bạn.</p>
 <h2 id="h-feat" style="margin-top:56px">Tính năng</h2>
 <div class="groups">
-<div class="grp"><h3>Ghi hình</h3><ul><li>DirectLog (DLog): CineRAW tự xử lý RAW của cảm biến thành Log 10-bit thật, có giảm nhiễu GPU tuỳ chọn</li><li>RAW CinemaDNG lấy thẳng từ cảm biến, nén không mất dữ liệu; xuất DNG (đã bù tối góc ống kính) hoặc H.265 ngay trong mục Xem lại</li><li>H.265 / H.264 ở Rec.709, Log hoặc HLG để chia sẻ ngay</li><li>Đường cong S-Log3, LogC3, LogC4, V-Log, F-Log2, HLG</li><li>Vùng ghi FULL, DCI 4K, UHD, 2.7K, FHD, FHD·BIN; 4:2:2 APV trên máy có bộ mã hoá (Android 16+)</li><li>Quay chậm S&amp;Q và time-lapse</li></ul></div>
+<div class="grp"><h3>Ghi hình</h3><ul><li>DirectLog (DLog): CineRAW tự xử lý RAW của cảm biến thành Log thật 8-bit hoặc 10-bit tuỳ máy, có giảm nhiễu GPU tuỳ chọn</li><li>RAW CinemaDNG lấy thẳng từ cảm biến, nén không mất dữ liệu; xuất DNG (đã bù tối góc ống kính) hoặc H.265 ngay trong mục Xem lại</li><li>H.265 / H.264 ở Rec.709, Log hoặc HLG để chia sẻ ngay</li><li>Đường cong S-Log3, LogC3, LogC4, V-Log, F-Log2, HLG</li><li>Vùng ghi FULL, DCI 4K, UHD, 2.7K, FHD, FHD·BIN; 4:2:2 APV trên máy có bộ mã hoá (Android 16+)</li><li>Quay chậm S&amp;Q và time-lapse</li></ul></div>
 <div class="grp"><h3>Chỉnh tay và lấy nét</h3><ul><li>Tự động hoặc Chỉnh tay; AUTO ISO giữ màn trập và tự đưa phơi sáng về 0</li><li>ISO, màn trập 180°, cân bằng trắng theo độ K và tint, lấy WB từ vùng trắng</li><li>AF-S, AF-C, DMF, MF; lấy nét khuôn mặt, mắt và bám chủ thể</li><li>Chạm vào màn hình để lấy nét và khoá nét đúng điểm đó (AF-L)</li><li>Núm chỉnh nửa vòng dưới ngón cái; bấm REC bằng nút âm lượng hoặc nút chụp</li><li>Preset sẵn: TikTok / Reels, Phim 24p · Log, Phỏng vấn, Vlog</li></ul></div>
 <div class="grp"><h3>Đo sáng và giám sát</h3><ul><li>Thang M.M. và chỉ số HL: biết còn bao nhiêu stop trước khi vùng sáng cháy</li><li>False color, zebra 95%, focus peaking, histogram và waveform</li><li>LUT xem chuyển màu chính xác; ghi sạch hoặc ghi kèm LUT</li><li>Phóng to 3× kiểm tra nét, khoá phơi sáng AE-L</li></ul></div>
 <div class="grp"><h3>Hậu kỳ và an toàn</h3><ul><li>Mỗi clip có file .json thông số; mỗi ngày một CSV để nạp vào phần mềm hậu kỳ</li><li>Mỗi clip Log kèm LUT .cube khớp với hình bạn thấy trên máy</li><li>Ghi ra bộ nhớ máy hoặc ổ SSD ngoài</li><li>Kiểm tra bộ nhớ, pin, micro khi bấm quay; bảo vệ nhiệt; đếm khung rơi</li><li>Mục Kiểm tra máy báo rõ máy bạn có RAW, 10-bit, HLG và fps tối đa</li><li>Giao diện tiếng Anh và tiếng Việt, đổi trong Cài đặt</li></ul></div>
@@ -249,11 +249,11 @@
 <div class="wrap specs">
 <div>
 <h2 id="h-spec">Thông số</h2>
-<p class="callout">Chạy tốt nhất (RAW, DirectLog 10-bit) trên máy chip Snapdragon 8 Gen 1 trở lên. Máy tầm trung thường quay được Log và DirectLog 8-bit. Mở Cài đặt › Kiểm tra máy để biết chính xác máy bạn làm được gì.</p>
+<p class="callout">Chạy tốt nhất (RAW, DirectLog) trên máy chip Snapdragon 8 Gen 1 trở lên. Máy tầm trung thường quay được Log và DirectLog 8-bit. Mở Cài đặt › Kiểm tra máy để biết chính xác máy bạn làm được gì.</p>
 <p style="margin-top:20px"><a class="btn" href="../../cineraw/index.html">Đọc hướng dẫn đầy đủ: 17 mục</a></p></div>
 <table class="spec">
 <tbody>
-<tr><th scope="row">Định dạng</th><td>DirectLog 10-bit · RAW CinemaDNG · H.265 / H.264 (Rec.709, Log, HLG) · APV 4:2:2</td></tr>
+<tr><th scope="row">Định dạng</th><td>DirectLog 8-bit - 10-bit · RAW CinemaDNG · H.265 / H.264 (Rec.709, Log, HLG) · APV 4:2:2</td></tr>
 <tr><th scope="row">Đường cong</th><td>S-Log3 · LogC3 · LogC4 · V-Log · F-Log2 · HLG</td></tr>
 <tr><th scope="row">Vùng ghi</th><td>FULL · DCI 4K · UHD · 2.7K · FHD · FHD·BIN</td></tr>
 <tr><th scope="row">Chế độ</th><td>Tự động · Chỉnh tay · S&amp;Q · Time-lapse</td></tr>
@@ -303,7 +303,7 @@
 <div class="wrap">
 <div class="qa2">
 <h2 id="h-qa">Hỏi đáp</h2>
-<dl><dt>Máy nào quay được RAW?</dt><dd>Máy cao cấp chip Snapdragon 8 Gen 1 trở lên như Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5. RAW thường chỉ có ở camera chính. Một số máy giá rẻ và vài dòng Oppo, Realme, Vivo khoá camera với app bên ngoài nên chỉ quay H.264/H.265 cơ bản.</dd><dt>DirectLog khác Log thường thế nào?</dt><dd>Log thường do bộ xử lý ảnh của máy tạo, thường chỉ 8-bit. DirectLog lấy RAW của cảm biến rồi CineRAW tự xử lý thành Log 10-bit thật, có giảm nhiễu tuỳ chọn, nên chỉnh màu được nhiều hơn.</dd><dt>Bản miễn phí khác gì bản Pro?</dt><dd>Bản miễn phí có đủ mọi tính năng, mỗi clip dài tối đa 7 giây. Pro bỏ giới hạn thời gian.</dd></dl>
+<dl><dt>Máy nào quay được RAW?</dt><dd>Máy cao cấp chip Snapdragon 8 Gen 1 trở lên như Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5. RAW thường chỉ có ở camera chính. Một số máy giá rẻ và vài dòng Oppo, Realme, Vivo khoá camera với app bên ngoài nên chỉ quay H.264/H.265 cơ bản.</dd><dt>DirectLog khác Log thường thế nào?</dt><dd>Log thường do bộ xử lý ảnh của máy tạo, thường chỉ 8-bit. DirectLog lấy RAW của cảm biến rồi CineRAW tự xử lý thành Log thật 8-bit hoặc 10-bit tuỳ máy, có giảm nhiễu tuỳ chọn, nên chỉnh màu được nhiều hơn.</dd><dt>Bản miễn phí khác gì bản Pro?</dt><dd>Bản miễn phí có đủ mọi tính năng, mỗi clip dài tối đa 7 giây. Pro bỏ giới hạn thời gian.</dd></dl>
 </div>
 <h3 style="margin-top:72px">Cùng đường đi</h3>
 <div class="others">
