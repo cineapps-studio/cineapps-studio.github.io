@@ -115,25 +115,6 @@
 </section>
 
 <style>
-.pcp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 64px;align-items:center}
-.pcp .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.pcp img.scr{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
-.pcp figure{margin:0}.pcp figcaption{color:var(--dim);font-size:14px;margin-top:10px}
-@media (max-width:900px){.pcp{grid-template-columns:1fr}}
-</style>
-<section class="band c-hue" id="cinehue-pc" aria-labelledby="h-pc">
-<div class="wrap pcp">
-<div class="txt">
-<div class="app"><img src="{{ ua('assets/img/cinehue-icon.svg') }}" alt="" width="44" height="44">CineHue PC</div>
-<h2 id="h-pc">{{ T('CineHue sắp có bản cho Windows', 'CineHue is coming to Windows') }}</h2>
-<p class="lead" style="margin-top:16px">{{ T('Mở tiếp dự án từ điện thoại trên màn hình lớn, chỉnh màu bằng node, dựng phim và mở thẳng ảnh RAW. Sắp mở bán.', 'Carry on with your phone project on a big screen: node grading, editing and camera RAW photos. On sale soon.') }}</p>
-<div class="cta"><a class="btn" href="{{ ua('cinehue-pc/index.html') }}" hreflang="vi">{{ T('Xem CineHue PC', 'See CineHue PC (in Vietnamese)') }}</a></div>
-</div>
-<figure><a href="{{ ua('cinehue-pc/index.html') }}" hreflang="vi" aria-label="CineHue PC"><img class="scr" src="{{ ua('assets/shots/cinehue-pc.webp') }}" width="1224" height="874" loading="lazy" decoding="async" alt="{{ T('Minh hoạ trang Color của CineHue PC: khung hình khu phố, sáu node và ba bánh xe màu', 'Illustration of the CineHue PC Color page: a street scene, six nodes and three colour wheels') }}"></a><figcaption>{{ T('Hình minh hoạ giao diện.', 'Interface illustration.') }}</figcaption></figure>
-</div>
-</section>
-
-<style>
 .grade-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:32px}
 .nodes{display:flex;align-items:center;gap:0;margin-top:28px;flex-wrap:wrap;row-gap:14px}
 .node{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;min-width:150px;flex:1}
@@ -171,6 +152,25 @@
 <div class="wheel"><i style="--dx:42%;--dy:40%"></i>Highlights</div>
 </div>
 <p style="margin-top:28px"><a class="go" style="font-weight:600;text-decoration:underline;text-decoration-color:var(--hue);text-underline-offset:5px" href="{{ u('apps/cinehue/index.html') }}">{{ T('Mọi tính năng của CineHue', 'Everything in CineHue') }}</a></p>
+</div>
+</section>
+
+<style>
+.pcp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 64px;align-items:center}
+.pcp .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.pcp img.scr{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.pcp figure{margin:0}.pcp figcaption{color:var(--dim);font-size:14px;margin-top:10px}
+@media (max-width:900px){.pcp{grid-template-columns:1fr}}
+</style>
+<section class="band c-hue" id="cinehue-pc" aria-labelledby="h-pc">
+<div class="wrap pcp">
+<div class="txt">
+<div class="app"><img src="{{ ua('assets/img/cinehue-icon.svg') }}" alt="" width="44" height="44">CineHue PC</div>
+<h2 id="h-pc">{{ T('CineHue sắp có bản cho Windows', 'CineHue is coming to Windows') }}</h2>
+<p class="lead" style="margin-top:16px">{{ T('Mở tiếp dự án từ điện thoại trên màn hình lớn, chỉnh màu bằng node, dựng phim và mở thẳng ảnh RAW. Sắp mở bán.', 'Carry on with your phone project on a big screen: node grading, editing and camera RAW photos. On sale soon.') }}</p>
+<div class="cta"><a class="btn" href="{{ ua('cinehue-pc/index.html') }}" hreflang="vi">{{ T('Xem CineHue PC', 'See CineHue PC (in Vietnamese)') }}</a></div>
+</div>
+<figure><a href="{{ ua('cinehue-pc/index.html') }}" hreflang="vi" aria-label="CineHue PC"><img class="scr" src="{{ ua('assets/shots/cinehue-pc.webp') }}" width="1224" height="874" loading="lazy" decoding="async" alt="{{ T('Minh hoạ trang Color của CineHue PC: khung hình khu phố, sáu node và ba bánh xe màu', 'Illustration of the CineHue PC Color page: a street scene, six nodes and three colour wheels') }}"></a><figcaption>{{ T('Hình minh hoạ giao diện.', 'Interface illustration.') }}</figcaption></figure>
 </div>
 </section>
 
