@@ -212,16 +212,16 @@ Mua CineHue PC ||| Buy CineHue PC
 Đã chép ||| Copied
 Hãy chép địa chỉ bên dưới ||| Copy the address below
 Một mình trên cầu ||| Alone on the bridge
-Kem ấm, bóng sâu ||| Warm cream, deep shadows
+Hồng đào chuyển xanh, ngược sáng ||| Peach into blue, against the light
 'Người đứng một mình trên cây cầu, nền trời vàng' ||| 'Someone alone on a bridge against a golden sky'
 Dòng kênh buổi sáng ||| Morning canal
-Mật ong, nắng sớm ||| Honey, early sun
+Vàng nắng sớm, xanh ô-liu ||| Early gold, olive green
 'Dòng kênh, hàng cây và lan can trắng' ||| 'A canal, a row of trees and a white railing'
 'Công viên' ||| 'The park'
-Phim nhựa ấm, cỏ ngả vàng ||| Warm film, golden grass
+Phim nhựa đậm, cam và xanh ngọc ||| Rich film, orange and teal
 'Người dắt chó trong công viên ven đường' ||| 'Someone walking a dog in a roadside park'
 Khu phố bên cầu ||| Streets by the bridge
-Kem và cam đất ||| Cream and terracotta
+Bạc hà và kem ||| Mint and cream
 'Cây cầu và khu phố phía sau' ||| 'A bridge with the streets behind it'
 'Dừng video':'Phát video' ||| 'Pause video':'Play video'
 ', đã chỉnh màu' ||| ', graded'
@@ -256,7 +256,7 @@ Mỗi node có vùng chọn riêng. Chọn theo màu, khoanh bằng hình, tự 
 Hoàng hôn trên đại lộ ||| Dusk on the avenue
 Trời kem, bóng xanh sâu ||| Creamy sky, deep blue shadows
 'Đại lộ Sài Gòn lúc hoàng hôn, các toà nhà cao bên trái' ||| 'A Saigon avenue at dusk, with towers on the left'
-Năm cảnh quay ở Sài Gòn, từ sáng sớm tới hoàng hôn: nắng ấm, trời màu kem, vùng đen giữ sâu. Kéo vạch trắng để xem trước và sau. ||| Five shots in Saigon, from early morning to dusk: warm light, creamy skies, deep blacks. Drag the white line to see before and after.
+Năm cảnh quay ở Sài Gòn, từ sáng sớm tới hoàng hôn: mỗi cảnh một chất màu riêng. Kéo vạch trắng để xem trước và sau. ||| Five shots in Saigon, from early morning to dusk: a different look for each one. Drag the white line to see before and after.
 Clip S-Log3 của CineApps. Cân bằng và chỉnh màu trong Log, chuyển sang Rec.709 ở bước cuối. Giữ nguyên hạt và chi tiết của máy, chỉ lọc nhẹ nhiễu màu. ||| CineApps S-Log3 clips. Balanced and graded in Log, converted to Rec.709 last. The camera’s grain and detail are kept, with only a light clean-up of colour noise.
 '''.strip().split("\n")]
 

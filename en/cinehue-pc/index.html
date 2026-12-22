@@ -130,7 +130,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .tools p{color:var(--soft);margin-top:8px}
 @media(max-width:820px){.tools{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tools{grid-template-columns:1fr;gap:26px}}
 </style>
-<section id="sosanh"><div class="bah"><div class="w"><h2>From flat S-Log3 to a frame with atmosphere</h2><p class="lead">Five shots in Saigon, from early morning to dusk: warm light, creamy skies, deep blacks. Drag the white line to see before and after.</p></div></div>
+<section id="sosanh"><div class="bah"><div class="w"><h2>From flat S-Log3 to a frame with atmosphere</h2><p class="lead">Five shots in Saigon, from early morning to dusk: a different look for each one. Drag the white line to see before and after.</p></div></div>
 <div class="ba" id="ba"><img id="bai" src="../../cinehue-pc/img/done-5.jpg" alt="A Saigon avenue at dusk, graded"><canvas id="bac" width="1280" height="720" aria-hidden="true"></canvas><i></i><em class="l">Original S-Log3</em><em class="r">Graded</em><input type="range" id="bax" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
 <div class="tabs" id="tabs"></div>
 <div class="bafoot"><span>CineApps S-Log3 clips. Balanced and graded in Log, converted to Rec.709 last. The camera’s grain and detail are kept, with only a light clean-up of colour noise.</span><button class="btn" id="bap" type="button">Pause video</button></div></section>
@@ -315,7 +315,7 @@ const vid=()=>{const v=document.createElement('video');v.muted=v.loop=v.playsInl
 const img=s=>{const m=new Image;m.src=s;return m};
 
 
-{const T=[['Dusk on the avenue','Creamy sky, deep blue shadows',5,'A Saigon avenue at dusk, with towers on the left'],['Alone on the bridge','Warm cream, deep shadows',2,'Someone alone on a bridge against a golden sky'],['Morning canal','Honey, early sun',1,'A canal, a row of trees and a white railing'],['The park','Warm film, golden grass',3,'Someone walking a dog in a roadside park'],['Streets by the bridge','Cream and terracotta',4,'A bridge with the streets behind it']];
+{const T=[['Dusk on the avenue','Creamy sky, deep blue shadows',5,'A Saigon avenue at dusk, with towers on the left'],['Alone on the bridge','Peach into blue, against the light',2,'Someone alone on a bridge against a golden sky'],['Morning canal','Early gold, olive green',1,'A canal, a row of trees and a white railing'],['The park','Rich film, orange and teal',3,'Someone walking a dog in a roadside park'],['Streets by the bridge','Mint and cream',4,'A bridge with the streets behind it']];
 const c=$('bac'),x=c.getContext('2d'),v=vid(),box=$('ba');let k=0,cut=.5,on=false,run=!still,log,done;
 $('tabs').innerHTML=T.map((t,i)=>`<button data-b="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
 const paint=()=>{const w=Math.round(1280*cut);if(v.readyState>1&&v.videoHeight){x.drawImage(v,0,720,1280,720,0,0,1280,720);if(w)x.drawImage(v,0,0,w,720,0,0,w,720)}else if(done.complete&&log.complete&&done.width){x.drawImage(done,0,0,1280,720);if(w)x.drawImage(log,0,0,w,720,0,0,w,720)}};
