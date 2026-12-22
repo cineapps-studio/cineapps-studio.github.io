@@ -40,7 +40,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .logo{display:flex;align-items:center;gap:11px;font:700 19px/1 var(--disp);text-decoration:none;margin-right:auto;white-space:nowrap}
 .top nav{display:flex}.top nav a{padding:12px;text-decoration:none;color:var(--soft);font-size:15px}.top nav a:hover{color:var(--ink)}
 .top .btn{min-height:44px;padding:8px 18px;font-size:15px;margin-left:8px;white-space:nowrap}
-@media(max-width:1020px){.top nav{display:none}}
+.top nav a{white-space:nowrap}@media(max-width:1180px){.top nav{display:none}}
 </style>
 <header class="top"><div class="w">
 <a class="logo" href="#dau"><img src="img/cinehue-icon.svg" alt="" width="36" height="36">CineHue PC</a>
@@ -61,9 +61,9 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .app button:hover{background:#383840}.bar .rt{justify-self:end;display:flex;gap:6px}
 .app button[aria-pressed=true]{border-color:var(--sel);color:#ffd08c}
 .mid{display:grid;grid-template-columns:minmax(0,1fr) 330px;border-bottom:1px solid var(--line)}
-.view{position:relative;background:#0b0b0c;aspect-ratio:16/9;overflow:hidden;--x:42%;touch-action:pan-y}
+.mid{background:#0b0b0c}.view{position:relative;align-self:center;background:#0b0b0c;aspect-ratio:16/9;overflow:hidden;--x:42%;touch-action:pan-y}
 .view img,.view canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.view i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;opacity:0}.view i::after,.ba i::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42' fill='none' stroke='%23131315' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 14l-7 7 7 7M26 14l7 7-7 7'/%3E%3C/svg%3E")}.app .view input,.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}.view:has(input:focus-visible),.ba:has(input:focus-visible){outline:3px solid #8fc7ff}.view em{position:absolute;bottom:10px;font:600 13px/1 'Be Vietnam Pro',sans-serif;background:#000b;padding:7px 10px;border-radius:6px;opacity:0}
+.view img.lg{clip-path:inset(0 calc(100% - var(--x)) 0 0);display:none}.nogl.cmp img.lg{display:block}.view i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;opacity:0}.view i::after,.ba i::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42' fill='none' stroke='%23131315' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 14l-7 7 7 7M26 14l7 7-7 7'/%3E%3C/svg%3E")}.app .view input,.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}.view:has(input:focus-visible),.ba:has(input:focus-visible){outline:3px solid #8fc7ff}.view em{position:absolute;bottom:10px;font:600 13px/1 'Be Vietnam Pro',sans-serif;background:#000b;padding:7px 10px;border-radius:6px;opacity:0}
 .view em:nth-of-type(1){left:10px}.view em:nth-of-type(2){right:10px}.cmp i,.cmp em{opacity:1}
 .graph{border-left:1px solid var(--line);padding:12px;display:grid;align-content:center;gap:12px;background:#19191b}
 .nodes{display:grid;grid-template-columns:1fr 1fr;gap:26px 26px;position:relative}
@@ -101,7 +101,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 <div class="app" id="app" aria-label="Bản mô phỏng trang Color của CineHue PC">
 <div class="bar"><b>CineHue</b><span>Sài Gòn sáng sớm<small>Trang Color</small></span><div class="rt"><button id="play">Dừng</button><button id="cmp" aria-pressed="true">So với gốc</button><button id="rst">Đặt lại</button></div></div>
 <div class="mid">
-<div class="view cmp" id="view"><img src="img/done-3.jpg" alt="Người dắt chó trong công viên ven đường, đã chỉnh màu"><canvas id="gl" aria-hidden="true"></canvas><i></i><em>S-Log3 gốc</em><em>Đã chỉnh</em><input type="range" id="cut" min="0" max="100" value="42" aria-label="Kéo để so sánh trước và sau"></div>
+<div class="view cmp" id="view"><img src="img/done-3.jpg" alt="Người dắt chó trong công viên ven đường, đã chỉnh màu"><img class="lg" id="lg" src="img/log-3.jpg" alt=""><canvas id="gl" aria-hidden="true"></canvas><i></i><em>S-Log3 gốc</em><em>Đã chỉnh</em><input type="range" id="cut" min="0" max="100" value="42" aria-label="Kéo để so sánh trước và sau"></div>
 <div class="graph"><div class="nodes" id="nodes"></div></div>
 </div>
 <div class="strip" id="strip"></div>
@@ -351,16 +351,18 @@ gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main
 if(gl.getProgramParameter(p,gl.LINK_STATUS)){ok=true;gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
 for(const k of['on','n','cut','half_','key','exp_','w0','w1','w2',...UN])U[k]=gl.getUniformLocation(p,k);
 gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[q,r]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,q,r);cv.width=1280;cv.height=720}}
-if(!ok)cv.style.display='none';
+/* không có WebGL: vẫn so sánh trước / sau bằng ảnh, bỏ các nút chỉnh không chạy được */
+function plain(){ok=false;cv.style.display='none';$('view').classList.add('nogl');$('lg').src=`img/log-${LOOK[clip].n}.jpg`;nds.forEach((d,i)=>{const m=img(`img/${i<5?'log':'done'}-${LOOK[clip].n}.jpg`),k=clip;m.onload=()=>{if(k===clip)d.firstChild.getContext('2d').drawImage(m,0,0,224,126)};d.querySelector('.sw').hidden=true})}
+if(!ok)plain();
 function pass(n,c){for(const k of UN)gl.uniform1f(U[k],S[k]/100);gl.uniform1f(U.exp_,S.exp/100);gl.uniform1f(U.n,n);gl.uniform1f(U.cut,c);gl.uniform1fv(U.on,S.on);S.w.forEach((w,i)=>gl.uniform2f(U['w'+i],w[0],w[1]));gl.drawArrays(gl.TRIANGLES,0,3)}
 let dirty=true;
 function render(){raf=0;const live=V.readyState>1&&V.videoHeight,s=live?V:pic&&pic.complete&&pic.width?pic:null;if(s)try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);gl.uniform1f(U.half_,live?1:0);gl.uniform1f(U.key,LOOK[clip].key);
 if(dirty||tick%20===0){dirty=false;gl.viewport(0,0,224,126);nds.forEach((d,i)=>{pass(i,0);d.firstChild.getContext('2d').drawImage(cv,0,594,224,126,0,0,224,126)})}
-gl.viewport(0,0,1280,720);pass(5,cmp?cut:0)}catch{ok=false;cv.style.display='none'}
+gl.viewport(0,0,1280,720);pass(5,cmp?cut:0)}catch{plain();ui()}
 tick++;if(play&&seen&&ok)raf=requestAnimationFrame(render)}
 function draw(){dirty=true;if(ok&&!raf)raf=requestAnimationFrame(render)}
 function motion(){$('play').textContent=play?'Dừng':'Phát';if(!ok)return;if(play&&seen){if(!V.src)V.src=`img/clip-${LOOK[clip].n}.mp4`;V.play().catch(()=>{})}else V.pause();draw()}
-function load(){V.pause();V.removeAttribute('src');V.load();pic=img(`img/log-${LOOK[clip].n}.jpg`);pic.onload=draw;$('view').querySelector('img').src=`img/done-${LOOK[clip].n}.jpg`;motion()}
+function load(){V.pause();V.removeAttribute('src');V.load();pic=img(`img/log-${LOOK[clip].n}.jpg`);pic.onload=draw;$('view').querySelector('img').src=`img/done-${LOOK[clip].n}.jpg`;motion();if(!ok)plain()}
 V.onloadeddata=draw;
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;motion()}).observe($('view'));
 
@@ -372,7 +374,7 @@ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);lp=[e.clientX,e.clientY]};c
 c.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){e.preventDefault();put(S.w[i][0]+d[0]*.05,S.w[i][1]+d[1]*.05)}}}
 function ui(){nds.forEach((d,i)=>{d.classList.toggle('on',i===sel);d.classList.toggle('off',!S.on[i]);d.querySelector('.pick').setAttribute('aria-pressed',i===sel);const w=d.querySelector('.sw');w.textContent=S.on[i]?'Tắt node':'Bật node'});
 document.querySelectorAll('[data-c]').forEach((b,i)=>b.setAttribute('aria-pressed',i===clip));$('cmp').setAttribute('aria-pressed',cmp);$('view').classList.toggle('cmp',cmp);$('cut').hidden=!cmp;$('play').hidden=!ok;
-const P=NODES[sel][1];$('pal').innerHTML=NODES[sel][2]?`<p class="q">${NODES[sel][2]}</p>`:P?`${sel===2?`<p class="q">Vùng chọn của clip này: ${LOOK[clip].name}</p>`:''}<div class="sl">${P.map(p=>`<label>${p[1]}<input type="range" id="r-${p[0]}" data-k="${p[0]}" min="${p[2]}" max="${p[3]}" value="${S[p[0]]}"><output>${fmt(S[p[0]])}</output></label>`).join('')}</div>`:`<div class="wheels">${WH.map(w=>`<div class="wh">${w}<canvas width="280" height="280" tabindex="0" role="application" aria-label="Bánh xe màu ${w}, dùng phím mũi tên hoặc kéo"></canvas></div>`).join('')}</div>`;
+const P=NODES[sel][1];$('pal').innerHTML=!ok?`<p class="q">Trình duyệt này không bật WebGL nên không chỉnh màu trực tiếp được. Bạn vẫn đổi clip và kéo vạch trắng để so sánh.</p>`:NODES[sel][2]?`<p class="q">${NODES[sel][2]}</p>`:P?`${sel===2?`<p class="q">Vùng chọn của clip này: ${LOOK[clip].name}</p>`:''}<div class="sl">${P.map(p=>`<label>${p[1]}<input type="range" id="r-${p[0]}" data-k="${p[0]}" min="${p[2]}" max="${p[3]}" value="${S[p[0]]}"><output>${fmt(S[p[0]])}</output></label>`).join('')}</div>`:`<div class="wheels">${WH.map(w=>`<div class="wh">${w}<canvas width="280" height="280" tabindex="0" role="application" aria-label="Bánh xe màu ${w}, dùng phím mũi tên hoặc kéo"></canvas></div>`).join('')}</div>`;
 document.querySelectorAll('.wh canvas').forEach(wheel);draw()}
 $('app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.n)sel=+d.n;else if(d.s){S.on[d.s]=S.on[d.s]?0:1;sel=+d.s}else if(d.c){clip=+d.c;fresh();load()}else if(b.id==='play'){play=!play;motion();return}else if(b.id==='cmp')cmp=!cmp;else if(b.id==='rst'){fresh();cmp=true}ui()});
 $('app').addEventListener('input',e=>{if(e.target.id==='cut'){cut=e.target.value/100;$('view').style.setProperty('--x',e.target.value+'%');draw();return}const k=e.target.dataset.k;if(!k)return;S[k]=+e.target.value;e.target.nextElementSibling.textContent=fmt(S[k]);draw()});
