@@ -65,18 +65,20 @@
 <style>
 @font-face{font-family:'Roboto App';src:url(assets/fonts/roboto-app.woff2) format('woff2');font-weight:300 700;font-stretch:75% 100%;font-display:swap}
 .vf-wrap{max-width:1400px;margin-inline:auto;padding-inline:var(--gut)}
-/* CineRAW's own landscape screen ("Cards"), measured in the app's dp on a 960 x 411 phone screen */
+/* CineRAW's own landscape screen, measured from a real screenshot in the app's dp (960 x 411) */
 .vf{container-type:inline-size;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 0 0 8px #15151a,0 0 0 9px #34343d,0 30px 80px -30px #ff6a4d55;margin:9px}
 .cam{--d:calc(100cqw / 960);position:relative;height:calc(411*var(--d));overflow:hidden;font-family:'Roboto App',Roboto,sans-serif;font-stretch:80%;color:#fff;line-height:1.1}
 .cam *{box-sizing:border-box}
-.cam .amb{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(22px) brightness(.42)}
-.cam .pic{position:absolute;top:0;bottom:0;left:calc(114.7*var(--d));right:calc(114.7*var(--d));overflow:hidden;background:#000}
+.cam .amb{position:absolute;top:0;left:calc(84*var(--d));width:calc(791.6*var(--d));height:100%;object-fit:cover;filter:blur(20px) brightness(.4)}
+.cam::before,.cam::after{content:"";position:absolute;top:0;bottom:0;width:calc(84*var(--d));background:#000;z-index:1}.cam::before{left:0}.cam::after{right:0}
+.cam>*{z-index:2}.cam .amb{z-index:0}
+.cam .pic{position:absolute;top:calc(43.6*var(--d));height:calc(312.4*var(--d));left:calc(271.4*var(--d));width:calc(416.6*var(--d));overflow:hidden;background:#000}
 .cam .pic>img,.cam .pic>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .cam .thirds{position:absolute;inset:0;background:linear-gradient(#ffffff50,#ffffff50) 33.33% 0/1px 100% no-repeat,linear-gradient(#ffffff50,#ffffff50) 66.67% 0/1px 100% no-repeat,linear-gradient(#ffffff50,#ffffff50) 0 33.33%/100% 1px no-repeat,linear-gradient(#ffffff50,#ffffff50) 0 66.67%/100% 1px no-repeat,linear-gradient(#ffffffb0,#ffffffb0) 50% 50%/calc(16*var(--d)) 1px no-repeat,linear-gradient(#ffffffb0,#ffffffb0) 50% 50%/1px calc(16*var(--d)) no-repeat;box-shadow:inset 0 0 0 calc(3*var(--d)) #e53935}
 .cam .card{position:absolute;background:#121418c4;border:1px solid #ffffff24;border-radius:calc(14*var(--d))}
 .cam .i{width:calc(var(--s,20)*var(--d));height:calc(var(--s,20)*var(--d));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 .cam .ch{--s:11;opacity:.7;margin-left:calc(1*var(--d))}
-.cam .bar1{top:calc(6*var(--d));left:calc(6*var(--d));right:calc(6*var(--d));height:calc(38*var(--d));display:flex;align-items:center;gap:calc(10*var(--d));padding:0 calc(12*var(--d));font-size:calc(14*var(--d));white-space:nowrap}
+.cam .bar1{position:absolute;top:0;left:0;right:0;height:calc(43.6*var(--d));background:#22242966;display:flex;align-items:center;gap:calc(12*var(--d));padding:0 calc(14*var(--d));font-size:calc(14*var(--d));font-weight:300;white-space:nowrap}
 .cam .bar1>*{display:flex;align-items:center}
 .cam .bar1 s{width:1px;height:calc(18*var(--d));background:#ffffff30}
 .cam .bar1 small{display:block;font-size:calc(9*var(--d));color:#aaaab0}
@@ -87,33 +89,38 @@
 .vf[data-lut="1"] .lutc{border-color:#f5c518;color:#f5c518}
 .cam .bar1 .sp{flex:1}
 .cam .bar1 .st{--s:16;gap:calc(3*var(--d));font-size:calc(12*var(--d))}
-.cam .side{top:calc(50*var(--d));bottom:calc(6*var(--d));width:calc(102.7*var(--d));display:flex;flex-direction:column;align-items:center}
-.cam .tools{left:calc(6*var(--d));padding:calc(5*var(--d)) 0}
+.cam .side{position:absolute;display:flex;flex-direction:column;align-items:center}
+.cam .tools{left:0;top:calc(50*var(--d));width:calc(61*var(--d));height:calc(304*var(--d))}
 .cam .tl{appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;flex:1;width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--d));color:#fff}
-.cam .tl b{font-size:calc(9.5*var(--d));font-weight:400;color:#d7d7d7;white-space:nowrap}
+.cam .tl b{font-size:calc(9.3*var(--d));font-weight:400;color:#e6e6e6;white-space:nowrap}
 .cam button.tl{cursor:pointer}
 .cam button.tl:hover{background:#ffffff12}
 .vf[data-lut="1"] [data-tool="709"],.vf[data-mode=false] [data-tool=false],.vf[data-mode=peak] [data-tool=peak]{color:#f5c518}
 .vf[data-lut="1"] [data-tool="709"] b,.vf[data-mode=false] [data-tool=false] b,.vf[data-mode=peak] [data-tool=peak] b{color:#f5c518}
-.cam .recp{right:calc(6*var(--d));justify-content:space-between;padding:calc(12*var(--d)) 0 calc(10*var(--d))}
-.cam .recp .row{display:flex;gap:calc(22*var(--d))}
+.cam .recp{left:calc(776*var(--d));width:calc(100*var(--d));top:calc(56*var(--d));height:calc(292*var(--d));justify-content:space-between}
+.cam .recp .row{display:flex;gap:calc(24*var(--d))}
 .cam .recp .th{width:calc(64*var(--d));height:calc(40*var(--d));border-radius:calc(6*var(--d));object-fit:cover;border:1px solid #ffffff40}
 .cam .rb{width:calc(70*var(--d));height:calc(70*var(--d));border-radius:50%;border:calc(3.5*var(--d)) solid #fff;display:grid;place-items:center}
 .cam .rb::after{content:"";width:55%;height:55%;border-radius:calc(6*var(--d));background:#e53935}
 .cam .recp small{font-size:calc(10*var(--d));color:#aaaab0}
-.cam .expo{left:calc(120.7*var(--d));right:calc(120.7*var(--d));bottom:calc(6*var(--d));height:calc(54*var(--d));display:flex;align-items:center}
-.cam .expo span{flex:1;text-align:center;position:relative}
-.cam .expo span+span::before{content:"";position:absolute;left:0;top:15%;bottom:15%;width:1px;background:#ffffff1f}
-.cam .expo i{display:block;font-style:normal;font-size:calc(10*var(--d));letter-spacing:.08em;color:#aaaab0;margin-bottom:calc(3*var(--d))}
-.cam .expo b{display:flex;justify-content:center;align-items:center;font-size:calc(17*var(--d));font-weight:300;font-stretch:90%}
-.cam .scol{position:absolute;left:calc(6*var(--d));top:calc(50*var(--d));width:calc(138*var(--d))}
+.cam .expo{position:absolute;left:0;right:0;bottom:0;height:calc(55*var(--d));background:#16171a99;display:flex;padding:calc(11*var(--d)) 0 0 calc(7.5*var(--d))}
+.cam .expo span{flex:1;position:relative;padding-left:calc(2*var(--d))}
+.cam .expo span+span::before{content:"";position:absolute;left:0;top:calc(2*var(--d));height:calc(27*var(--d));width:1px;background:#ffffff40}
+.cam .expo i{display:block;font-style:normal;font-size:calc(9.6*var(--d));letter-spacing:.07em;color:#a4a4aa}
+.cam .expo .dt i::after{content:"";display:inline-block;width:calc(5*var(--d));height:calc(5*var(--d));border-radius:50%;background:#f5c518;margin-left:calc(5*var(--d));vertical-align:middle}
+.cam .expo b{margin-top:calc(3*var(--d));display:flex;justify-content:center;align-items:center;font-size:calc(17*var(--d));font-weight:300;font-stretch:90%}
+.cam .scol{position:absolute;left:calc(65.6*var(--d));top:calc(51*var(--d));width:calc(198*var(--d));height:calc(298*var(--d));display:flex;flex-direction:column}
+.cam .aud{height:calc(29.5*var(--d));margin-top:calc(6*var(--d));background:#0c0d0f99;border-radius:calc(6*var(--d));padding:calc(4*var(--d)) calc(6*var(--d)) calc(4*var(--d)) calc(5*var(--d));display:grid;grid-template-columns:calc(9*var(--d)) 1fr;gap:calc(1.5*var(--d)) calc(3*var(--d));font-size:calc(9*var(--d));align-items:center}
+.cam .aud i{height:calc(9.4*var(--d));background:linear-gradient(90deg,#0000 calc(100% - 1.2px),#0c0d0f 0) 0/3.333% 100%,linear-gradient(90deg,#5fbf5a var(--l,74%),#0000 0),linear-gradient(90deg,#3b3d41 80%,#4b3d14 0 97%,#5a1a1a 0)}
+.cam .lev{position:absolute;inset:0}.cam .lev::before,.cam .lev::after{content:"";position:absolute;top:50%;height:calc(2.4*var(--d));margin-top:calc(-1.2*var(--d));width:19%;border-radius:9px;background:#5adc6e;box-shadow:0 0 0 1px #0007}.cam .lev::before{left:27.6%}.cam .lev::after{right:27.6%}
+.cam .lev b{position:absolute;left:0;right:0;top:55%;text-align:center;font-size:calc(9.5*var(--d));font-weight:700;color:#5adc6e;text-shadow:0 0 3px #0009}
 .cam .tcard{background:#121418a8;border:1px solid #ffffff24;border-radius:calc(10*var(--d));padding:calc(7*var(--d)) calc(9*var(--d));font-size:calc(10*var(--d));color:#aaaab0}
 .cam .tcard .r{display:flex;align-items:center;gap:calc(6*var(--d));color:#fff;font-weight:700;font-size:calc(12*var(--d))}
 .cam .tcard .r::before{content:"";width:calc(9*var(--d));height:calc(9*var(--d));border-radius:50%;background:#e53935}
 .cam .tcard b{display:block;font:400 calc(17*var(--d))/1.25 ui-monospace,'Roboto Mono',monospace;color:#fff}
 .cam .tcard em{display:block;font:400 calc(11*var(--d))/1.35 ui-monospace,'Roboto Mono',monospace;color:#f5c518}
-.cam .scol canvas{display:block;width:100%;height:calc(62*var(--d));margin-top:calc(5*var(--d));background:#0009;border-radius:calc(8*var(--d))}
-.cam .mm{position:absolute;left:50%;bottom:calc(66*var(--d));width:calc(250*var(--d));height:calc(34*var(--d));margin-left:calc(-125*var(--d));background:#0000008c;border-radius:calc(6*var(--d));font-size:calc(9*var(--d));color:#ffffffc8}
+.cam .scol canvas{display:block;width:100%;height:calc(61*var(--d));margin-top:auto;background:linear-gradient(90deg,#0000 calc(100% - 1px),#ffffff26 0) 0/25% 100%,#0c0d0f99;border-radius:calc(8*var(--d))}
+.cam .mm{position:absolute;left:50%;bottom:calc(6*var(--d));width:calc(250*var(--d));height:calc(34*var(--d));margin-left:calc(-125*var(--d));background:#0000008c;border-radius:calc(6*var(--d));font-size:calc(9*var(--d));color:#ffffffc8}
 .cam .mm>*{position:absolute}
 .cam .mm b{top:calc(6*var(--d));transform:translateX(-50%);font-size:calc(12*var(--d));color:#fff;font-weight:700}
 .cam .mm i{top:calc(11.7*var(--d));width:calc(2.6*var(--d));height:calc(2.6*var(--d));margin-left:calc(-1.3*var(--d));border-radius:50%;background:#fff}
@@ -122,40 +129,41 @@
 .modes button{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--soft);font:600 15px/1 var(--text);cursor:pointer}
 .modes button[aria-pressed=true]{background:var(--ink);color:#0A0A0C;border-color:var(--ink)}
 .modes .cap{margin-left:auto;color:var(--dim);font-size:14px}
-/* phone held upright: the app's own portrait order, top bar, picture, tools, exposure, REC */
+/* narrow pages: the same parts, one under another, so the text stays readable */
 @media (max-width:640px){
 .vf-wrap{padding-inline:8px}
-.cam{--d:calc(100cqw / 411);height:auto;display:flex;flex-direction:column;gap:6px;padding:6px}
-.cam .card{position:relative;inset:auto;width:auto}
-.cam .pic{position:relative;inset:auto;order:2;aspect-ratio:4/3;border-radius:6px}
-.cam .bar1{order:1;margin:0;padding:0 calc(9*var(--d));gap:calc(8*var(--d))}
+.cam{--d:calc(100cqw / 411);height:auto;display:flex;flex-direction:column}
+.cam::before,.cam::after{display:none}
+.cam .amb{left:0;width:100%}
+.cam .pic{position:relative;inset:auto;width:auto;height:auto;order:2;aspect-ratio:4/3}
+.cam .bar1{position:relative;order:1;padding:0 calc(9*var(--d));gap:calc(8*var(--d))}
 .cam .bar1 .hm{display:none}
-.cam .tools{order:3;flex-direction:row;height:calc(58*var(--d));padding:0}
+.cam .tools{position:relative;top:0;order:3;flex-direction:row;width:auto;height:calc(58*var(--d))}
 .cam .tl b{font-size:calc(8.6*var(--d))}
-.cam .expo{order:4;height:calc(56*var(--d))}
-.cam .expo b{font-size:calc(16*var(--d))}
-.cam .expo i{font-size:calc(9*var(--d));letter-spacing:.02em}
-.cam .recp{order:5;flex-direction:row;height:calc(88*var(--d));padding:0 calc(16*var(--d))}
+.cam .expo{position:relative;order:4;height:calc(56*var(--d));padding-left:calc(4*var(--d))}
+.cam .expo b{font-size:calc(15*var(--d))}
+.cam .expo i{font-size:calc(8.4*var(--d));letter-spacing:0}
+.cam .recp{position:relative;left:0;top:0;width:auto;order:5;flex-direction:row;height:calc(88*var(--d));padding:0 calc(16*var(--d))}
 .cam .recp>*{order:2}.cam .recp .th{order:1}.cam .recp small{display:none}.cam .recp .row{order:3;gap:calc(12*var(--d))}.cam .recp>.i{display:none}
-.cam .scol{top:calc(8*var(--d));width:calc(126*var(--d))}
-.cam .mm{bottom:calc(8*var(--d))}
+.cam .scol{z-index:3;left:calc(8*var(--d));top:calc(52*var(--d));width:calc(126*var(--d));height:auto}.cam .scol canvas{margin-top:calc(5*var(--d))}.cam .aud{display:none}
 .modes{padding-inline:8px}.modes .cap{margin-left:0;width:100%}}
 </style>
 <div class="vf-wrap">
 <div class="vf" id="vf" data-mode="709" data-lut="1">
 <div class="cam" aria-label="Màn hình CineRAW" role="group">
-<img class="amb" src="assets/shots/vf-709.webp" width="1280" height="720" alt="">
+<img class="amb" src="assets/shots/vf-709.webp" width="960" height="720" alt="">
 <div class="pic">
-<img id="vfi" src="assets/shots/vf-709.webp" width="1280" height="720" fetchpriority="high" alt="Màn hình CineRAW đang quay hoàng hôn trên đường phố Sài Gòn">
-<canvas id="vfc" width="1280" height="720" data-src="assets/video/viewfinder.mp4" data-stills="assets/shots/vf-" aria-hidden="true"></canvas>
+<img id="vfi" src="assets/shots/vf-709.webp" width="960" height="720" fetchpriority="high" alt="Màn hình CineRAW đang quay hoàng hôn trên đường phố Sài Gòn">
+<canvas id="vfc" width="960" height="720" data-src="assets/video/viewfinder.mp4" data-stills="assets/shots/vf-" aria-hidden="true"></canvas>
 <div class="thirds" aria-hidden="true"></div>
-<div class="scol" aria-hidden="true"><div class="tcard"><span class="r">REC</span><b id="tc">00:00:01</b><em id="tcf">TC 00:00:01:14</em>S-Log3 / S-Gamut3.Cine</div><canvas id="vfw" width="256" height="116"></canvas></div>
+<div class="lev" aria-hidden="true"><b>0.0°</b></div>
 <div class="mm" aria-hidden="true"><span style="left:calc(6*var(--d));top:calc(4*var(--d))">M.M.</span><b style="left:calc(38.0*var(--d))">-2</b><i style="left:calc(51.8*var(--d))"></i><i style="left:calc(65.7*var(--d))"></i><b style="left:calc(79.5*var(--d))">1</b><i style="left:calc(93.3*var(--d))"></i><i style="left:calc(107.2*var(--d))"></i><b style="left:calc(121.0*var(--d))">0</b><i style="left:calc(134.8*var(--d))"></i><i style="left:calc(148.7*var(--d))"></i><b style="left:calc(162.5*var(--d))">1</b><i style="left:calc(176.3*var(--d))"></i><i style="left:calc(190.2*var(--d))"></i><b style="left:calc(204.0*var(--d))">+2</b><u></u><span style="right:calc(6*var(--d));top:calc(8*var(--d))">±0.0</span></div>
 </div>
-<div class="card bar1" aria-hidden="true"><span class="chip y">M</span><span class="hm"><span>FULL<small>4032×2268</small></span></span><s class="hm"></s><span>24 fps<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></span><s class="hm"></s><span class="hm">160 Mbps</span><s></s><span>DirectLog<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></span><span class="chip o hm">8-BIT</span><span>S-Log3<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></span><span class="chip lutc" id="vfl">LUT · → Rec.709</span><span class="sp"></span><span class="st"><svg class="i" viewBox="0 0 24 24"><path d="M3,7.5h15v9h-15z M18,10.5h2v3h-2"/></svg>82%</span><s class="hm"></s><span class="st hm"><svg class="i" viewBox="0 0 24 24"><path d="M5,4.5h14v15h-14z M8,9h8 M8,12h8 M8,15h5"/></svg>1h 42m</span><s class="hm"></s><span class="st hm"><svg class="i" viewBox="0 0 24 24"><path d="M10,4.5a2,2 0 0,1 4,0v9a4,4 0 1,1 -4,0z M12,8v8"/></svg>36°</span></div>
-<div class="card side tools"><button type="button" class="tl" data-tool="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M4,19L11,5 M8,19L15,5 M12,19L19,5 M16,19L21,9"/></svg><b>False Color</b></button><button type="button" class="tl" data-tool="peak" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M4,8V4h4 M16,4h4v4 M20,16v4h-4 M8,20H4v-4 M12,10a2,2 0 1,1 -0.01,0z"/></svg><b>Peaking</b></button><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M4,4h16v16h-16z M9.3,4v16 M14.7,4v16 M4,9.3h16 M4,14.7h16"/></svg><b>Zebra</b></span><button type="button" class="tl" data-tool="709" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M12,3l8,4.5v9L12,21l-8,-4.5v-9z M12,12l8,-4.5 M12,12v9 M12,12L4,7.5"/></svg><b>LUT</b></button><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M10,3.5a6.5,6.5 0 1,1 -0.01,0z M15,15L20.5,20.5 M10,7.2L10,12.8 M7.2,10L12.8,10"/></svg><b>Punch-in</b></span><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M6,11h12v9h-12z M8.5,11V8a3.5,3.5 0 0,1 7,0v3"/></svg><b>AE-L</b></span><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M12,6.5a4,5.5 0 1,1 -0.01,0z M2.5,12L6,12 M2.5,12L4.3,10.2 M2.5,12L4.3,13.8 M21.5,12L18,12 M21.5,12L19.7,10.2 M21.5,12L19.7,13.8"/></svg><b>Anamorphic</b></span><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M2,12h5 M17,12h5 M8.5,13.6l7,-3.2 M12,8v1.2 M12,14.8v1.2 M10.4,12a1.6,1.6 0,1 1,3.2 0a1.6,1.6 0,1 1,-3.2 0"/></svg><b>Level</b></span></div>
-<div class="card side recp" aria-hidden="true"><div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M4,7H20 M4,12H20 M4,17H20"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M6,11h12v9h-12z M8.5,11V8a3.5,3.5 0 0,1 7,0v3"/></svg></div><img class="th" src="assets/shots/slog3-1-done.webp" width="1280" height="720" alt=""><span class="rb"></span><svg class="i" viewBox="0 0 24 24"><path d="M5,10a7,7 0 0,1 13,-3 M18,3.5v3.5h-3.5 M19,14a7,7 0 0,1 -13,3 M6,20.5v-3.5h3.5"/></svg><small>SENSOR 24.0 fps</small></div>
-<div class="card expo" aria-hidden="true"><span><i>ISO</i><b>100<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>SHUTTER</i><b>1/48<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>APERTURE</i><b>F1.7</b></span><span><i>M.M.</i><b>±0.0<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>WB</i><b>5600K<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>FOCUS</i><b>∞<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>ZOOM</i><b>—</b></span></div>
+<div class="scol" aria-hidden="true"><div class="tcard"><span class="r">REC</span><b id="tc">00:00:01</b><em id="tcf">TC 00:00:01:14</em>S-Log3 / S-Gamut3.Cine</div><canvas id="vfw" width="256" height="116"></canvas><div class="aud">L<i style="--l:74%"></i>R<i style="--l:70%"></i></div></div>
+<div class="bar1" aria-hidden="true"><span class="chip y">M</span><span class="hm"><span>4K<small>4032×3024</small></span></span><s class="hm"></s><span>24 fps<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></span><s class="hm"></s><span class="hm">160 Mbps</span><s></s><span>H.264<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></span><span class="chip o hm">8-BIT</span><span>S-Log3<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></span><span class="chip lutc" id="vfl">LUT · SLog3 · 709</span><span class="sp"></span><span class="st"><svg class="i" viewBox="0 0 24 24"><path d="M3,7.5h15v9h-15z M18,10.5h2v3h-2"/></svg>55%</span><s class="hm"></s><span class="st hm"><svg class="i" viewBox="0 0 24 24"><path d="M5,4.5h14v15h-14z M8,9h8 M8,12h8 M8,15h5"/></svg>75 GB · 1h2m</span><s class="hm"></s><span class="st hm"><svg class="i" viewBox="0 0 24 24"><path d="M10,4.5a2,2 0 0,1 4,0v9a4,4 0 1,1 -4,0z M12,8v8"/></svg>34°</span></div>
+<div class="side tools"><button type="button" class="tl" data-tool="false" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M4,19L11,5 M8,19L15,5 M12,19L19,5 M16,19L21,9"/></svg><b>False Color</b></button><button type="button" class="tl" data-tool="peak" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M4,8V4h4 M16,4h4v4 M20,16v4h-4 M8,20H4v-4 M12,10a2,2 0 1,1 -0.01,0z"/></svg><b>Peaking</b></button><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M4,4h16v16h-16z M9.3,4v16 M14.7,4v16 M4,9.3h16 M4,14.7h16"/></svg><b>Zebra</b></span><button type="button" class="tl" data-tool="709" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M12,3l8,4.5v9L12,21l-8,-4.5v-9z M12,12l8,-4.5 M12,12v9 M12,12L4,7.5"/></svg><b>LUT</b></button><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M10,3.5a6.5,6.5 0 1,1 -0.01,0z M15,15L20.5,20.5 M10,7.2L10,12.8 M7.2,10L12.8,10"/></svg><b>Punch-in</b></span><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M6,11h12v9h-12z M8.5,11V8a3.5,3.5 0 0,1 7,0v3"/></svg><b>AE-L</b></span><span class="tl"><svg class="i" viewBox="0 0 24 24"><path d="M12,6.5a4,5.5 0 1,1 -0.01,0z M2.5,12L6,12 M2.5,12L4.3,10.2 M2.5,12L4.3,13.8 M21.5,12L18,12 M21.5,12L19.7,10.2 M21.5,12L19.7,13.8"/></svg><b>Anamorphic</b></span><span class="tl" style="color:#f5c518"><svg class="i" viewBox="0 0 24 24"><path d="M2,12h5 M17,12h5 M8.5,13.6l7,-3.2 M12,8v1.2 M12,14.8v1.2 M10.4,12a1.6,1.6 0,1 1,3.2 0a1.6,1.6 0,1 1,-3.2 0"/></svg><b style="color:inherit">Cân bằng</b></span></div>
+<div class="side recp" aria-hidden="true"><div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M4,7H20 M4,12H20 M4,17H20"/></svg><svg class="i" viewBox="0 0 24 24"><path d="M6,11h12v9h-12z M8.5,11V8a3.5,3.5 0 0,1 7,0v3"/></svg></div><img class="th" src="assets/shots/slog3-1-done.webp" width="1280" height="720" alt=""><span class="rb"></span><svg class="i" viewBox="0 0 24 24"><path d="M5,10a7,7 0 0,1 13,-3 M18,3.5v3.5h-3.5 M19,14a7,7 0 0,1 -13,3 M6,20.5v-3.5h3.5"/></svg><small>SENSOR 24.0 fps</small></div>
+<div class="expo" aria-hidden="true"><span><i>ISO</i><b>100<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>SHUTTER</i><b>1/48<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>KHẨU ĐỘ</i><b>F1.7</b></span><span class="dt"><i>M.M.</i><b>±0.0<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span class="dt"><i>WB</i><b>5600K<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>FOCUS</i><b>∞<svg class="i ch" viewBox="0 0 24 24"><path d="M7,10l5,5l5,-5"/></svg></b></span><span><i>ZOOM</i><b>—</b></span></div>
 </div>
 </div>
 <div class="modes" role="group" aria-label="Chế độ xem">
@@ -262,7 +270,7 @@
 </ul>
 <p style="display:flex;gap:22px;flex-wrap:wrap"><a class="go" href="apps/cineraw/index.html">Mọi tính năng của CineRAW</a><a class="go" href="cineraw/index.html">Hướng dẫn sử dụng</a></p>
 </div>
-<div><img src="assets/shots/raw-detail-1.webp" width="1120" height="700" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:18px;margin-bottom:18px" alt="Khung hình quay bằng CineRAW: vòng quay và hàng cây trước nền trời hoàng hôn">
+<div><img src="assets/shots/raw-ui-log.webp" width="1600" height="685" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:18px;margin-bottom:18px" alt="Ảnh chụp màn hình CineRAW đang quay S-Log3 một cụm cao ốc, LUT đang bật">
 <div class="menu-card" aria-label="Thiết lập ghi hình của CineRAW">
 <div class="mh"><span>Ghi hình</span><b>● REC</b></div>
 <div class="row sel"><span>Định dạng</span><div>DLog · DirectLog 8-bit - 10-bit</div></div>
@@ -285,10 +293,9 @@
 .node span{font-size:13.5px;color:var(--dim)}
 .node.on{border-color:color-mix(in srgb,var(--hue) 60%,transparent);box-shadow:inset 0 3px 0 var(--hue)}
 .wire{width:28px;height:2px;background:var(--hue);flex:none;opacity:.7}
-.wheels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-.wheel{display:grid;justify-items:center;gap:8px;font-size:14px;color:var(--dim)}
-.wheel i{width:min(120px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff0 0 30%,#0006 72%),conic-gradient(from 90deg,#ff3b30,#ffd60a,#30d158,#64d2ff,#0a84ff,#bf5af2,#ff3b30);position:relative;box-shadow:0 0 0 1px #ffffff1a}
-.wheel i::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #000;left:var(--dx);top:var(--dy);transform:translate(-50%,-50%)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,290px));justify-content:center;gap:clamp(12px,3vw,40px);margin-top:26px}
+.trio figure{margin:0}.trio img{width:100%;height:auto;display:block;border-radius:clamp(10px,2vw,24px);border:1px solid var(--line)}
+.trio figcaption{color:var(--soft);font-size:15px;text-align:center;margin-top:10px}
 @media (max-width:900px){.grade-head{grid-template-columns:1fr}.wire{display:none}.nodes{gap:10px}}
 </style>
 <section class="band alt c-hue" aria-labelledby="h-hue">
@@ -311,7 +318,7 @@
 .cmp .lab{position:absolute;top:14px;font:600 13.5px/1 var(--text);background:#000a;color:#fff;padding:7px 11px;border-radius:8px;pointer-events:none}
 .cmp .lab.l{left:14px}
 .cmp .lab.r{right:14px}
-.cmpt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.cmpt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:12px}
 .cmpt button{padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);color:var(--ink);font:600 14px/1.3 var(--text);cursor:pointer;text-align:left}
 .cmpt img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .cmpt span{display:block;padding:9px 12px}
@@ -328,8 +335,8 @@
 <span class="bar"></span><span class="knob" aria-hidden="true">⇆</span>
 <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="Kéo để so sánh trước và sau khi chỉnh màu">
 </div>
-<div class="cmpt" id="cmpTabs"><button type="button" aria-pressed="true" data-clip="cinehue-pc/img/clip-5.mp4" data-log="assets/shots/slog3-5-log.webp" data-done="assets/shots/slog3-5-done.webp"><img src="assets/shots/slog3-5-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Hoàng hôn</span></button><button type="button" aria-pressed="false" data-clip="cinehue-pc/img/clip-2.mp4" data-log="assets/shots/slog3-2-log.webp" data-done="assets/shots/slog3-2-done.webp"><img src="assets/shots/slog3-2-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Trên cầu</span></button><button type="button" aria-pressed="false" data-clip="cinehue-pc/img/clip-1.mp4" data-log="assets/shots/slog3-1-log.webp" data-done="assets/shots/slog3-1-done.webp"><img src="assets/shots/slog3-1-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Dòng kênh</span></button><button type="button" aria-pressed="false" data-clip="cinehue-pc/img/clip-3.mp4" data-log="assets/shots/slog3-3-log.webp" data-done="assets/shots/slog3-3-done.webp"><img src="assets/shots/slog3-3-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Công viên</span></button><button type="button" aria-pressed="false" data-clip="cinehue-pc/img/clip-4.mp4" data-log="assets/shots/slog3-4-log.webp" data-done="assets/shots/slog3-4-done.webp"><img src="assets/shots/slog3-4-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Khu phố</span></button></div>
-<p class="cmpn">Clip S-Log3 của CineApps, giữ nguyên hạt và chi tiết, chỉ lọc nhẹ nhiễu màu. Chỉnh trong Log, chuyển sang Rec.709 ở bước cuối.</p>
+<div class="cmpt" id="cmpTabs"><button type="button" aria-pressed="true" data-clip="cinehue-pc/img/clip-5.mp4" data-log="assets/shots/slog3-5-log.webp" data-done="assets/shots/slog3-5-done.webp"><img src="assets/shots/slog3-5-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Hoàng hôn</span></button><button type="button" aria-pressed="false" data-clip="cinehue-pc/img/clip-6.mp4" data-log="assets/shots/slog3-6-log.webp" data-done="assets/shots/slog3-6-done.webp"><img src="assets/shots/slog3-6-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Cao ốc</span></button><button type="button" aria-pressed="false" data-clip="cinehue-pc/img/clip-2.mp4" data-log="assets/shots/slog3-2-log.webp" data-done="assets/shots/slog3-2-done.webp"><img src="assets/shots/slog3-2-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Trên cầu</span></button><button type="button" aria-pressed="false" data-clip="cinehue-pc/img/clip-1.mp4" data-log="assets/shots/slog3-1-log.webp" data-done="assets/shots/slog3-1-done.webp"><img src="assets/shots/slog3-1-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Dòng kênh</span></button><button type="button" aria-pressed="false" data-clip="cinehue-pc/img/clip-3.mp4" data-log="assets/shots/slog3-3-log.webp" data-done="assets/shots/slog3-3-done.webp"><img src="assets/shots/slog3-3-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Công viên</span></button><button type="button" aria-pressed="false" data-clip="cinehue-pc/img/clip-4.mp4" data-log="assets/shots/slog3-4-log.webp" data-done="assets/shots/slog3-4-done.webp"><img src="assets/shots/slog3-4-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Khu phố</span></button></div>
+<p class="cmpn">Clip S-Log3 của CineApps, giữ nguyên hạt và chi tiết, chỉ lọc nhẹ nhiễu màu. Chỉnh trong Log, chuyển sang Rec.709 ở bước cuối. Cảnh Hoàng hôn và Cao ốc được chỉnh ngay trong CineHue trên điện thoại.</p>
 
 <div class="nodes" aria-label="Chuỗi node mẫu">
 <div class="node"><b>Clip</b><span>S-Log3 · 8-bit</span></div><span class="wire"></span>
@@ -339,10 +346,11 @@
 <div class="node on"><b>LUT</b><span>S-Log3 → Rec.709</span></div><span class="wire"></span>
 <div class="node"><b>Xuất</b><span>MP4 H.265</span></div>
 </div>
-<div class="wheels" aria-hidden="true">
-<div class="wheel"><i style="--dx:58%;--dy:62%"></i>Shadows</div>
-<div class="wheel"><i style="--dx:46%;--dy:52%"></i>Midtones</div>
-<div class="wheel"><i style="--dx:42%;--dy:40%"></i>Highlights</div>
+<h3 style="margin-top:56px">Cảnh Cao ốc trong app, ảnh chụp màn hình thật</h3>
+<div class="trio">
+<figure><img src="assets/shots/hue-4-bypass.webp" width="640" height="1447" loading="lazy" decoding="async" alt="Ảnh chụp CineHue: clip Log gốc, đang Bypass"><figcaption>Clip Log gốc</figcaption></figure>
+<figure><img src="assets/shots/hue-5-lutonly.webp" width="640" height="1447" loading="lazy" decoding="async" alt="Ảnh chụp CineHue: chỉ bật node LUT"><figcaption>Chỉ bật node LUT</figcaption></figure>
+<figure><img src="assets/shots/hue-6-graded.webp" width="640" height="1447" loading="lazy" decoding="async" alt="Ảnh chụp CineHue: bật cả bốn node"><figcaption>Bật cả bốn node</figcaption></figure>
 </div>
 <p style="margin-top:28px"><a class="go" style="font-weight:600;text-decoration:underline;text-decoration-color:var(--hue);text-underline-offset:5px" href="apps/cinehue/index.html">Mọi tính năng của CineHue</a></p>
 </div>
@@ -425,7 +433,7 @@
 <style>
 .dr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
 .ph{background:#0d0d10;border-radius:38px;padding:12px;max-width:340px;margin-inline:auto;width:100%;box-shadow:0 0 0 1px #ffffff17,0 30px 70px -30px #ffb02040}
-.ph .shot{position:relative;aspect-ratio:4/5;border-radius:28px 28px 8px 8px;overflow:hidden}
+.ph .shot{position:relative;aspect-ratio:3/4;border-radius:28px 28px 8px 8px;overflow:hidden}
 .ph .shot img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .ph .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 10px 6px;font:600 13px/1 var(--text);color:var(--soft)}
 .ph .bar b{color:var(--pic);font-weight:600}
@@ -439,7 +447,7 @@
 </style>
 <div class="dr">
 <div class="ph">
-<div class="shot"><img src="assets/shots/darkroom.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Lối đi rợp bóng cây bên dòng kênh, ảnh đang chỉnh trong CinePicture (minh hoạ)"></div>
+<div class="shot"><img src="assets/shots/pic-garden-raw.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Vườn sân thượng với hoa giấy hồng và vàng, ảnh RAW chụp bằng CinePicture"></div>
 <div class="bar"><span>DNG · 16-bit</span><b>Xuất LUT .cube</b></div>
 </div>
 <div>
@@ -449,8 +457,8 @@
 <label class="knob"><span>Nhiệt độ</span><input type="range" id="kTmp" min="-100" max="100" value="0"><output for="kTmp">0</output></label>
 <label class="knob"><span>Bão hoà</span><input type="range" id="kSat" min="-100" max="100" value="0"><output for="kSat">0</output></label>
 </div>
-<div class="acts"><button type="button" id="kReset">Đặt lại</button><button type="button" id="kLook">Thử look xanh–cam</button></div>
-<p class="muted" style="font-size:14px;margin-top:12px">Hình minh hoạ, lấy từ một clip của CineApps và chạy ngay trên trang này. Trong app còn hàng chục công cụ khác.</p>
+<div class="acts"><button type="button" id="kReset">Đặt lại</button><button type="button" id="kLook">Thử look nắng ấm</button></div>
+<p class="muted" style="font-size:14px;margin-top:12px">Ảnh RAW thật chụp bằng CinePicture. Bốn thanh này là bản mô phỏng chạy trên trang; trong app còn hàng chục công cụ khác.</p>
 </div>
 </div>
 

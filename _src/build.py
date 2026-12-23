@@ -151,8 +151,10 @@ def main():
     env.globals["SECTIONS"] = SECTIONS
 
     import hue_tools  # noqa: E402
+    import shots  # noqa: E402
     env.globals.update(MASKS=hue_tools.MASKS, MASK_NOTE=hue_tools.MASK_NOTE, FX=hue_tools.FX,
-                       FX_COUNT=hue_tools.FX_COUNT, SPECIAL=hue_tools.SPECIAL)
+                       FX_COUNT=hue_tools.FX_COUNT, SPECIAL=hue_tools.SPECIAL,
+                       HUE_STEPS=shots.HUE, GARDEN=shots.GARDEN, STREET=shots.STREET)
 
     css = (SRC / "site.css").read_text().replace("@@FONTS@@", font_css())
     (ROOT / "assets" / "site.css").write_text(css)

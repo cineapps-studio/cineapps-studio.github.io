@@ -61,26 +61,44 @@
 
 {% if app == 'raw' %}
 <style>
-.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
-.frames figure{margin:0}.frames .big{grid-column:span 2}
+.frames{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:32px}
+.frames figure{margin:0;grid-column:span 2}.frames .big{grid-column:span 3}
 .frames img{width:100%;height:auto;display:block;border-radius:14px}
 .frames figcaption{color:var(--soft);font-size:15px;line-height:1.5;margin-top:10px}
-@media (max-width:760px){.frames{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.frames{grid-template-columns:1fr 1fr}.frames figure{grid-column:span 1}.frames .big{grid-column:span 2}}
 </style>
-<section class="band {{ a.cls }}" aria-labelledby="h-foot">
+<style>.uis{display:grid;gap:28px;margin-top:32px}.uis figure{margin:0}.uis img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line)}.uis figcaption{color:var(--soft);font-size:15px;line-height:1.5;margin-top:10px}</style>
+<section class="band {{ a.cls }}" aria-labelledby="h-ui">
+<div class="wrap">
+<h2 id="h-ui">{{ T('Màn hình CineRAW ngoài đời', 'CineRAW in the field') }}</h2>
+<p class="lead" style="margin-top:14px">{{ T('Ảnh chụp màn hình thật trên Sony Xperia 1 II, để nguyên.', 'Real, untouched screenshots from a Sony Xperia 1 II.') }}</p>
+<div class="uis">
+<figure><img src="{{ ua('assets/shots/raw-ui-log.webp') }}" width="1600" height="685" loading="lazy" decoding="async" alt="{{ T('Màn hình CineRAW quay Log: cụm cao ốc, LUT đang bật, thanh cân bằng và thang M.M.', 'CineRAW recording Log: a group of towers, LUT on, level and M.M. scale') }}"><figcaption>{{ T('Quay S-Log3 H.265 ở 160 Mbps, bật LUT để xem màu Rec.709 trong khi file vẫn là Log.', 'S-Log3 H.265 at 160 Mbps, with a LUT to view Rec.709 while the file stays Log.') }}</figcaption></figure>
+<figure><img src="{{ ua('assets/shots/raw-ui-dng.webp') }}" width="1600" height="685" loading="lazy" decoding="async" alt="{{ T('Màn hình CineRAW quay CinemaDNG: cụm cao ốc, histogram và thanh cân bằng xanh', 'CineRAW recording CinemaDNG: a group of towers, histogram and a green level') }}"><figcaption>{{ T('CinemaDNG RAW16 ở 4032 × 3024, có histogram, mức tiếng, cân bằng và cảnh báo cháy sáng.', 'CinemaDNG RAW16 at 4032 × 3024, with histogram, audio levels, level and clipping warning.') }}</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="band alt {{ a.cls }}" aria-labelledby="h-foot">
 <div class="wrap">
 <h2 id="h-foot">{{ T('Khung hình thật, quay bằng CineRAW', 'Real frames, shot with CineRAW') }}</h2>
-<p class="lead" style="margin-top:14px">{{ T('Năm clip S-Log3 quay ở Sài Gòn, chỉnh màu trong Log, chuyển sang Rec.709 ở bước cuối. Hạt và chi tiết của máy được giữ nguyên.', 'Five S-Log3 clips shot in Saigon, graded in Log, with Rec.709 as the last step. The camera’s grain and detail are kept.') }}</p>
+<p class="lead" style="margin-top:14px">{{ T('Sáu clip S-Log3 quay ở Sài Gòn, chỉnh màu trong Log, chuyển sang Rec.709 ở bước cuối. Hạt và chi tiết của máy được giữ nguyên.', 'Six S-Log3 clips shot in Saigon, graded in Log, with Rec.709 as the last step. The camera’s grain and detail are kept.') }}</p>
 <div class="frames">
 <figure class="big"><img src="{{ ua('assets/shots/raw-detail-1.webp') }}" width="1120" height="700" loading="lazy" decoding="async" alt="{{ T('Vòng quay và hàng cây trước nền trời hoàng hôn', 'A Ferris wheel and trees against a dusk sky') }}"><figcaption>{{ T('Cắt đúng điểm ảnh gốc: 1120 × 700 trong khung hình 4032 × 3024.', 'Cropped at original pixels: 1120 × 700 out of a 4032 × 3024 frame.') }}</figcaption></figure>
 <figure class="big"><img src="{{ ua('assets/shots/raw-detail-2.webp') }}" width="1120" height="700" loading="lazy" decoding="async" alt="{{ T('Dòng xe trên đại lộ lúc chạng vạng', 'Traffic on an avenue at dusk') }}"><figcaption>{{ T('Cùng clip đó, đoạn đường phía dưới.', 'The same clip, the road below.') }}</figcaption></figure>
-{% for c in [(1, 'Dòng kênh buổi sáng', 'Morning canal'), (2, 'Trên cầu', 'On the bridge'), (3, 'Công viên', 'The park'), (4, 'Khu phố bên cầu', 'Streets by the bridge')] %}<figure><img src="{{ ua('assets/shots/slog3-' ~ c[0] ~ '-done.webp') }}" width="1280" height="720" loading="lazy" decoding="async" alt="{{ T(c[1], c[2]) }}"><figcaption>{{ T(c[1], c[2]) }}</figcaption></figure>
+{% for c in [(5, 'Hoàng hôn trên đại lộ', 'Dusk on the avenue'), (6, 'Cao ốc buổi sáng', 'Towers in the morning'), (1, 'Dòng kênh buổi sáng', 'Morning canal'), (2, 'Trên cầu', 'On the bridge'), (3, 'Công viên', 'The park'), (4, 'Khu phố bên cầu', 'Streets by the bridge')] %}<figure><img src="{{ ua('assets/shots/slog3-' ~ c[0] ~ '-done.webp') }}" width="1280" height="720" loading="lazy" decoding="async" alt="{{ T(c[1], c[2]) }}"><figcaption>{{ T(c[1], c[2]) }}</figcaption></figure>
 {% endfor %}</div>
 </div>
 </section>
 {% endif %}
 
 {% if app == 'hue' %}
+<section class="band {{ a.cls }}" aria-labelledby="h-steps">
+<div class="wrap">
+<h2 id="h-steps">{{ T('Từ clip Log đến bản xuất, trọn trên điện thoại', 'From a Log clip to the export, all on the phone') }}</h2>
+<p class="lead" style="margin-top:14px">{{ T('Một clip S-Log3 8-bit quay bằng CineRAW, chỉnh bằng bốn node. Ảnh chụp màn hình thật trên Sony Xperia 1 II.', 'An 8-bit S-Log3 clip shot with CineRAW and graded in four nodes. Real screenshots from a Sony Xperia 1 II.') }}</p>
+{{ parts.steps(HUE_STEPS, T('Các bước, cuộn ngang', 'Steps, scroll sideways')) }}
+</div>
+</section>
 <style>
 .mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;margin-top:36px}
 .mk img{width:100%;height:auto;display:block;border-radius:14px;margin-bottom:14px}
@@ -120,6 +138,29 @@
 <h2 id="h-sp">{{ T('Những công cụ đặc biệt khác', 'More special tools') }}</h2>
 <div class="sp">{% for e in SPECIAL %}<div><h3>{{ T(e[0][0], e[0][1]) }}</h3><p>{{ T(e[1][0], e[1][1]) }}</p></div>
 {% endfor %}</div>
+</div>
+</section>
+{% endif %}
+
+{% if app == 'pic' %}
+<style>.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}.duo .lead{margin-top:14px}.duo figure{margin:22px 0 0;max-width:260px}.duo figure img{width:100%;height:auto;display:block;border-radius:14px}.duo figcaption{color:var(--soft);font-size:15px;margin-top:8px}@media (max-width:820px){.duo{grid-template-columns:1fr}}</style>
+<section class="band {{ a.cls }}" aria-labelledby="h-garden">
+<div class="wrap">
+<div class="duo">
+<div><h2 id="h-garden">{{ T('Một buổi sáng trên sân thượng, từ RAW đến ảnh hoàn chỉnh', 'A rooftop morning, from RAW to finished photo') }}</h2>
+<p class="lead">{{ T('Chụp và chỉnh hoàn toàn bằng CinePicture trên Sony Xperia 1 II. Kéo thanh trắng để xem trước và sau.', 'Shot and edited entirely in CinePicture on a Sony Xperia 1 II. Drag the white bar to see before and after.') }}</p>
+<figure><img src="{{ ua('assets/shots/pic-garden-jpeg.webp') }}" width="900" height="1200" loading="lazy" decoding="async" alt="{{ T('Bản JPEG của cùng bức ảnh vườn sân thượng', 'The JPEG of the same rooftop garden photo') }}"><figcaption>{{ T('Bản JPEG chụp cùng lúc, chưa chỉnh.', 'The JPEG taken at the same moment, unedited.') }}</figcaption></figure></div>
+{{ parts.split('pic-garden-raw.webp', 'pic-garden-done.webp', 900, 1200, T('RAW chưa chỉnh', 'Unedited RAW'), T('Đã chỉnh', 'Edited'), T('Vườn sân thượng với hoa giấy hồng và vàng, trước và sau khi chỉnh', 'A rooftop garden with pink and yellow bougainvillea, before and after editing')) }}
+</div>
+{{ parts.steps(GARDEN, T('Các bước, cuộn ngang', 'Steps, scroll sideways')) }}
+</div>
+</section>
+<section class="band alt {{ a.cls }}" aria-labelledby="h-street">
+<div class="wrap">
+<h2 id="h-street">{{ T('Một góc phố lúc 7 giờ 50 sáng', 'A street corner at 7:50 in the morning') }}</h2>
+<p class="lead" style="margin:14px 0 28px">{{ T('Cùng một lần bấm máy: JPEG do máy tự xử lý và RAW để bạn tự chỉnh.', 'One press of the shutter: a JPEG developed by the phone, and a RAW for you to develop.') }}</p>
+{{ parts.split('pic-street-jpeg.webp', 'pic-street-raw.webp', 1280, 958, 'JPEG', T('RAW chưa chỉnh', 'Unedited RAW'), T('Hàng xe máy trước dãy hàng quán, bãi cỏ ngập nắng phía trước', 'A row of motorbikes in front of small shops, with sunlit grass in front')) }}
+{{ parts.steps(STREET, T('Các bước, cuộn ngang', 'Steps, scroll sideways')) }}
 </div>
 </section>
 {% endif %}

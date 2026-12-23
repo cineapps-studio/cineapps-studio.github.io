@@ -71,7 +71,7 @@
 .cmp .lab{position:absolute;top:14px;font:600 13.5px/1 var(--text);background:#000a;color:#fff;padding:7px 11px;border-radius:8px;pointer-events:none}
 .cmp .lab.l{left:14px}
 .cmp .lab.r{right:14px}
-.cmpt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.cmpt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:12px}
 .cmpt button{padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);color:var(--ink);font:600 14px/1.3 var(--text);cursor:pointer;text-align:left}
 .cmpt img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .cmpt span{display:block;padding:9px 12px}
@@ -88,8 +88,8 @@
 <span class="bar"></span><span class="knob" aria-hidden="true">⇆</span>
 <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="Kéo để so sánh trước và sau khi chỉnh màu">
 </div>
-<div class="cmpt" id="cmpTabs"><button type="button" aria-pressed="true" data-clip="../../cinehue-pc/img/clip-5.mp4" data-log="../../assets/shots/slog3-5-log.webp" data-done="../../assets/shots/slog3-5-done.webp"><img src="../../assets/shots/slog3-5-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Hoàng hôn</span></button><button type="button" aria-pressed="false" data-clip="../../cinehue-pc/img/clip-2.mp4" data-log="../../assets/shots/slog3-2-log.webp" data-done="../../assets/shots/slog3-2-done.webp"><img src="../../assets/shots/slog3-2-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Trên cầu</span></button><button type="button" aria-pressed="false" data-clip="../../cinehue-pc/img/clip-1.mp4" data-log="../../assets/shots/slog3-1-log.webp" data-done="../../assets/shots/slog3-1-done.webp"><img src="../../assets/shots/slog3-1-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Dòng kênh</span></button><button type="button" aria-pressed="false" data-clip="../../cinehue-pc/img/clip-3.mp4" data-log="../../assets/shots/slog3-3-log.webp" data-done="../../assets/shots/slog3-3-done.webp"><img src="../../assets/shots/slog3-3-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Công viên</span></button><button type="button" aria-pressed="false" data-clip="../../cinehue-pc/img/clip-4.mp4" data-log="../../assets/shots/slog3-4-log.webp" data-done="../../assets/shots/slog3-4-done.webp"><img src="../../assets/shots/slog3-4-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Khu phố</span></button></div>
-<p class="cmpn">Clip S-Log3 của CineApps, giữ nguyên hạt và chi tiết, chỉ lọc nhẹ nhiễu màu. Chỉnh trong Log, chuyển sang Rec.709 ở bước cuối.</p>
+<div class="cmpt" id="cmpTabs"><button type="button" aria-pressed="true" data-clip="../../cinehue-pc/img/clip-5.mp4" data-log="../../assets/shots/slog3-5-log.webp" data-done="../../assets/shots/slog3-5-done.webp"><img src="../../assets/shots/slog3-5-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Hoàng hôn</span></button><button type="button" aria-pressed="false" data-clip="../../cinehue-pc/img/clip-6.mp4" data-log="../../assets/shots/slog3-6-log.webp" data-done="../../assets/shots/slog3-6-done.webp"><img src="../../assets/shots/slog3-6-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Cao ốc</span></button><button type="button" aria-pressed="false" data-clip="../../cinehue-pc/img/clip-2.mp4" data-log="../../assets/shots/slog3-2-log.webp" data-done="../../assets/shots/slog3-2-done.webp"><img src="../../assets/shots/slog3-2-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Trên cầu</span></button><button type="button" aria-pressed="false" data-clip="../../cinehue-pc/img/clip-1.mp4" data-log="../../assets/shots/slog3-1-log.webp" data-done="../../assets/shots/slog3-1-done.webp"><img src="../../assets/shots/slog3-1-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Dòng kênh</span></button><button type="button" aria-pressed="false" data-clip="../../cinehue-pc/img/clip-3.mp4" data-log="../../assets/shots/slog3-3-log.webp" data-done="../../assets/shots/slog3-3-done.webp"><img src="../../assets/shots/slog3-3-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Công viên</span></button><button type="button" aria-pressed="false" data-clip="../../cinehue-pc/img/clip-4.mp4" data-log="../../assets/shots/slog3-4-log.webp" data-done="../../assets/shots/slog3-4-done.webp"><img src="../../assets/shots/slog3-4-done.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>Khu phố</span></button></div>
+<p class="cmpn">Clip S-Log3 của CineApps, giữ nguyên hạt và chi tiết, chỉ lọc nhẹ nhiễu màu. Chỉnh trong Log, chuyển sang Rec.709 ở bước cuối. Cảnh Hoàng hôn và Cao ốc được chỉnh ngay trong CineHue trên điện thoại.</p>
 </div>
 </section>
 
@@ -118,6 +118,23 @@
 </section>
 
 
+<section class="band c-hue" aria-labelledby="h-steps">
+<div class="wrap">
+<h2 id="h-steps">Từ clip Log đến bản xuất, trọn trên điện thoại</h2>
+<p class="lead" style="margin-top:14px">Một clip S-Log3 8-bit quay bằng CineRAW, chỉnh bằng bốn node. Ảnh chụp màn hình thật trên Sony Xperia 1 II.</p>
+<style>
+.steps{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 0 18px;margin-top:28px;scrollbar-color:#55555f transparent;align-items:flex-start;counter-reset:s}
+.steps:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:22px}
+.steps figure{margin:0;flex:0 0 clamp(210px,19vw,246px);scroll-snap-align:start;counter-increment:s}
+.steps img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--line);background:#0d0d10}
+.steps figcaption{color:var(--soft);font-size:15px;line-height:1.5;margin-top:12px}
+.steps figcaption::before{content:counter(s) ". ";color:var(--accent);font-weight:700}
+</style>
+<p class="muted" style="font-size:14px;margin-top:28px">Vuốt hoặc cuộn ngang để xem đủ 8 bước.</p>
+<div class="steps" style="margin-top:12px" tabindex="0" role="region" aria-label="Các bước, cuộn ngang"><figure><img src="../../assets/shots/hue-1-edit.webp" width="640" height="1447" loading="lazy" decoding="async" alt="Ảnh chụp màn hình: Đưa clip S-Log3 vào timeline. Hình còn xám và nhạt, đúng chất Log."><figcaption>Đưa clip S-Log3 vào timeline. Hình còn xám và nhạt, đúng chất Log.</figcaption></figure><figure><img src="../../assets/shots/hue-2-lut.webp" width="640" height="1447" loading="lazy" decoding="async" alt="Ảnh chụp màn hình: Trang Color: node cuối cùng mang LUT S-Log3 → 709."><figcaption>Trang Color: node cuối cùng mang LUT S-Log3 → 709.</figcaption></figure><figure><img src="../../assets/shots/hue-3-luts.webp" width="640" height="601" loading="lazy" decoding="async" alt="Ảnh chụp màn hình: LUT có sẵn cho S-Log3, LogC3, LogC4, V-Log và F-Log2; nhập thêm .cube của bạn."><figcaption>LUT có sẵn cho S-Log3, LogC3, LogC4, V-Log và F-Log2; nhập thêm .cube của bạn.</figcaption></figure><figure><img src="../../assets/shots/hue-4-bypass.webp" width="640" height="1447" loading="lazy" decoding="async" alt="Ảnh chụp màn hình: Bypass: tắt toàn bộ màu để nhìn lại clip gốc."><figcaption>Bypass: tắt toàn bộ màu để nhìn lại clip gốc.</figcaption></figure><figure><img src="../../assets/shots/hue-5-lutonly.webp" width="640" height="1447" loading="lazy" decoding="async" alt="Ảnh chụp màn hình: Tắt ba node đầu: chỉ còn LUT, màu đúng nhưng chưa có chất riêng."><figcaption>Tắt ba node đầu: chỉ còn LUT, màu đúng nhưng chưa có chất riêng.</figcaption></figure><figure><img src="../../assets/shots/hue-6-graded.webp" width="640" height="1447" loading="lazy" decoding="async" alt="Ảnh chụp màn hình: Bật lại cả bốn node: nắng ấm hơn, mây rõ hơn, nhà vàng nổi lên."><figcaption>Bật lại cả bốn node: nắng ấm hơn, mây rõ hơn, nhà vàng nổi lên.</figcaption></figure><figure><img src="../../assets/shots/hue-7-render.webp" width="640" height="1447" loading="lazy" decoding="async" alt="Ảnh chụp màn hình: Chọn khung, độ phân giải, số bit và codec rồi bấm Render."><figcaption>Chọn khung, độ phân giải, số bit và codec rồi bấm Render.</figcaption></figure><figure><img src="../../assets/shots/hue-8-saved.webp" width="640" height="1447" loading="lazy" decoding="async" alt="Ảnh chụp màn hình: Xuất xong trong 10 giây, có ảnh trước / sau để chia sẻ."><figcaption>Xuất xong trong 10 giây, có ảnh trước / sau để chia sẻ.</figcaption></figure></div>
+
+</div>
+</section>
 <style>
 .mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;margin-top:36px}
 .mk img{width:100%;height:auto;display:block;border-radius:14px;margin-bottom:14px}
@@ -181,6 +198,7 @@
 </div>
 </div>
 </section>
+
 
 <style>
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
