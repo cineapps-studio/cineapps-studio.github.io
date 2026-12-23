@@ -42,11 +42,25 @@ PAGES = [
     ("index.html", "index.html", {}),
     ("app.html", "apps/cineraw/index.html", {"app": "raw"}),
     ("app.html", "apps/cinehue/index.html", {"app": "hue"}),
-    ("app.html", "apps/cinemonitor/index.html", {"app": "mon"}),
+    ("app.html", "apps/cineonset/index.html", {"app": "mon"}),
     ("app.html", "apps/cinepicture/index.html", {"app": "pic"}),
     ("refund.html", "refund/index.html", {}),
     ("guide.html", "cineraw/index.html", {}),
 ]
+
+
+# old addresses that lead to the new page
+MOVED = {"apps/cinemonitor/": "apps/cineonset/", "en/apps/cinemonitor/": "en/apps/cineonset/"}
+
+
+def write_moved():
+    for old, new in MOVED.items():
+        p = ROOT / old / "index.html"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text('<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>CineApps</title><meta name="robots" content="noindex">'
+                     '<link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s"></head>'
+                     '<body><a href="%s">CineOnset</a></body></html>\n' % ((SITE_URL + new,) * 3))
+        print("wrote", old + "index.html")
 
 
 def clean(path):
@@ -178,6 +192,7 @@ def main():
     vi.write_text(fill_pc(vi.read_text()))
     dest.write_text(translate(vi.read_text()))
     print("wrote en/cinehue-pc/index.html")
+    write_moved()
     write_sitemap([out for _, out, _ in PAGES] + ["cinehue-pc/index.html"])
     print("wrote sitemap.xml, robots.txt")
 
