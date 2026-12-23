@@ -236,7 +236,7 @@
 <div class="wrap">
 <h2 id="h-price">{{ T('Miễn phí, hoặc Pro mua một lần', 'Free, or Pro once') }}</h2>
 <div class="pbox">
-<div class="tier"><span class="muted">{{ a.name }} Pro</span><div class="amt">{{ a.price.amount }}</div><p class="muted">{{ T('Mua một lần trong app, không gia hạn. Giá dự kiến tại Việt Nam khi ra mắt.', 'One-time in-app purchase, no renewal. Planned price in Vietnam at launch.') }}</p><a href="{{ u('refund/index.html') }}" style="font-weight:600">{{ T('Chính sách hoàn tiền', 'Refund policy') }}</a></div>
+<div class="tier"><span class="muted">{{ a.name }} Pro</span><div class="amt">{{ T(a.price.amount[0], a.price.amount[1]) }}</div><p class="muted">{{ T('Mua một lần trong app, không gia hạn. Giá dự kiến tại Việt Nam khi ra mắt.', 'One-time in-app purchase, no renewal. Planned launch price in USD; Google Play shows the price in your currency.') }}</p><a href="{{ u('refund/index.html') }}" style="font-weight:600">{{ T('Chính sách hoàn tiền', 'Refund policy') }}</a></div>
 <div class="tier"><h3>{{ T('Miễn phí', 'Free') }}</h3><ul>{% for i in a.price.free %}<li>{{ T(i[0], i[1]) }}</li>{% endfor %}</ul></div>
 <div class="tier pro"><h3>Pro</h3><ul>{% for i in a.price.pro %}<li>{{ T(i[0], i[1]) }}</li>{% endfor %}</ul></div>
 </div>

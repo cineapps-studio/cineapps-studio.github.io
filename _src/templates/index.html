@@ -263,7 +263,7 @@
 {% for k in ['pic','raw','hue'] %}{% set a = APPS[k] %}
 <div class="price {{ a.cls }}">
 <div class="ph2"><img src="{{ ua('assets/img/' ~ a.icon) }}" alt="" width="52" height="52"><div><h3>{{ a.name }} Pro</h3><span class="muted" style="font-size:14px">{{ T('Mua một lần trong app', 'One-time in-app purchase') }}</span></div></div>
-<div class="amt">{{ a.price.amount }}<small>{{ T('tại Việt Nam', 'in Vietnam') }}</small></div>
+<div class="amt">{{ T(a.price.amount[0], a.price.amount[1]) }}<small>{{ T('tại Việt Nam', 'one-time') }}</small></div>
 <div class="tiers">
 <div class="tier"><h4>{{ T('Miễn phí', 'Free') }}</h4><ul>{% for i in a.price.free %}<li>{{ T(i[0], i[1]) }}</li>{% endfor %}</ul></div>
 <div class="tier pro"><h4>Pro</h4><ul>{% for i in a.price.pro %}<li>{{ T(i[0], i[1]) }}</li>{% endfor %}</ul></div>
