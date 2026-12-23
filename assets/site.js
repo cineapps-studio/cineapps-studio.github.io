@@ -15,7 +15,7 @@
 
   // video helpers: a clip loads when its picture comes into view and pauses when it leaves
   const save = navigator.connection && navigator.connection.saveData;
-  const clip = src => { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; if (src) v.src = src; return v; };
+  const clip = src => { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; if (src) v.src = matchMedia('(max-width:640px)').matches ? src.replace('.mp4', '-m.mp4') : src; return v; };
   const onView = (el, fn) => new IntersectionObserver(e => fn(e[e.length - 1].isIntersecting), { rootMargin: '80px' }).observe(el);
   const ready = v => v && v.readyState > 1 && v.videoHeight;
 
@@ -28,7 +28,7 @@
     const sx = small.getContext('2d', { willReadFrequently: true });
     let mode = '709', lut = true, v, seen = false, n = 0;
     const hist = (src, y) => {
-      sx.drawImage(src, 0, y, 960, H, 0, 0, 128, 72);
+      const q = (src.videoWidth || 960) / 960; sx.drawImage(src, 0, y * q, 960 * q, H * q, 0, 0, 128, 72);
       const d = sx.getImageData(0, 0, 128, 72).data;
       wx.clearRect(0, 0, 256, 116); wx.globalCompositeOperation = 'lighter';
       ['#b02828', '#289038', '#2850b8'].forEach((col, k) => {
@@ -42,7 +42,7 @@
     const pad = t => String(t).padStart(2, '0');
     const paint = () => {
       if (!ready(v)) return;
-      x.drawImage(v, 0, row[mode] * H, 960, H, 0, 0, 960, H);
+      const k = v.videoWidth / 960; x.drawImage(v, 0, row[mode] * H * k, 960 * k, H * k, 0, 0, 960, H);
       if (n++ % 6 === 0) hist(v, (lut ? 1 : 0) * H);
       const s = pad(Math.floor(v.currentTime));
       tc.textContent = '00:00:' + s; tcf.textContent = 'TC 00:00:' + s + ':' + pad(Math.floor((v.currentTime % 1) * 24));
@@ -104,7 +104,7 @@
     const paint = () => {
       if (!ready(cv)) return;
       const k = Math.round(1280 * cr.value / 100);
-      cx.drawImage(cv, 0, 720, 1280, 720, 0, 0, 1280, 720); if (k) cx.drawImage(cv, 0, 0, k, 720, 0, 0, k, 720);
+      const z = cv.videoWidth / 1280; cx.drawImage(cv, 0, 720 * z, 1280 * z, 720 * z, 0, 0, 1280, 720); if (k) cx.drawImage(cv, 0, 0, k * z, 720 * z, 0, 0, k, 720);
     };
     const loop = () => { paint(); if (seen && cv && !cv.paused) requestAnimationFrame(loop); };
     const play = src => {

@@ -46,7 +46,7 @@ Scope đo đúng hình đang hiện ||| A scope measuring the picture shown
 <span>Sẵn sàng</span> ||| <span>Ready</span>
 </svg>Dựng</b> ||| </svg>Edit</b>
 </svg>Màu</b> ||| </svg>Color</b>
-</svg>Xuất</b> ||| </svg>Deliver</b>
+</svg>Xuất</b> ||| </svg>Export</b>
 Trang Color của CineHue PC dựng lại theo giao diện thật và chạy ngay trong trình duyệt: chọn node, kéo bánh xe màu, uốn đường cong, tắt từng node, đổi clip, xem scope. Hình là clip S-Log3 8-bit thật của CineApps, chỉnh trong Log, node LUT ở cuối chuyển sang Rec.709. App thật có đầy đủ công cụ hơn. ||| The CineHue PC Color page, rebuilt from the real interface and running in your browser: pick a node, drag the colour wheels, bend the curves, switch nodes off, change clips and watch the scopes. The picture is real 8-bit S-Log3 footage from CineApps, graded in Log, with a LUT node converting to Rec.709 at the end. The real app has the full set of tools.
 Năm scope màu ||| Five colour scopes
 Waveform, RGB Parade, Vectorscope có vạch màu da, Histogram và CIE. Đo đúng hình đang hiện, kể cả khi đang phát. ||| Waveform, RGB Parade, Vectorscope with a skin tone line, Histogram and CIE. They measure the picture on screen, also during playback.
@@ -99,7 +99,7 @@ Chưa có hiệu ứng ||| No effect
 Kéo để so sánh khi có và không có hiệu ứng ||| Drag to compare with and without the effect
 Hình được dựng bằng chính công thức hiệu ứng trong mã nguồn CineHue, cường độ tăng nhẹ để dễ thấy. ||| Rendered with the effect formulas from CineHue’s own code, slightly stronger so they are easy to see.
 Dựng xong phim mà không phải đổi phần mềm ||| Finish the edit without changing software
-Bốn trang Media, Edit, Color, Deliver. Bố cục tự đổi theo dự án ngang hay dọc 9:16. ||| Four pages: Media, Edit, Color, Deliver. The layout adapts to landscape or 9:16 vertical projects.
+Bốn trang Media, Edit, Color, Export. Bố cục tự đổi theo dự án ngang hay dọc 9:16, và bạn kéo từng ô tới chỗ mình muốn. ||| Four pages: Media, Edit, Color, Export. The layout adapts to landscape or 9:16 vertical projects, and you can drag every panel where you want it.
 Minh hoạ timeline: track chữ, hai track hình, track giọng và track nhạc; vạch xanh trên thước là đoạn đã dựng sẵn, vạch đỏ là đoạn chưa dựng ||| Timeline illustration: a title track, two video tracks, a voice track and a music track; the green line on the ruler is rendered, the red line is not
 Chữ: Sài Gòn sáng sớm ||| Title: Saigon, early morning
 Lớp chỉnh màu</span> ||| Adjustment layer</span>
@@ -163,10 +163,19 @@ App chuyển sang xuất H.264 bằng bộ xử lý. ||| The app exports H.264 o
 Xuất cho mạng xã hội, hậu kỳ và truyền hình ||| Export for social media, post-production and broadcast
 Các định dạng từ 10-bit trở lên được dựng từ hình 16-bit. Tốc độ từ 23.976 đến 60 hình/giây. ||| Formats of 10 bits and more are rendered from a 16-bit picture. Frame rates from 23.976 to 60 fps.
 <b>Chia sẻ</b> ||| <b>Sharing</b>
-Phim và hậu kỳ</b>ProRes từ Proxy đến 4444 XQ, DNxHR từ LB đến 444, CineForm, FFV1, không nén 10-bit ||| Film and post</b>ProRes from Proxy to 4444 XQ, DNxHR from LB to 444, CineForm, FFV1, 10-bit uncompressed
-Truyền hình</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p hoặc 720p ||| Broadcast</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p or 720p
-Dãy ảnh và âm thanh</b>DPX 10-bit, TIFF và PNG 16-bit, WAV 24-bit ||| Image sequences and sound</b>10-bit DPX, 16-bit TIFF and PNG, 24-bit WAV
-Chưa có</b>1080i, HDR, HEVC 10-bit và DCP ||| Not yet</b>1080i, HDR, 10-bit HEVC and DCP
+Phim và hậu kỳ</b>ProRes từ Proxy đến 4444 XQ, DNxHR từ LB đến 444, CineForm đến 12-bit, FFV1 đến 16-bit, không nén 10 và 16-bit ||| Film and post</b>ProRes from Proxy to 4444 XQ, DNxHR from LB to 444, CineForm up to 12-bit, FFV1 up to 16-bit, uncompressed 10 and 16-bit
+HDR</b>HLG hoặc HDR10 (PQ) bằng HEVC 10-bit, AV1 hoặc ProRes; MaxCLL và MaxFALL đo từ chính phim của bạn</li><li><b>Truyền hình</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p, 1080i hoặc 720p ||| HDR</b>HLG or HDR10 (PQ) in 10-bit HEVC, AV1 or ProRes, with MaxCLL and MaxFALL measured from your own film</li><li><b>Broadcast</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p, 1080i or 720p
+Dãy ảnh và âm thanh</b>DPX, TIFF và PNG đến 16-bit, WAV 24-bit ||| Image sequences and sound</b>DPX, TIFF and PNG up to 16-bit, 24-bit WAV
+Chưa có</b>DCP, AVC-Intra và khung xem HDR ||| Not yet</b>DCP, AVC-Intra and an HDR viewer
+Ống hút màu cho qualifier, vùng chọn hiện màu đỏ ||| Eyedropper for the qualifier, with the selection shown in red
+H.264, H.265/HEVC 8 hoặc 10-bit, AV1</li> ||| H.264, 8 or 10-bit H.265/HEVC, AV1</li>
+<h3>Chọn nhiều clip</h3> ||| <h3>Select many clips</h3>
+Kéo khung hoặc Ctrl + bấm để dời, chép, xoá cả nhóm. Hình và tiếng liên kết luôn đi cùng nhau. ||| Drag a box or Ctrl + click, then move, copy or delete the group. Linked picture and sound stay together.
+<h3>Không gian làm việc của bạn</h3> ||| <h3>Your own workspace</h3>
+Kéo, ghép và đổi cỡ từng ô, rồi lưu thành bố cục riêng để gọi lại. ||| Drag, tab and resize every panel, then save the layout and bring it back any time.
+<h3>Căn khung chính xác</h3> ||| <h3>Precise framing</h3>
+Thước, đường gióng, lưới một phần ba và vùng an toàn cho TikTok, Reels, Shorts. ||| Rulers, guides, a thirds grid and safe areas for TikTok, Reels and Shorts.
+Gom dự án, video, LUT và font vào một file để mang sang máy khác. ||| Packs the project, video, LUTs and fonts into one file to take to another computer.
 Toàn bộ chức năng ||| Every feature
 <h3>Chỉnh màu</h3> ||| <h3>Grading</h3>
 Cây node nhiều hàng, đổi tên, tắt, đặt lại từng node ||| Multi-row node tree; rename, disable or reset each node
@@ -179,7 +188,7 @@ Dán màu cho mọi clip, lấy màu clip trước ||| Paste a grade to every cl
 Preset cả cây node, nhập và xuất ra file ||| Node tree presets, imported and exported as files
 <h3>Dựng phim</h3> ||| <h3>Editing</h3>
 Nhiều track hình và tiếng, có hít ||| Multiple video and audio tracks with snapping
-Cắt, xoá dồn, nhân đôi, đặt mốc ||| Cut, ripple delete, duplicate, markers
+Cắt, xoá dồn, nhân đôi, đặt mốc</li><li>Chọn nhiều clip, dời và chép cả nhóm ||| Cut, ripple delete, duplicate, markers</li><li>Select many clips; move and copy them together
 <li>Đổi tốc độ và speed ramp</li> ||| <li>Speed changes and speed ramps</li>
 <li>Tua ngược và dừng hình</li> ||| <li>Reverse and freeze frame</li>
 10 chuyển cảnh: ||| 10 transitions:
@@ -206,7 +215,7 @@ Proxy 720p và render cache ||| 720p proxies and render cache
 Xuất H.264, HEVC, AV1, ProRes, DNxHR ||| Export H.264, HEVC, AV1, ProRes, DNxHR
 Dãy ảnh DPX, TIFF, PNG và tiếng WAV ||| DPX, TIFF and PNG sequences, WAV sound
 Kích thước khung hình tự nhập ||| Custom frame sizes
-Ba mức chất lượng, tự chọn bộ mã hoá nhanh nhất ||| Three quality levels, and the fastest encoder picked for you
+Bốn mức chất lượng, hoặc tự đặt bitrate đến 400 Mbit/s</li><li>Độ sâu màu 8, 10, 12 và 16-bit</li><li>Project Bundle: gom dự án và mọi file vào một file</li><li>App tự báo và tự cài bản mới ||| Four quality levels, or your own bitrate up to 400 Mbit/s</li><li>8, 10, 12 and 16-bit colour depth</li><li>Project Bundle: the project and all its files in one file</li><li>The app finds and installs its own updates
 Đăng ký mua CineHue PC ||| Register for CineHue PC
 CineHue PC đang hoàn thiện trước ngày mở bán. Gửi email đăng ký, bạn sẽ nhận giá và link mua khi app sẵn sàng. ||| CineHue PC is being finished before it goes on sale. Send us an email and you will get the price and a link to buy when it is ready.
 Bộ cài .msi, hoặc bản portable giải nén là chạy ||| An .msi installer, or a portable version you unzip and run
@@ -229,7 +238,7 @@ NVIDIA (NVENC), Intel (Quick Sync), AMD và card khác qua Media Foundation ||| 
 Định dạng xuất ||| Export formats
 MP4, MOV, MXF, MKV, dãy ảnh và WAV; ||| MP4, MOV, MXF, MKV, image sequences and WAV;
 xem danh sách ||| see the list
-Chỉ cần khi tải mô hình phụ đề lần đầu: 74 MB cho tiếng Việt, 41 MB cho tiếng Anh ||| Only to download the caption model the first time: 41 MB for English, 74 MB for Vietnamese
+Chỉ cần khi cập nhật app và khi tải mô hình phụ đề lần đầu: 74 MB cho tiếng Việt, 41 MB cho tiếng Anh ||| Only for updates and the first caption model download: 74 MB for Vietnamese, 41 MB for English
 Ổ đĩa ||| Disk
 Render cache mặc định dùng tối đa 10 GB, đổi được trong app ||| The render cache uses up to 10 GB by default; you can change it in the app
 <h2>Hỏi đáp</h2> ||| <h2>FAQ</h2>
@@ -240,9 +249,9 @@ Không. Bạn tạo dự án mới trên PC và kéo thả video, ảnh, nhạc 
 Windows báo “Windows protected your PC” khi cài thì sao? ||| What if Windows says “Windows protected your PC”?
 App hiện chưa có chứng chỉ ký mã nên SmartScreen có thể cảnh báo. Chỉ cài file nhận trực tiếp từ CineApps, khi đó chọn More info rồi Run anyway. ||| The app has no code-signing certificate yet, so SmartScreen may warn you. Install only files you got directly from CineApps; then choose More info and Run anyway.
 Video HDR có giữ được HDR không? ||| Does HDR video stay HDR?
-Chưa. Video HLG và HDR10 được chuyển về SDR khi xem trước và khi xuất. ||| Not yet. HLG and HDR10 video is converted to SDR in the viewer and in the export.
+Có, khi bạn chọn màu HDR cho dự án. Video Log, HLG, HDR10 và SDR được đưa về cùng một không gian HDR để chỉnh, rồi xuất HLG hoặc HDR10. HEVC 10-bit cần card NVIDIA hoặc Intel hỗ trợ; máy không có thì dùng AV1 hoặc ProRes. Khung xem vẫn hiện bản SDR. Trong dự án thường, video HDR được chuyển về Rec.709. ||| Yes, when you set the project’s colour to HDR. Log, HLG, HDR10 and SDR clips are brought into one HDR space for grading, then exported as HLG or HDR10. 10-bit HEVC needs an NVIDIA or Intel card that supports it; without one, use AV1 or ProRes. The viewer still shows an SDR version. In an ordinary project, HDR video is converted to Rec.709.
 CineHue PC có gửi video của tôi đi đâu không? ||| Does CineHue PC send my video anywhere?
-Không. Chỉnh màu, phân tích AI và phụ đề đều chạy trên máy bạn. App chỉ lên mạng để tải mô hình phụ đề khi bạn dùng lần đầu. Xem <a href="../privacy/#pc-vi">chính sách quyền riêng tư</a>. ||| No. Grading, AI analysis and captions all run on your PC. The app goes online only to download the caption model the first time you use it. See the <a href="../privacy/#pc-en">privacy policy</a>.
+Không. Chỉnh màu, phân tích AI và phụ đề đều chạy trên máy bạn. App chỉ lên mạng để tải mô hình phụ đề khi bạn dùng lần đầu và để kiểm tra bản cập nhật. Xem <a href="../privacy/#pc-vi">chính sách quyền riêng tư</a>. ||| No. Grading, AI analysis and captions all run on your PC. The app goes online only to download the caption model the first time you use it and to check for updates. See the <a href="../privacy/#pc-en">privacy policy</a>.
 Có bản cho macOS không? ||| Is there a macOS version?
 Hiện chỉ có bản Windows. ||| Only Windows for now.
 "https://cineapps-studio.github.io/"><img ||| "https://cineapps-studio.github.io/en/"><img

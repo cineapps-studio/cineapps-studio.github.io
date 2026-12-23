@@ -155,7 +155,7 @@ font:12px/1.3 Geist,system-ui,sans-serif;color:var(--c-text);background:var(--c-
 <div class="fr f-pal"><div class="hd"><b>Palettes</b><span class="sp"></span><span class="tb s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg></span></div><div id="pal" style="display:contents"></div></div>
 <div class="fr f-sc"><div class="hd"><button data-sc="parade">RGB Parade</button><button data-sc="wave">Waveform</button><button data-sc="vec">Vectorscope</button><button data-sc="hist">Histogram</button></div><div class="scb"><canvas id="scv" role="img" aria-label="A scope measuring the picture shown"></canvas></div></div>
 </div>
-<div class="abot"><span>Ready</span><div><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-perm_media"/></svg>Media</b><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-movie"/></svg>Edit</b><b class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg>Color</b><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"/></svg>Deliver</b></div><span>S-Log3 → Rec.709</span></div>
+<div class="abot"><span>Ready</span><div><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-perm_media"/></svg>Media</b><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-movie"/></svg>Edit</b><b class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg>Color</b><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"/></svg>Export</b></div><span>S-Log3 → Rec.709</span></div>
 </div>
 <p class="sample">The CineHue PC Color page, rebuilt from the real interface and running in your browser: pick a node, drag the colour wheels, bend the curves, switch nodes off, change clips and watch the scopes. The picture is real 8-bit S-Log3 footage from CineApps, graded in Log, with a LUT node converting to Rec.709 at the end. The real app has the full set of tools.</p>
 </div></section>
@@ -235,7 +235,7 @@ kbd{font:600 14px/1 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(
 @media(max-width:900px){.cols{grid-template-columns:1fr 1fr}.eh{grid-template-columns:1fr}}@media(max-width:480px){.cols{grid-template-columns:1fr}}
 </style>
 <section class="edit band" id="dung"><div class="w">
-<div class="eh"><h2>Finish the edit without changing software</h2><p class="lead">Four pages: Media, Edit, Color, Deliver. The layout adapts to landscape or 9:16 vertical projects.</p></div>
+<div class="eh"><h2>Finish the edit without changing software</h2><p class="lead">Four pages: Media, Edit, Color, Export. The layout adapts to landscape or 9:16 vertical projects, and you can drag every panel where you want it.</p></div>
 <div class="tl" role="img" aria-label="Timeline illustration: a title track, two video tracks, a voice track and a music track; the green line on the ruler is rendered, the red line is not"><div class="tls"><div class="ph"></div>
 <div class="tr ruler"><b></b><div><span style="left:6px">00:00</span><span style="left:33%">00:05</span><span style="left:66%">00:10</span></div></div>
 <div class="tr"><b>V3</b><div><span class="cl" style="left:8%;width:26%;background:#8f5f1f">Title: Saigon, early morning</span></div></div>
@@ -253,6 +253,10 @@ kbd{font:600 14px/1 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(
 <div><h3>Reverse</h3><p>Play picture and sound backwards. Press again to go back.</p></div>
 <div><h3>Freeze frame</h3><p>Hold the frame at the playhead for 2 seconds. What follows moves along.</p></div>
 <div><h3>Custom frame size</h3><p>Type the size you need for a project or an export. A different shape gets black bars, never a stretched picture.</p></div>
+<div><h3>Select many clips</h3><p>Drag a box or Ctrl + click, then move, copy or delete the group. Linked picture and sound stay together.</p></div>
+<div><h3>Your own workspace</h3><p>Drag, tab and resize every panel, then save the layout and bring it back any time.</p></div>
+<div><h3>Precise framing</h3><p>Rulers, guides, a thirds grid and safe areas for TikTok, Reels and Shorts.</p></div>
+<div><h3>Project Bundle</h3><p>Packs the project, video, LUTs and fonts into one file to take to another computer.</p></div>
 </div>
 <div class="keys" aria-label="Shortcuts"><span><kbd>J K L</kbd>shuttle and play</span><span><kbd>C</kbd>blade</span><span><kbd>Q W</kbd>ripple trim start, end</span><span><kbd>Ctrl K</kbd>cut at playhead</span><span><kbd>Alt S</kbd>add node</span><span><kbd>Shift D</kbd>compare with original</span><span>The full shortcut list is in the app.</span></div>
 </div></section>
@@ -296,9 +300,9 @@ kbd{font:600 14px/1 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(
 @media(max-width:980px){.all .g{grid-template-columns:1fr 1fr}}@media(max-width:560px){.all .g{grid-template-columns:1fr}}
 </style>
 <section class="raw band" id="xuat"><div class="w"><div><h2>Export for social media, post-production and broadcast</h2><p class="lead" style="margin-top:16px">Formats of 10 bits and more are rendered from a 16-bit picture. Frame rates from 23.976 to 60 fps.</p></div>
-<ul><li><b>Sharing</b>H.264, H.265/HEVC, AV1 10-bit</li><li><b>Film and post</b>ProRes from Proxy to 4444 XQ, DNxHR from LB to 444, CineForm, FFV1, 10-bit uncompressed</li><li><b>Broadcast</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p or 720p</li><li><b>Image sequences and sound</b>10-bit DPX, 16-bit TIFF and PNG, 24-bit WAV</li><li><b>Not yet</b>1080i, HDR, 10-bit HEVC and DCP</li></ul></div></section>
+<ul><li><b>Sharing</b>H.264, 8 or 10-bit H.265/HEVC, AV1</li><li><b>Film and post</b>ProRes from Proxy to 4444 XQ, DNxHR from LB to 444, CineForm up to 12-bit, FFV1 up to 16-bit, uncompressed 10 and 16-bit</li><li><b>HDR</b>HLG or HDR10 (PQ) in 10-bit HEVC, AV1 or ProRes, with MaxCLL and MaxFALL measured from your own film</li><li><b>Broadcast</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p, 1080i or 720p</li><li><b>Image sequences and sound</b>DPX, TIFF and PNG up to 16-bit, 24-bit WAV</li><li><b>Not yet</b>DCP, AVC-Intra and an HDR viewer</li></ul></div></section>
 
-<section class="all band" id="chucnang"><div class="w"><h2>Every feature</h2><div class="g"><div><h3>Grading</h3><ul><li>Multi-row node tree; rename, disable or reset each node</li><li>Primaries as wheels or bars</li><li>8 curves: Luma, RGB, Hue vs Sat, Hue vs Hue, Hue vs Luma, Luma vs Sat</li><li>HSL for 8 colour ranges</li><li>Qualifier; ellipse, rectangle, gradient and pen windows</li><li>Track windows forward and back</li><li>Waveform, Parade, Vectorscope, Histogram</li><li>Match colour to a reference clip</li><li>Paste a grade to every clip, or take the previous clip’s</li><li>Node tree presets, imported and exported as files</li></ul></div><div><h3>Editing</h3><ul><li>Multiple video and audio tracks with snapping</li><li>Cut, ripple delete, duplicate, markers</li><li>Speed changes and speed ramps</li><li>Reverse and freeze frame</li><li>10 transitions: dissolve, dip, wipe, slide, push, zoom, iris, blur</li><li>Keyframes for position, scale, rotation and opacity</li><li>Motion blur 0–360°</li><li>Blend modes and adjustment layers</li><li>Chroma key and AI background removal</li><li>Smooth or Tripod stabilisation</li></ul></div><div><h3>Titles and sound</h3><ul><li>11 title styles, and your own fonts</li><li>Outline, shadow, glow and text background</li><li>In, out and loop animations</li><li>Automatic captions in Vietnamese and English</li><li>Voice-over to picture, with a countdown</li><li>Music that ducks under speech</li><li>Volume fades and keyframes</li><li>Detach sound from picture</li><li>Speed changes that keep pitch</li></ul></div><div><h3>Media and export</h3><ul><li>Drop video, photos and music into the window</li><li>RAW photos and CinemaDNG</li><li>Open and save .cinehue projects from the phone</li><li>Landscape or portrait layout</li><li>720p proxies and render cache</li><li>Export H.264, HEVC, AV1, ProRes, DNxHR</li><li>DPX, TIFF and PNG sequences, WAV sound</li><li>Custom frame sizes</li><li>Three quality levels, and the fastest encoder picked for you</li></ul></div></div></div></section>
+<section class="all band" id="chucnang"><div class="w"><h2>Every feature</h2><div class="g"><div><h3>Grading</h3><ul><li>Multi-row node tree; rename, disable or reset each node</li><li>Primaries as wheels or bars</li><li>8 curves: Luma, RGB, Hue vs Sat, Hue vs Hue, Hue vs Luma, Luma vs Sat</li><li>HSL for 8 colour ranges</li><li>Qualifier; ellipse, rectangle, gradient and pen windows</li><li>Eyedropper for the qualifier, with the selection shown in red</li><li>Track windows forward and back</li><li>Waveform, Parade, Vectorscope, Histogram, CIE 1931</li><li>Match colour to a reference clip</li><li>Paste a grade to every clip, or take the previous clip’s</li><li>Node tree presets, imported and exported as files</li></ul></div><div><h3>Editing</h3><ul><li>Multiple video and audio tracks with snapping</li><li>Cut, ripple delete, duplicate, markers</li><li>Select many clips; move and copy them together</li><li>Speed changes and speed ramps</li><li>Reverse and freeze frame</li><li>10 transitions: dissolve, dip, wipe, slide, push, zoom, iris, blur</li><li>Keyframes for position, scale, rotation and opacity</li><li>Motion blur 0–360°</li><li>Blend modes and adjustment layers</li><li>Chroma key and AI background removal</li><li>Smooth or Tripod stabilisation</li></ul></div><div><h3>Titles and sound</h3><ul><li>11 title styles, and your own fonts</li><li>Outline, shadow, glow and text background</li><li>In, out and loop animations</li><li>Automatic captions in Vietnamese and English</li><li>Voice-over to picture, with a countdown</li><li>Music that ducks under speech</li><li>Volume fades and keyframes</li><li>Detach sound from picture</li><li>Speed changes that keep pitch</li></ul></div><div><h3>Media and export</h3><ul><li>Drop video, photos and music into the window</li><li>RAW photos and CinemaDNG</li><li>Open and save .cinehue projects from the phone</li><li>Landscape or portrait layout</li><li>720p proxies and render cache</li><li>Export H.264, HEVC, AV1, ProRes, DNxHR</li><li>DPX, TIFF and PNG sequences, WAV sound</li><li>Custom frame sizes</li><li>Four quality levels, or your own bitrate up to 400 Mbit/s</li><li>8, 10, 12 and 16-bit colour depth</li><li>Project Bundle: the project and all its files in one file</li><li>The app finds and installs its own updates</li></ul></div></div></div></section>
 
 <style>
 .buy{background:var(--paper);color:#1b1a1d}.buy .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 72px;align-items:start}
@@ -328,7 +332,7 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:18px 34p
 <div><dt>Graphics card</dt><dd>OpenGL 3.3, usually a PC from about 2012 or later, with an up-to-date driver</dd></div>
 <div><dt>Export on the card</dt><dd>NVIDIA (NVENC), Intel (Quick Sync), AMD and others through Media Foundation</dd></div>
 <div><dt>Export formats</dt><dd>MP4, MOV, MXF, MKV, image sequences and WAV; <a href="#xuat">see the list</a></dd></div>
-<div><dt>Internet</dt><dd>Only to download the caption model the first time: 41 MB for English, 74 MB for Vietnamese</dd></div>
+<div><dt>Internet</dt><dd>Only for updates and the first caption model download: 74 MB for Vietnamese, 41 MB for English</dd></div>
 <div><dt>Disk</dt><dd>The render cache uses up to 10 GB by default; you can change it in the app</dd></div>
 </dl></div></section>
 
@@ -336,8 +340,8 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:18px 34p
 <details open><summary>Does Pro on the phone include the PC version?</summary><p>CineHue Pro on Google Play and CineHue PC are separate products. Any benefit for Pro owners will be announced together with the price.</p></details>
 <details><summary>Do I need a phone or the Android app?</summary><p>No. Create a project on the PC and drop video, photos and music into the window. You only need a .cinehue file to move a project between the two.</p></details>
 <details><summary>What if Windows says “Windows protected your PC”?</summary><p>The app has no code-signing certificate yet, so SmartScreen may warn you. Install only files you got directly from CineApps; then choose More info and Run anyway.</p></details>
-<details><summary>Does HDR video stay HDR?</summary><p>Not yet. HLG and HDR10 video is converted to SDR in the viewer and in the export.</p></details>
-<details><summary>Does CineHue PC send my video anywhere?</summary><p>No. Grading, AI analysis and captions all run on your PC. The app goes online only to download the caption model the first time you use it. See the <a href="../../privacy/#pc-en">privacy policy</a>.</p></details>
+<details><summary>Does HDR video stay HDR?</summary><p>Yes, when you set the project’s colour to HDR. Log, HLG, HDR10 and SDR clips are brought into one HDR space for grading, then exported as HLG or HDR10. 10-bit HEVC needs an NVIDIA or Intel card that supports it; without one, use AV1 or ProRes. The viewer still shows an SDR version. In an ordinary project, HDR video is converted to Rec.709.</p></details>
+<details><summary>Does CineHue PC send my video anywhere?</summary><p>No. Grading, AI analysis and captions all run on your PC. The app goes online only to download the caption model the first time you use it and to check for updates. See the <a href="../../privacy/#pc-en">privacy policy</a>.</p></details>
 <details><summary>Is there a macOS version?</summary><p>Only Windows for now.</p></details>
 </div></div></section>
 </main>
@@ -357,6 +361,8 @@ $('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboar
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+
+const M=matchMedia('(max-width:640px)').matches?'-m':'';
 const vid=()=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';return v};
 const img=s=>{const m=new Image;m.src=s;return m};
 
@@ -364,9 +370,9 @@ const img=s=>{const m=new Image;m.src=s;return m};
 {const T=[['Dusk on the avenue','Creamy sky, deep blue shadows',5,'A Saigon avenue at dusk, with towers on the left'],['Towers in the morning','Warm sun, clear sky',6,'A group of towers and a yellow building under a cloudy sky'],['Alone on the bridge','Peach into blue, against the light',2,'Someone alone on a bridge against a golden sky'],['Morning canal','Early gold, olive green',1,'A canal, a row of trees and a white railing'],['The park','Rich film, orange and teal',3,'Someone walking a dog in a roadside park'],['Streets by the bridge','Mint and cream',4,'A bridge with the streets behind it']];
 const c=$('bac'),x=c.getContext('2d'),v=vid(),box=$('ba');let k=0,cut=.5,on=false,run=!still,log,done;
 $('tabs').innerHTML=T.map((t,i)=>`<button data-b="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
-const paint=()=>{const w=Math.round(1280*cut);if(v.readyState>1&&v.videoHeight){x.drawImage(v,0,720,1280,720,0,0,1280,720);if(w)x.drawImage(v,0,0,w,720,0,0,w,720)}else if(done.complete&&log.complete&&done.width){x.drawImage(done,0,0,1280,720);if(w)x.drawImage(log,0,0,w,720,0,0,w,720)}};
+const paint=()=>{const w=Math.round(1280*cut);if(v.readyState>1&&v.videoHeight){const z=v.videoWidth/1280;x.drawImage(v,0,720*z,1280*z,720*z,0,0,1280,720);if(w)x.drawImage(v,0,0,w*z,720*z,0,0,w,720)}else if(done.complete&&log.complete&&done.width){x.drawImage(done,0,0,1280,720);if(w)x.drawImage(log,0,0,w,720,0,0,w,720)}};
 const loop=()=>{paint();if(on&&run)requestAnimationFrame(loop)};
-const go=()=>{$('bap').textContent=run?'Pause video':'Play video';if(on&&run){if(!v.src)v.src=`../../cinehue-pc/img/clip-${T[k][2]}.mp4`;v.play().catch(()=>{});loop()}else{v.pause();paint()}};
+const go=()=>{$('bap').textContent=run?'Pause video':'Play video';if(on&&run){if(!v.src)v.src=`../../cinehue-pc/img/clip-${T[k][2]}${M}.mp4`;v.play().catch(()=>{});loop()}else{v.pause();paint()}};
 const pick=i=>{k=i;v.pause();v.removeAttribute('src');v.load();log=img(`../../cinehue-pc/img/log-${T[k][2]}.jpg`);done=img(`../../cinehue-pc/img/done-${T[k][2]}.jpg`);log.onload=done.onload=paint;$('bai').src=done.src;$('bai').alt=T[k][3]+', graded';document.querySelectorAll('[data-b]').forEach((b,n)=>b.setAttribute('aria-pressed',n===k));go()};
 $('bax').oninput=e=>{cut=e.target.value/100;box.style.setProperty('--x',e.target.value+'%');paint()};
 v.onloadeddata=v.onseeked=paint;$('bap').onclick=()=>{run=!run;go()};
@@ -452,7 +458,7 @@ if(dirty)send();if(dirty||tick%20===0){gl.viewport(0,0,192,108);nds.forEach((d,i
 gl.viewport(0,0,1280,720);pass(5,byp);if(dirty||tick%6===0)meter();dirty=false}catch(e){plain();ui()}
 $('tc').textContent=tcode(clip*6+(live?V.currentTime:1.6));tick++;if(play&&seen&&ok)raf=requestAnimationFrame(render)}
 function draw(){dirty=true;if(ok&&!raf)raf=requestAnimationFrame(render)}
-function motion(){$('play').innerHTML=ic(play?'pause':'play_arrow');$('play').setAttribute('aria-label',play?'Pause':'Play');if(!ok)return;if(play&&seen){if(!V.src)V.src=`../../cinehue-pc/img/clip-${LOOK[clip].n}.mp4`;V.play().catch(()=>{})}else V.pause();draw()}
+function motion(){$('play').innerHTML=ic(play?'pause':'play_arrow');$('play').setAttribute('aria-label',play?'Pause':'Play');if(!ok)return;if(play&&seen){if(!V.src)V.src=`../../cinehue-pc/img/clip-${LOOK[clip].n}${M}.mp4`;V.play().catch(()=>{})}else V.pause();draw()}
 function load(){V.pause();V.removeAttribute('src');V.load();pic=img(`../../cinehue-pc/img/log-${LOOK[clip].n}.jpg`);pic.onload=draw;$('shot').src=`../../cinehue-pc/img/done-${LOOK[clip].n}.jpg`;motion();if(!ok)plain()}
 V.onloadeddata=V.onseeked=draw;
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;motion()}).observe($('view'));

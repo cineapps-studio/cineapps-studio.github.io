@@ -235,7 +235,7 @@ kbd{font:600 14px/1 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(
 @media(max-width:900px){.cols{grid-template-columns:1fr 1fr}.eh{grid-template-columns:1fr}}@media(max-width:480px){.cols{grid-template-columns:1fr}}
 </style>
 <section class="edit band" id="dung"><div class="w">
-<div class="eh"><h2>Dựng xong phim mà không phải đổi phần mềm</h2><p class="lead">Bốn trang Media, Edit, Color, Deliver. Bố cục tự đổi theo dự án ngang hay dọc 9:16.</p></div>
+<div class="eh"><h2>Dựng xong phim mà không phải đổi phần mềm</h2><p class="lead">Bốn trang Media, Edit, Color, Export. Bố cục tự đổi theo dự án ngang hay dọc 9:16, và bạn kéo từng ô tới chỗ mình muốn.</p></div>
 <div class="tl" role="img" aria-label="Minh hoạ timeline: track chữ, hai track hình, track giọng và track nhạc; vạch xanh trên thước là đoạn đã dựng sẵn, vạch đỏ là đoạn chưa dựng"><div class="tls"><div class="ph"></div>
 <div class="tr ruler"><b></b><div><span style="left:6px">00:00</span><span style="left:33%">00:05</span><span style="left:66%">00:10</span></div></div>
 <div class="tr"><b>V3</b><div><span class="cl" style="left:8%;width:26%;background:#8f5f1f">Chữ: Sài Gòn sáng sớm</span></div></div>
@@ -253,6 +253,10 @@ kbd{font:600 14px/1 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(
 <div><h3>Tua ngược</h3><p>Đảo chiều cả hình lẫn tiếng. Bấm lần nữa để trở về như cũ.</p></div>
 <div><h3>Dừng hình</h3><p>Giữ khung hình tại playhead trong 2 giây, phần phía sau tự dời theo.</p></div>
 <div><h3>Khung hình tự nhập</h3><p>Gõ kích thước bạn cần khi tạo dự án hoặc khi xuất. Lệch tỉ lệ thì thêm viền đen, hình không méo.</p></div>
+<div><h3>Chọn nhiều clip</h3><p>Kéo khung hoặc Ctrl + bấm để dời, chép, xoá cả nhóm. Hình và tiếng liên kết luôn đi cùng nhau.</p></div>
+<div><h3>Không gian làm việc của bạn</h3><p>Kéo, ghép và đổi cỡ từng ô, rồi lưu thành bố cục riêng để gọi lại.</p></div>
+<div><h3>Căn khung chính xác</h3><p>Thước, đường gióng, lưới một phần ba và vùng an toàn cho TikTok, Reels, Shorts.</p></div>
+<div><h3>Project Bundle</h3><p>Gom dự án, video, LUT và font vào một file để mang sang máy khác.</p></div>
 </div>
 <div class="keys" aria-label="Phím tắt"><span><kbd>J K L</kbd>tua và phát</span><span><kbd>C</kbd>dao cắt</span><span><kbd>Q W</kbd>cắt dồn đầu, đuôi</span><span><kbd>Ctrl K</kbd>cắt tại playhead</span><span><kbd>Alt S</kbd>thêm node</span><span><kbd>Shift D</kbd>so với bản gốc</span><span>Bảng phím đầy đủ có sẵn trong app.</span></div>
 </div></section>
@@ -296,9 +300,9 @@ kbd{font:600 14px/1 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(
 @media(max-width:980px){.all .g{grid-template-columns:1fr 1fr}}@media(max-width:560px){.all .g{grid-template-columns:1fr}}
 </style>
 <section class="raw band" id="xuat"><div class="w"><div><h2>Xuất cho mạng xã hội, hậu kỳ và truyền hình</h2><p class="lead" style="margin-top:16px">Các định dạng từ 10-bit trở lên được dựng từ hình 16-bit. Tốc độ từ 23.976 đến 60 hình/giây.</p></div>
-<ul><li><b>Chia sẻ</b>H.264, H.265/HEVC, AV1 10-bit</li><li><b>Phim và hậu kỳ</b>ProRes từ Proxy đến 4444 XQ, DNxHR từ LB đến 444, CineForm, FFV1, không nén 10-bit</li><li><b>Truyền hình</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p hoặc 720p</li><li><b>Dãy ảnh và âm thanh</b>DPX 10-bit, TIFF và PNG 16-bit, WAV 24-bit</li><li><b>Chưa có</b>1080i, HDR, HEVC 10-bit và DCP</li></ul></div></section>
+<ul><li><b>Chia sẻ</b>H.264, H.265/HEVC 8 hoặc 10-bit, AV1</li><li><b>Phim và hậu kỳ</b>ProRes từ Proxy đến 4444 XQ, DNxHR từ LB đến 444, CineForm đến 12-bit, FFV1 đến 16-bit, không nén 10 và 16-bit</li><li><b>HDR</b>HLG hoặc HDR10 (PQ) bằng HEVC 10-bit, AV1 hoặc ProRes; MaxCLL và MaxFALL đo từ chính phim của bạn</li><li><b>Truyền hình</b>MXF MPEG-2 4:2:2 50 Mbit/s, 1080p, 1080i hoặc 720p</li><li><b>Dãy ảnh và âm thanh</b>DPX, TIFF và PNG đến 16-bit, WAV 24-bit</li><li><b>Chưa có</b>DCP, AVC-Intra và khung xem HDR</li></ul></div></section>
 
-<section class="all band" id="chucnang"><div class="w"><h2>Toàn bộ chức năng</h2><div class="g"><div><h3>Chỉnh màu</h3><ul><li>Cây node nhiều hàng, đổi tên, tắt, đặt lại từng node</li><li>Primaries dạng bánh xe hoặc thanh</li><li>8 đường cong: Luma, RGB, Hue vs Sat, Hue vs Hue, Hue vs Luma, Luma vs Sat</li><li>HSL cho 8 vùng màu</li><li>Qualifier, window elip, chữ nhật, gradient, bút vẽ</li><li>Track window tới và lùi</li><li>Waveform, Parade, Vectorscope, Histogram</li><li>Khớp màu theo clip mẫu</li><li>Dán màu cho mọi clip, lấy màu clip trước</li><li>Preset cả cây node, nhập và xuất ra file</li></ul></div><div><h3>Dựng phim</h3><ul><li>Nhiều track hình và tiếng, có hít</li><li>Cắt, xoá dồn, nhân đôi, đặt mốc</li><li>Đổi tốc độ và speed ramp</li><li>Tua ngược và dừng hình</li><li>10 chuyển cảnh: dissolve, dip, wipe, slide, push, zoom, iris, blur</li><li>Keyframe vị trí, tỉ lệ, xoay, độ mờ</li><li>Motion blur 0–360°</li><li>Chế độ hoà trộn, lớp chỉnh màu</li><li>Chroma key và tách nền AI</li><li>Chống rung Mượt hoặc Khoá máy</li></ul></div><div><h3>Chữ và âm thanh</h3><ul><li>11 mẫu chữ, dùng font riêng của bạn</li><li>Viền, bóng, phát sáng, nền chữ</li><li>Hiệu ứng vào, ra và lặp</li><li>Phụ đề tự động tiếng Việt và tiếng Anh</li><li>Lồng tiếng theo hình, có đếm ngược</li><li>Nhạc tự nhỏ lại khi có lời nói</li><li>Fade và keyframe âm lượng</li><li>Tách tiếng khỏi hình</li><li>Đổi tốc độ vẫn giữ cao độ</li></ul></div><div><h3>Media và xuất</h3><ul><li>Kéo thả video, ảnh, nhạc vào cửa sổ</li><li>Ảnh RAW và CinemaDNG</li><li>Mở và lưu dự án .cinehue của điện thoại</li><li>Bố cục ngang hoặc dọc</li><li>Proxy 720p và render cache</li><li>Xuất H.264, HEVC, AV1, ProRes, DNxHR</li><li>Dãy ảnh DPX, TIFF, PNG và tiếng WAV</li><li>Kích thước khung hình tự nhập</li><li>Ba mức chất lượng, tự chọn bộ mã hoá nhanh nhất</li></ul></div></div></div></section>
+<section class="all band" id="chucnang"><div class="w"><h2>Toàn bộ chức năng</h2><div class="g"><div><h3>Chỉnh màu</h3><ul><li>Cây node nhiều hàng, đổi tên, tắt, đặt lại từng node</li><li>Primaries dạng bánh xe hoặc thanh</li><li>8 đường cong: Luma, RGB, Hue vs Sat, Hue vs Hue, Hue vs Luma, Luma vs Sat</li><li>HSL cho 8 vùng màu</li><li>Qualifier, window elip, chữ nhật, gradient, bút vẽ</li><li>Ống hút màu cho qualifier, vùng chọn hiện màu đỏ</li><li>Track window tới và lùi</li><li>Waveform, Parade, Vectorscope, Histogram, CIE 1931</li><li>Khớp màu theo clip mẫu</li><li>Dán màu cho mọi clip, lấy màu clip trước</li><li>Preset cả cây node, nhập và xuất ra file</li></ul></div><div><h3>Dựng phim</h3><ul><li>Nhiều track hình và tiếng, có hít</li><li>Cắt, xoá dồn, nhân đôi, đặt mốc</li><li>Chọn nhiều clip, dời và chép cả nhóm</li><li>Đổi tốc độ và speed ramp</li><li>Tua ngược và dừng hình</li><li>10 chuyển cảnh: dissolve, dip, wipe, slide, push, zoom, iris, blur</li><li>Keyframe vị trí, tỉ lệ, xoay, độ mờ</li><li>Motion blur 0–360°</li><li>Chế độ hoà trộn, lớp chỉnh màu</li><li>Chroma key và tách nền AI</li><li>Chống rung Mượt hoặc Khoá máy</li></ul></div><div><h3>Chữ và âm thanh</h3><ul><li>11 mẫu chữ, dùng font riêng của bạn</li><li>Viền, bóng, phát sáng, nền chữ</li><li>Hiệu ứng vào, ra và lặp</li><li>Phụ đề tự động tiếng Việt và tiếng Anh</li><li>Lồng tiếng theo hình, có đếm ngược</li><li>Nhạc tự nhỏ lại khi có lời nói</li><li>Fade và keyframe âm lượng</li><li>Tách tiếng khỏi hình</li><li>Đổi tốc độ vẫn giữ cao độ</li></ul></div><div><h3>Media và xuất</h3><ul><li>Kéo thả video, ảnh, nhạc vào cửa sổ</li><li>Ảnh RAW và CinemaDNG</li><li>Mở và lưu dự án .cinehue của điện thoại</li><li>Bố cục ngang hoặc dọc</li><li>Proxy 720p và render cache</li><li>Xuất H.264, HEVC, AV1, ProRes, DNxHR</li><li>Dãy ảnh DPX, TIFF, PNG và tiếng WAV</li><li>Kích thước khung hình tự nhập</li><li>Bốn mức chất lượng, hoặc tự đặt bitrate đến 400 Mbit/s</li><li>Độ sâu màu 8, 10, 12 và 16-bit</li><li>Project Bundle: gom dự án và mọi file vào một file</li><li>App tự báo và tự cài bản mới</li></ul></div></div></div></section>
 
 <style>
 .buy{background:var(--paper);color:#1b1a1d}.buy .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 72px;align-items:start}
@@ -328,7 +332,7 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:18px 34p
 <div><dt>Card đồ hoạ</dt><dd>Hỗ trợ OpenGL 3.3, thường là máy từ khoảng 2012 trở lên, driver đã cập nhật</dd></div>
 <div><dt>Xuất bằng card</dt><dd>NVIDIA (NVENC), Intel (Quick Sync), AMD và card khác qua Media Foundation</dd></div>
 <div><dt>Định dạng xuất</dt><dd>MP4, MOV, MXF, MKV, dãy ảnh và WAV; <a href="#xuat">xem danh sách</a></dd></div>
-<div><dt>Internet</dt><dd>Chỉ cần khi tải mô hình phụ đề lần đầu: 74 MB cho tiếng Việt, 41 MB cho tiếng Anh</dd></div>
+<div><dt>Internet</dt><dd>Chỉ cần khi cập nhật app và khi tải mô hình phụ đề lần đầu: 74 MB cho tiếng Việt, 41 MB cho tiếng Anh</dd></div>
 <div><dt>Ổ đĩa</dt><dd>Render cache mặc định dùng tối đa 10 GB, đổi được trong app</dd></div>
 </dl></div></section>
 
@@ -336,8 +340,8 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:18px 34p
 <details open><summary>Mua Pro trên điện thoại có dùng được bản PC không?</summary><p>CineHue Pro trên Google Play và CineHue PC là hai sản phẩm riêng. Quyền lợi cho người đã mua Pro, nếu có, sẽ được công bố cùng giá bán.</p></details>
 <details><summary>Có cần điện thoại hay bản Android để dùng không?</summary><p>Không. Bạn tạo dự án mới trên PC và kéo thả video, ảnh, nhạc vào cửa sổ. File .cinehue chỉ cần khi muốn làm tiếp dự án giữa hai máy.</p></details>
 <details><summary>Windows báo “Windows protected your PC” khi cài thì sao?</summary><p>App hiện chưa có chứng chỉ ký mã nên SmartScreen có thể cảnh báo. Chỉ cài file nhận trực tiếp từ CineApps, khi đó chọn More info rồi Run anyway.</p></details>
-<details><summary>Video HDR có giữ được HDR không?</summary><p>Chưa. Video HLG và HDR10 được chuyển về SDR khi xem trước và khi xuất.</p></details>
-<details><summary>CineHue PC có gửi video của tôi đi đâu không?</summary><p>Không. Chỉnh màu, phân tích AI và phụ đề đều chạy trên máy bạn. App chỉ lên mạng để tải mô hình phụ đề khi bạn dùng lần đầu. Xem <a href="../privacy/#pc-vi">chính sách quyền riêng tư</a>.</p></details>
+<details><summary>Video HDR có giữ được HDR không?</summary><p>Có, khi bạn chọn màu HDR cho dự án. Video Log, HLG, HDR10 và SDR được đưa về cùng một không gian HDR để chỉnh, rồi xuất HLG hoặc HDR10. HEVC 10-bit cần card NVIDIA hoặc Intel hỗ trợ; máy không có thì dùng AV1 hoặc ProRes. Khung xem vẫn hiện bản SDR. Trong dự án thường, video HDR được chuyển về Rec.709.</p></details>
+<details><summary>CineHue PC có gửi video của tôi đi đâu không?</summary><p>Không. Chỉnh màu, phân tích AI và phụ đề đều chạy trên máy bạn. App chỉ lên mạng để tải mô hình phụ đề khi bạn dùng lần đầu và để kiểm tra bản cập nhật. Xem <a href="../privacy/#pc-vi">chính sách quyền riêng tư</a>.</p></details>
 <details><summary>Có bản cho macOS không?</summary><p>Hiện chỉ có bản Windows.</p></details>
 </div></div></section>
 </main>
@@ -357,6 +361,8 @@ $('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboar
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* clip-N.mp4: nửa trên là S-Log3 gốc, nửa dưới là bản đã chỉnh, nên hai bên luôn khớp khung hình */
+/* điện thoại dùng bản video nhỏ hơn */
+const M=matchMedia('(max-width:640px)').matches?'-m':'';
 const vid=()=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';return v};
 const img=s=>{const m=new Image;m.src=s;return m};
 
@@ -364,9 +370,9 @@ const img=s=>{const m=new Image;m.src=s;return m};
 {const T=[['Hoàng hôn trên đại lộ','Trời kem, bóng xanh sâu',5,'Đại lộ Sài Gòn lúc hoàng hôn, các toà nhà cao bên trái'],['Cao ốc buổi sáng','Nắng ấm, trời trong',6,'Cụm cao ốc và toà nhà vàng dưới trời nhiều mây'],['Một mình trên cầu','Hồng đào chuyển xanh, ngược sáng',2,'Người đứng một mình trên cây cầu, nền trời vàng'],['Dòng kênh buổi sáng','Vàng nắng sớm, xanh ô-liu',1,'Dòng kênh, hàng cây và lan can trắng'],['Công viên','Phim nhựa đậm, cam và xanh ngọc',3,'Người dắt chó trong công viên ven đường'],['Khu phố bên cầu','Bạc hà và kem',4,'Cây cầu và khu phố phía sau']];
 const c=$('bac'),x=c.getContext('2d'),v=vid(),box=$('ba');let k=0,cut=.5,on=false,run=!still,log,done;
 $('tabs').innerHTML=T.map((t,i)=>`<button data-b="${i}">${t[0]}<small>${t[1]}</small></button>`).join('');
-const paint=()=>{const w=Math.round(1280*cut);if(v.readyState>1&&v.videoHeight){x.drawImage(v,0,720,1280,720,0,0,1280,720);if(w)x.drawImage(v,0,0,w,720,0,0,w,720)}else if(done.complete&&log.complete&&done.width){x.drawImage(done,0,0,1280,720);if(w)x.drawImage(log,0,0,w,720,0,0,w,720)}};
+const paint=()=>{const w=Math.round(1280*cut);if(v.readyState>1&&v.videoHeight){const z=v.videoWidth/1280;x.drawImage(v,0,720*z,1280*z,720*z,0,0,1280,720);if(w)x.drawImage(v,0,0,w*z,720*z,0,0,w,720)}else if(done.complete&&log.complete&&done.width){x.drawImage(done,0,0,1280,720);if(w)x.drawImage(log,0,0,w,720,0,0,w,720)}};
 const loop=()=>{paint();if(on&&run)requestAnimationFrame(loop)};
-const go=()=>{$('bap').textContent=run?'Dừng video':'Phát video';if(on&&run){if(!v.src)v.src=`img/clip-${T[k][2]}.mp4`;v.play().catch(()=>{});loop()}else{v.pause();paint()}};
+const go=()=>{$('bap').textContent=run?'Dừng video':'Phát video';if(on&&run){if(!v.src)v.src=`img/clip-${T[k][2]}${M}.mp4`;v.play().catch(()=>{});loop()}else{v.pause();paint()}};
 const pick=i=>{k=i;v.pause();v.removeAttribute('src');v.load();log=img(`img/log-${T[k][2]}.jpg`);done=img(`img/done-${T[k][2]}.jpg`);log.onload=done.onload=paint;$('bai').src=done.src;$('bai').alt=T[k][3]+', đã chỉnh màu';document.querySelectorAll('[data-b]').forEach((b,n)=>b.setAttribute('aria-pressed',n===k));go()};
 $('bax').oninput=e=>{cut=e.target.value/100;box.style.setProperty('--x',e.target.value+'%');paint()};
 v.onloadeddata=v.onseeked=paint;$('bap').onclick=()=>{run=!run;go()};
@@ -452,7 +458,7 @@ if(dirty)send();if(dirty||tick%20===0){gl.viewport(0,0,192,108);nds.forEach((d,i
 gl.viewport(0,0,1280,720);pass(5,byp);if(dirty||tick%6===0)meter();dirty=false}catch(e){plain();ui()}
 $('tc').textContent=tcode(clip*6+(live?V.currentTime:1.6));tick++;if(play&&seen&&ok)raf=requestAnimationFrame(render)}
 function draw(){dirty=true;if(ok&&!raf)raf=requestAnimationFrame(render)}
-function motion(){$('play').innerHTML=ic(play?'pause':'play_arrow');$('play').setAttribute('aria-label',play?'Dừng':'Phát');if(!ok)return;if(play&&seen){if(!V.src)V.src=`img/clip-${LOOK[clip].n}.mp4`;V.play().catch(()=>{})}else V.pause();draw()}
+function motion(){$('play').innerHTML=ic(play?'pause':'play_arrow');$('play').setAttribute('aria-label',play?'Dừng':'Phát');if(!ok)return;if(play&&seen){if(!V.src)V.src=`img/clip-${LOOK[clip].n}${M}.mp4`;V.play().catch(()=>{})}else V.pause();draw()}
 function load(){V.pause();V.removeAttribute('src');V.load();pic=img(`img/log-${LOOK[clip].n}.jpg`);pic.onload=draw;$('shot').src=`img/done-${LOOK[clip].n}.jpg`;motion();if(!ok)plain()}
 V.onloadeddata=V.onseeked=draw;
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;motion()}).observe($('view'));
