@@ -68,7 +68,7 @@ def clean(path):
 
 
 ORG = {"@type": "Organization", "@id": SITE_URL + "#org", "name": "CineApps", "url": SITE_URL,
-       "logo": SITE_URL + "assets/img/og.png", "email": "cineapps.studio@gmail.com",
+       "logo": SITE_URL + "assets/img/og-home-vi.jpg", "email": "cineapps.studio@gmail.com",
        "sameAs": ["https://www.facebook.com/cineapps.vn/", "https://www.youtube.com/@cineappsvn"]}
 
 

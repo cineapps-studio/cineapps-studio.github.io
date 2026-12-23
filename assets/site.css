@@ -46,8 +46,8 @@ p{margin:0}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:600 16px/1.2 var(--text);text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);transition:background .2s,border-color .2s,transform .2s}
 .btn:hover{border-color:#4a4a55;transform:translateY(-1px)}
 .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--hue);outline-offset:3px}
-.btn.rec{background:var(--raw);border-color:var(--raw);color:#fff}
-.btn.rec:hover{background:#ff5d53}
+.btn.rec{background:#DB2A20;border-color:#DB2A20;color:#fff}
+.btn.rec:hover{background:#C8231A}
 .btn .dot{width:10px;height:10px;border-radius:50%;background:#fff}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--card2);color:var(--soft);white-space:nowrap}
 .pill i{width:8px;height:8px;border-radius:50%;background:currentColor;font-style:normal}

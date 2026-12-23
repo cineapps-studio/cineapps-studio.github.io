@@ -4,8 +4,8 @@ plus supported phones and editing on a computer. The app opens this page from Se
 SECTIONS = [
     ("supported-phones", ("Máy hỗ trợ", "Supported phones"), [
         ("ul", [
-            ("Tốt nhất (RAW, DirectLog, Log): máy cao cấp chip Snapdragon 8 Gen 1 trở lên — Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5.",
-             "Best (RAW, DirectLog, Log): flagships with Snapdragon 8 Gen 1 or newer — Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5."),
+            ("Tốt nhất (RAW, DirectLog, Log): máy cao cấp như Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5 và phần lớn máy chip Snapdragon 8 Gen 1 trở lên.",
+             "Best (RAW, DirectLog, Log): flagships such as Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5 and most phones with Snapdragon 8 Gen 1 or newer."),
             ("Máy tầm trung: thường quay được Log và DirectLog 8-bit. RAW 4K có thể rớt khung vì bộ nhớ chậm — dùng DirectLog hoặc H.265.",
              "Mid-range phones: usually Log and 8-bit DirectLog. 4K RAW may drop frames on slower storage — use DirectLog or H.265."),
             ("Máy giá rẻ và một số dòng Oppo, Realme, Vivo khoá camera với app bên ngoài: chỉ quay H.264 / H.265 cơ bản.",
