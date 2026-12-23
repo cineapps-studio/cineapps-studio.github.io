@@ -168,15 +168,17 @@ font:12px/1.3 Geist,system-ui,sans-serif;color:var(--c-text);background:var(--c-
 .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:var(--bg)}
 .tabs button{display:grid;align-content:start;gap:3px;text-align:left;background:var(--panel);border:0;border-top:3px solid transparent;color:var(--ink);padding:16px 20px;min-height:76px;font:700 17px/1.3 var(--disp);cursor:pointer}.tabs button:first-child{padding-left:var(--g)}
 .tabs small{font:400 14px/1.4 'Be Vietnam Pro',sans-serif;color:var(--soft)}.tabs button:hover{background:var(--raise)}.tabs button[aria-pressed=true]{border-top-color:var(--pink);background:var(--raise)}
-.bafoot{padding:16px var(--g) 0;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.cmpw{padding-inline:var(--g)}.cmpw>div{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px}.cmpw .ba{border-radius:12px;max-height:none}.cmpw .tabs{grid-template-columns:1fr;grid-auto-rows:1fr;gap:6px;background:none}.cmpw .tabs button,.cmpw .tabs button:first-child{border:0;border-left:3px solid transparent;border-radius:8px;padding:10px 16px;min-height:0;align-content:center;font-size:16px}.cmpw .tabs button[aria-pressed=true]{border-left-color:var(--pink)}
+@media(max-width:1000px){.cmpw>div{grid-template-columns:1fr}.cmpw .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.cmpw .tabs{grid-template-columns:1fr 1fr}}
+.bafoot{max-width:calc(1240px + 2*var(--g));margin-inline:auto;padding:16px var(--g) 0;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
 @media(max-width:820px){.bah .w{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.tabs button,.tabs button:first-child{padding:14px 16px}.ba em{top:10px;font-size:13px}.ba em.l{left:10px}.ba em.r{right:10px}}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 44px}
 .tools p{color:var(--soft);margin-top:8px}
 @media(max-width:820px){.tools{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tools{grid-template-columns:1fr;gap:26px}}
 </style>
 <section id="sosanh"><div class="bah"><div class="w"><h2>Từ S-Log3 xám tới khung hình có không khí</h2><p class="lead">Sáu cảnh quay ở Sài Gòn, từ sáng sớm tới hoàng hôn: mỗi cảnh một chất màu riêng. Kéo vạch trắng để xem trước và sau.</p></div></div>
-<div class="ba" id="ba"><img id="bai" src="img/done-5.jpg" alt="Đại lộ Sài Gòn lúc hoàng hôn, đã chỉnh màu"><canvas id="bac" width="1280" height="720" aria-hidden="true"></canvas><i></i><em class="l">S-Log3 gốc</em><em class="r">Đã chỉnh</em><input type="range" id="bax" min="0" max="100" value="50" aria-label="Kéo để so sánh trước và sau"></div>
-<div class="tabs" id="tabs"></div>
+<div class="cmpw"><div><div class="ba" id="ba"><img id="bai" src="img/done-5.jpg" alt="Đại lộ Sài Gòn lúc hoàng hôn, đã chỉnh màu"><canvas id="bac" width="1280" height="720" aria-hidden="true"></canvas><i></i><em class="l">S-Log3 gốc</em><em class="r">Đã chỉnh</em><input type="range" id="bax" min="0" max="100" value="50" aria-label="Kéo để so sánh trước và sau"></div>
+<div class="tabs" id="tabs"></div></div></div>
 <div class="bafoot"><span>Clip S-Log3 của CineApps. Cân bằng và chỉnh màu trong Log, chuyển sang Rec.709 ở bước cuối. Giữ nguyên hạt và chi tiết của máy, chỉ lọc nhẹ nhiễu màu.</span><button class="btn" id="bap" type="button">Dừng video</button></div></section>
 <section id="mau"><div class="band"><div class="w">
 <h2>Mỗi quyết định về màu nằm ở một node riêng</h2><p class="lead" style="margin:16px 0 40px">Mỗi node có hình xem trước tại đúng bước đó. Chỉnh trong Log trước, đặt node chuyển Rec.709 ở cuối để giữ trọn vùng sáng và vùng tối.</p>
@@ -192,11 +194,11 @@ font:12px/1.3 Geist,system-ui,sans-serif;color:var(--c-text);background:var(--c-
 
 <style>
 #fx .ba img{z-index:0}#fx .ba img:nth-child(2){clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-#fxt{grid-template-columns:repeat(6,minmax(0,1fr))}#fxt button{align-content:start}
+
 .mk img{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:14px}.note{color:var(--dim);font-size:14px;margin-top:30px;max-width:80ch}
 .fxl dl{margin:12px 0 0}.fxl dl div{padding:10px 0;border-top:1px solid var(--line)}.fxl dt{font:600 16px/1.35 var(--disp)}.fxl dd{margin:3px 0 0;color:var(--soft);font-size:15px;line-height:1.5}
 .fxl{columns:3;column-gap:44px}.fxl>div{break-inside:avoid;margin-bottom:34px}.fxl p{color:var(--soft);margin-top:4px}
-@media(max-width:1000px){#fxt{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:820px){.fxl{columns:2}}@media(max-width:560px){#fxt{grid-template-columns:1fr 1fr}.fxl{columns:1}}
+@media(max-width:820px){.fxl{columns:2}}@media(max-width:560px){.fxl{columns:1}}
 </style>
 <section class="band" id="masking"><div class="w"><h2>Masking: chỉ chỉnh đúng chỗ cần chỉnh</h2><p class="lead" style="margin:16px 0 40px">Mỗi node có vùng chọn riêng. Chọn theo màu, khoanh bằng hình, tự vẽ, hoặc để AI tách giúp.</p>
 <div class="tools mk"><!--masks--><div><img src="../assets/shots/mask-qualifier.webp" width="960" height="540" loading="lazy" decoding="async" alt="Chiếc quần đỏ được chọn riêng, nửa phải đã đổi sang xanh"><h3>Qualifier: chọn theo màu</h3><p>Chọn một dải Hue, Saturation, Luma. Làm sạch vùng chọn bằng Soften, Denoise, Blur, Clean Black và Clean White.</p></div>
@@ -207,8 +209,8 @@ font:12px/1.3 Geist,system-ui,sans-serif;color:var(--c-text);background:var(--c-
 <div><img src="../assets/shots/mask-ai.webp" width="960" height="540" loading="lazy" decoding="async" alt="Người và chú chó giữ nguyên, nền phía sau được làm mờ và hạ sáng"><h3>Tách nền bằng AI</h3><p>Tách người, tách chủ thể, hoặc tự vẽ lên thứ cần giữ để AI bám theo suốt clip. Nền có thể xoá, thay màu hoặc làm mờ.</p></div><!--/masks--></div><p class="note"><!--masknote-->Qualifier và window dùng chung được trong một node, và giới hạn được cả node hiệu ứng. Hình minh hoạ được dựng từ clip của CineApps; phần tách nền dùng đúng mô hình AI của CineHue PC.<!--/masknote--></p></div></section>
 
 <section id="fx" class="edit"><div class="bah"><div class="w"><h2>FX node: <!--fxcount-->23<!--/fxcount--> hiệu ứng nằm ngay trong chuỗi node</h2><p class="lead">Chọn một hiệu ứng rồi kéo vạch trắng. Qualifier và window giới hạn được vùng áp dụng.</p></div></div>
-<div class="ba" id="fxb"><img id="fxa" src="img/fx-rays.jpg" alt="Dòng kênh với tia nắng, hiệu ứng Light Rays"><img id="fx0" src="img/base-1.jpg" alt="Cùng khung hình, chưa có hiệu ứng"><i></i><em class="l">Chưa có hiệu ứng</em><em class="r" id="fxn">Light Rays</em><input type="range" id="fxx" min="0" max="100" value="50" aria-label="Kéo để so sánh khi có và không có hiệu ứng"></div>
-<div class="tabs" id="fxt"></div>
+<div class="cmpw"><div><div class="ba" id="fxb"><img id="fxa" src="img/fx-rays.jpg" alt="Dòng kênh với tia nắng, hiệu ứng Light Rays"><img id="fx0" src="img/base-1.jpg" alt="Cùng khung hình, chưa có hiệu ứng"><i></i><em class="l">Chưa có hiệu ứng</em><em class="r" id="fxn">Light Rays</em><input type="range" id="fxx" min="0" max="100" value="50" aria-label="Kéo để so sánh khi có và không có hiệu ứng"></div>
+<div class="tabs" id="fxt"></div></div></div>
 <div class="bafoot"><span>Hình được dựng bằng chính công thức hiệu ứng trong mã nguồn CineHue, cường độ tăng nhẹ để dễ thấy.</span></div>
 <div class="band"><div class="w fxl"><!--fx--><div><h3>Phim và ống kính</h3><dl><div><dt>Film Look Creator</dt><dd>Trọn bộ chất phim: màu, halation, bloom, hạt, vignette, rung khung</dd></div><div><dt>Halation</dt><dd>Quầng đỏ cam quanh vùng sáng</dd></div><div><dt>Film Grain</dt><dd>Hạt phim động, chỉnh riêng vùng tối, trung, sáng</dd></div><div><dt>Glow / Soft Glow</dt><dd>Vùng sáng toả ra, đậm hoặc mềm</dd></div><div><dt>Mist / Diffusion</dt><dd>Ánh sáng loang như gắn kính mist</dd></div><div><dt>Chromatic Aberration</dt><dd>Viền màu ở rìa khung kiểu ống kính cổ</dd></div><div><dt>Vignette</dt><dd>Tối dần bốn góc</dd></div></dl></div>
 <div><h3>Ánh sáng</h3><dl><div><dt>Light Rays</dt><dd>Tia sáng toả ra từ vùng sáng của hình</dd></div><div><dt>Lens Flare</dt><dd>Loé sáng, ghost và vệt anamorphic</dd></div><div><dt>Relight</dt><dd>Đặt một nguồn sáng ảo vào cảnh</dd></div></dl></div>
