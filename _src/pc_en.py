@@ -73,6 +73,9 @@ LUT đầu vào (Log → Rec.709) ||| Input LUT (Log → Rec.709)
 Không dùng ||| None
 Khớp màu giữa các clip, chép cả cây node sang clip khác, xuất LUT .cube và lưu preset node. ||| Match colour between clips, copy the whole node tree to another clip, export a .cube LUT and save node presets.
 S-Log3 gốc ||| Original S-Log3
+Cao ốc buổi sáng ||| Towers in the morning
+Nắng ấm, trời trong ||| Warm sun, clear sky
+Cụm cao ốc và toà nhà vàng dưới trời nhiều mây ||| A group of towers and a yellow building under a cloudy sky
 Đã chỉnh</em> ||| Graded</em>
 Kéo để so sánh trước và sau ||| Drag to compare before and after
 Từ S-Log3 xám tới khung hình có không khí ||| From flat S-Log3 to a frame with atmosphere
@@ -143,7 +146,7 @@ Timeline, node và window được đọc lại. Phần chỉnh màu dùng chung
 Mang ngược về máy ||| Take it back
 Lưu lại rồi mở tiếp trên điện thoại khi cần. ||| Save it and carry on with it on the phone when you need to.
 Minh hoạ dự án mở trong trang Color của CineHue PC ||| Illustration of a street project open in CineHue PC
-Minh hoạ cùng dự án đó trong CineHue trên điện thoại ||| Illustration of the same project in CineHue on a phone
+Ảnh chụp màn hình thật của CineHue trên điện thoại ||| A real screenshot of CineHue on a phone
 Card đồ hoạ làm phần nặng ||| The graphics card does the heavy lifting
 Khi driver hỗ trợ, hình ở lại trên card từ lúc giải mã tới lúc chỉnh màu, không phải chép qua lại bộ nhớ máy. ||| When the driver supports it, the picture stays on the card from decoding to grading, with no copying back and forth through memory.
 File gốc</b><span>Video trên ổ của bạn ||| Source file</b><span>Video on your drive
@@ -282,7 +285,7 @@ Mỗi node có vùng chọn riêng. Chọn theo màu, khoanh bằng hình, tự 
 Hoàng hôn trên đại lộ ||| Dusk on the avenue
 Trời kem, bóng xanh sâu ||| Creamy sky, deep blue shadows
 'Đại lộ Sài Gòn lúc hoàng hôn, các toà nhà cao bên trái' ||| 'A Saigon avenue at dusk, with towers on the left'
-Năm cảnh quay ở Sài Gòn, từ sáng sớm tới hoàng hôn: mỗi cảnh một chất màu riêng. Kéo vạch trắng để xem trước và sau. ||| Five shots in Saigon, from early morning to dusk: a different look for each one. Drag the white line to see before and after.
+Sáu cảnh quay ở Sài Gòn, từ sáng sớm tới hoàng hôn: mỗi cảnh một chất màu riêng. Kéo vạch trắng để xem trước và sau. ||| Six shots in Saigon, from early morning to dusk: a different look for each one. Drag the white line to see before and after.
 Clip S-Log3 của CineApps. Cân bằng và chỉnh màu trong Log, chuyển sang Rec.709 ở bước cuối. Giữ nguyên hạt và chi tiết của máy, chỉ lọc nhẹ nhiễu màu. ||| CineApps S-Log3 clips. Balanced and graded in Log, converted to Rec.709 last. The camera’s grain and detail are kept, with only a light clean-up of colour noise.
 '''.strip().split("\n")]
 

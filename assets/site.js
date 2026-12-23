@@ -28,7 +28,7 @@
     const sx = small.getContext('2d', { willReadFrequently: true });
     let mode = '709', lut = true, v, seen = false, n = 0;
     const hist = (src, y) => {
-      sx.drawImage(src, 0, y, 1280, H, 0, 0, 128, 72);
+      sx.drawImage(src, 0, y, 960, H, 0, 0, 128, 72);
       const d = sx.getImageData(0, 0, 128, 72).data;
       wx.clearRect(0, 0, 256, 116); wx.globalCompositeOperation = 'lighter';
       ['#b02828', '#289038', '#2850b8'].forEach((col, k) => {
@@ -42,7 +42,7 @@
     const pad = t => String(t).padStart(2, '0');
     const paint = () => {
       if (!ready(v)) return;
-      x.drawImage(v, 0, row[mode] * H, 1280, H, 0, 0, 1280, H);
+      x.drawImage(v, 0, row[mode] * H, 960, H, 0, 0, 960, H);
       if (n++ % 6 === 0) hist(v, (lut ? 1 : 0) * H);
       const s = pad(Math.floor(v.currentTime));
       tc.textContent = '00:00:' + s; tcf.textContent = 'TC 00:00:' + s + ':' + pad(Math.floor((v.currentTime % 1) * 24));
@@ -53,7 +53,7 @@
     const set = m => {
       mode = m; if (m === 'log') lut = false; if (m === '709' || m === 'peak') lut = true;
       vf.dataset.mode = mode; vf.dataset.lut = lut ? '1' : '0';
-      chip.textContent = lut ? 'LUT · → Rec.709' : 'LUT off';
+      chip.textContent = lut ? 'LUT · SLog3 · 709' : (document.documentElement.lang === 'vi' ? 'LUT tắt' : 'LUT off');
       $$('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
       if (ready(v)) { n = 0; paint(); } else poster.src = c.dataset.stills + mode + '.webp';
     };
@@ -138,7 +138,7 @@
     ids.forEach(i => el[i].addEventListener('input', draw));
     const setAll = v => { ids.forEach((i, n) => { el[i].value = v[n]; }); draw(); };
     $('#kReset')?.addEventListener('click', () => setAll([0, 0, 0, 0]));
-    $('#kLook')?.addEventListener('click', () => setAll([8, 26, -38, 18]));
+    $('#kLook')?.addEventListener('click', () => setAll([10, 24, 34, 20]));
     draw();
   }
 }
