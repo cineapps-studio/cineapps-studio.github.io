@@ -3,7 +3,7 @@
 APPS = {
     "raw": dict(
         key="raw", name="CineRAW", cls="c-raw", icon="cineraw-icon.svg", slug="cineraw",
-        status=("Sắp thử nghiệm kín", "Closed testing soon"), pill="test",
+        status=("Sắp ra mắt", "Coming soon"), pill="soon",
         verb=("Quay", "Shoot"),
         tagline=("Biến điện thoại Android thành một chiếc máy quay điện ảnh.",
                  "Turn your Android phone into a cinema camera."),
@@ -116,7 +116,7 @@ APPS = {
                  alt=("Ảnh chụp CineHue nằm ngang: cận cảnh chùm hoa giấy hồng, hai clip trên timeline và bảng Qualifier",
                       "CineHue landscape screenshot: close-up of pink bougainvillea, two timeline clips and the qualifier panel")),
         ], cls="c-hue", icon="cinehue-icon.svg", slug="cinehue",
-        status=("Sắp thử nghiệm kín", "Closed testing soon"), pill="test",
+        status=("Sắp ra mắt", "Coming soon"), pill="soon",
         verb=("Chỉnh màu", "Grade"),
         tagline=("Chỉnh màu video bằng node, ngay trên điện thoại.", "Node-based video colour grading on your phone."),
         intro=("CineHue đưa quy trình chỉnh màu của phòng hậu kỳ lên điện thoại: dựng màu từng lớp bằng node, áp LUT, so sánh trước và sau, rồi xuất MP4 ngay trên máy. Video được xử lý hoàn toàn trên máy bạn.",

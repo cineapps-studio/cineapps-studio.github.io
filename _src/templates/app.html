@@ -25,8 +25,7 @@
 <div><h1 id="h1">{{ a.name }}</h1><p class="tg">{{ T(a.tagline[0], a.tagline[1]) }}</p></div>
 <div class="side">
 <span class="pill {{ a.pill }}"><i></i>{{ T(a.status[0], a.status[1]) }}</span>
-{% if app == 'pic' %}<a class="btn rec" href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener"><span class="dot"></span>{{ T('Nhận tin khi ra mắt', 'Get launch news') }}</a>
-{% else %}<a class="btn rec" href="{{ u('index.html') }}#crew"><span class="dot"></span>{{ T('Đăng ký thử sớm', 'Join early testing') }}</a>{% endif %}
+<a class="btn rec" href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener"><span class="dot"></span>{{ T('Nhận tin khi ra mắt', 'Get launch news') }}</a>
 {% if app == 'hue' %}<a class="btn" href="{{ u('cinehue-pc/index.html') }}">{{ T('CineHue PC cho Windows', 'CineHue PC for Windows') }}</a>{% endif %}
 {% if a.guide %}<a class="btn" href="{{ u('cineraw/index.html') }}">{{ T('Hướng dẫn sử dụng', 'User guide') }}</a>{% endif %}
 </div>
