@@ -5,8 +5,10 @@ Run from anywhere:  python3 _src/build.py
 Needs: jinja2 (pip install jinja2). Output goes to the repository root.
 """
 import json
+import os
 import pathlib
 import re
+from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader, pass_context
 from markupsafe import Markup, escape
@@ -14,6 +16,21 @@ from markupsafe import Markup, escape
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
 SITE_URL = "https://cineapps-studio.github.io/"
+
+# Launch switch. "soon": every main button leads to the place where the launch date is posted first.
+# "live": the same buttons become Google Play buttons. Change this one word on launch day and rebuild.
+# (LAUNCH=live python3 _src/build.py previews it.)
+LAUNCH = os.environ.get("LAUNCH", "soon")
+PLAY_ID = {"raw": "com.cineapps.raw", "hue": "com.cineapps.hue"}
+# Short links for the channels' profiles: /tt/ in the TikTok bio, and so on. After launch, Play Console
+# (Acquisition reports) shows how many installs came from each one, with no tracking on this site.
+SOURCES = {"tt": "tiktok", "fb": "facebook", "yt": "youtube", "dc": "discord", "rd": "reddit"}
+
+
+def play(app, source="website", place="site"):
+    ref = "utm_source=%s&utm_medium=%s&utm_campaign=launch" % (source, place)
+    return "https://play.google.com/store/apps/details?id=%s&referrer=%s" % (PLAY_ID[app], quote(ref, safe=""))
+
 
 FONT_FILES = [
     ("Be Vietnam Pro", "be-vietnam-pro", w) for w in (400, 500, 600, 700, 800)
@@ -143,7 +160,7 @@ def main():
         return ctx["rel"] + path
 
     env.globals.update(SITE_URL=SITE_URL, clean=clean, ld_site=ld_site, ld_app=ld_app)
-    env.globals.update(T=T, u=u, ua=ua)
+    env.globals.update(T=T, u=u, ua=ua, LAUNCH=LAUNCH, PLAY_ID=PLAY_ID, play=play)
     from apps import APPS  # noqa: E402  (data lives beside this script)
     env.globals["APPS"] = APPS
     env.globals["VIDEOS"] = ["aBfS3NBPFHE", "k4WjBSEOgw8"]   # YouTube @cineappsvn, shot and graded with the apps
@@ -161,6 +178,10 @@ def main():
     # the fonts alone, for cinehue-pc/ (a hand-written page with its own styles)
     (ROOT / "assets" / "fonts.css").write_text(font_css())
     (ROOT / "assets" / "site.js").write_text((SRC / "site.js").read_text())
+
+    if LAUNCH == "live":
+        for k in PLAY_ID:
+            APPS[k]["status"], APPS[k]["pill"] = ("Đã có trên Google Play", "On Google Play"), "test"
 
     for tpl, out, extra in PAGES:
         for lang in ("vi", "en"):
@@ -183,6 +204,17 @@ def main():
         (ROOT / out).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / out).write_text(html)
         print("wrote", out)
+
+    for code, source in SOURCES.items():
+        for lang, path in (("vi", code + "/index.html"), ("en", "en/" + code + "/index.html")):
+            depth = path.count("/")
+            html = env.get_template("go.html").render(
+                lang=lang, rel="../" * depth, page=code + "/index.html", path=path, source=source,
+                alt="../" * depth + (("en/" if lang == "vi" else "") + code + "/index.html"),
+                canonical=SITE_URL + ("" if lang == "vi" else "en/"))
+            (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+            (ROOT / path).write_text(html)
+            print("wrote", path)
 
     # cinehue-pc/ is written by hand in Vietnamese; its English page is made from it
     from pc_en import translate  # noqa: E402

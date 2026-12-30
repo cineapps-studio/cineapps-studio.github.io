@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "parts.html" as parts with context %}
-{% block title %}{{ a.name }} · CineApps{% endblock %}
-{% block desc %}{{ T(a.intro[0], a.intro[1]) }}{% endblock %}
+{% block title %}{{ T(a.seo_title[0], a.seo_title[1]) }}{% endblock %}
+{% block desc %}{{ T(a.seo_desc[0], a.seo_desc[1]) }}{% endblock %}
 {% block search %}{{ T('Trang giới thiệu ứng dụng Android ' ~ a.name ~ ' của CineApps: tính năng, thông số, bảng giá và hỏi đáp. Nền tối kiểu màn hình máy quay, có hình minh hoạ tương tác.', 'Product page for ' ~ a.name ~ ', an Android app by CineApps: features, specs, pricing and FAQ. Dark camera-monitor look with an interactive illustration.') }}{% endblock %}
 {% block head %}{{ ld_app(a, lang, canonical) }}
 {% endblock %}
@@ -25,7 +25,7 @@
 <div><h1 id="h1">{{ a.name }}</h1><p class="tg">{{ T(a.tagline[0], a.tagline[1]) }}</p></div>
 <div class="side">
 <span class="pill {{ a.pill }}"><i></i>{{ T(a.status[0], a.status[1]) }}</span>
-<a class="btn rec" href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener"><span class="dot"></span>{{ T('Nhận tin khi ra mắt', 'Get launch news') }}</a>
+{{ parts.launch('app-' ~ app, app) }}
 {% if app == 'hue' %}<a class="btn" href="{{ u('cinehue-pc/index.html') }}">{{ T('CineHue PC cho Windows', 'CineHue PC for Windows') }}</a>{% endif %}
 {% if a.guide %}<a class="btn" href="{{ u('cineraw/index.html') }}">{{ T('Hướng dẫn sử dụng', 'User guide') }}</a>{% endif %}
 </div>
@@ -259,7 +259,7 @@
 <div class="wrap">
 <h2 id="h-price">{{ T('Miễn phí, hoặc Pro mua một lần', 'Free, or Pro once') }}</h2>
 <div class="pbox">
-<div class="tier"><span class="muted">{{ a.name }} Pro</span><div class="amt">{{ T(a.price.amount[0], a.price.amount[1]) }}</div><p class="muted">{{ T('Mua một lần trong app, không gia hạn. Giá dự kiến tại Việt Nam khi ra mắt.', 'One-time in-app purchase, no renewal. Planned launch price in USD; Google Play shows the price in your currency.') }}</p><a href="{{ u('refund/index.html') }}" style="font-weight:600">{{ T('Chính sách hoàn tiền', 'Refund policy') }}</a></div>
+<div class="tier"><span class="muted">{{ a.name }} Pro</span><div class="amt">{{ T(a.price.amount[0], a.price.amount[1]) }}</div><p class="muted">{{ T('Mua một lần trong app, không gia hạn. ' ~ ('Giá tại Việt Nam.' if LAUNCH == 'live' and app in PLAY_ID else 'Giá dự kiến tại Việt Nam khi ra mắt.'), 'One-time in-app purchase, no renewal. ' ~ ('Price in USD' if LAUNCH == 'live' and app in PLAY_ID else 'Planned launch price in USD') ~ '; Google Play shows the price in your currency.') }}</p><a href="{{ u('refund/index.html') }}" style="font-weight:600">{{ T('Chính sách hoàn tiền', 'Refund policy') }}</a></div>
 <div class="tier"><h3>{{ T('Miễn phí', 'Free') }}</h3><ul>{% for i in a.price.free %}<li>{{ T(i[0], i[1]) }}</li>{% endfor %}</ul></div>
 <div class="tier pro"><h3>Pro</h3><ul>{% for i in a.price.pro %}<li>{{ T(i[0], i[1]) }}</li>{% endfor %}</ul></div>
 </div>

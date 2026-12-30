@@ -253,3 +253,16 @@
 </style>
 <div class="split"><img src="{{ ua('assets/shots/' ~ a) }}" width="{{ w }}" height="{{ h }}" loading="lazy" decoding="async" alt="{{ alt }}"><img src="{{ ua('assets/shots/' ~ b) }}" width="{{ w }}" height="{{ h }}" loading="lazy" decoding="async" alt=""><i></i><span class="l">{{ la }}</span><span class="r">{{ lb }}</span><input type="range" min="0" max="100" value="50" aria-label="{{ la }} / {{ lb }}" oninput="this.parentNode.style.setProperty('--x',this.value+'%')"></div>
 {% endmacro %}
+
+{# The one main action. Before launch: where the date is posted first. After launch: Google Play. #}
+{% macro launch(place, app=None, source='website') %}
+{% if LAUNCH == 'live' %}
+{% if app %}{% if app in PLAY_ID %}<a class="btn rec" href="{{ play(app, source, place) }}" target="_blank" rel="noopener"><span class="dot"></span>{{ T('Tải miễn phí trên Google Play', 'Get it free on Google Play') }}</a>
+{% else %}<a class="btn" href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener">{{ T('Nhận tin khi ra mắt', 'Get launch news') }}</a>
+{% endif %}{% else %}<a class="btn rec" href="{{ play('raw', source, place) }}" target="_blank" rel="noopener"><span class="dot"></span>{{ T('Tải CineRAW', 'Get CineRAW') }}</a>
+<a class="btn" href="{{ play('hue', source, place) }}" target="_blank" rel="noopener">{{ T('Tải CineHue', 'Get CineHue') }}</a>
+{% endif %}
+{% else %}<a class="btn rec" href="{{ T('https://www.facebook.com/cineapps.vn/', 'https://discord.gg/zWeCMemPWH') }}" target="_blank" rel="noopener"><span class="dot"></span>{{ T('Báo tôi khi ra mắt', 'Tell me when it launches') }}</a>
+{% endif %}
+{% endmacro %}
+{% macro launch_note() %}{% if LAUNCH == 'live' %}{{ T('Miễn phí, không cần tài khoản. Có trên Google Play.', 'Free, no account needed. On Google Play.') }}{% else %}{{ T('Theo dõi Trang Facebook CineApps. Ngày ra mắt đăng ở đó trước tiên.', 'Join the CineApps Discord. The launch date is posted there first.') }}{% endif %}{% endmacro %}

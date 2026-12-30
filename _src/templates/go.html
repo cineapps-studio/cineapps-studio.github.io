@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block title %}CineApps · {{ T('Tải CineRAW và CineHue', 'Get CineRAW and CineHue') }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">
+{% endblock %}
+{% block content %}
+<style>
+.go2{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,96px);background:radial-gradient(120% 60% at 50% 100%,#3a1b2e 0,transparent 60%),var(--bg)}
+.go2 .wrap{max-width:680px;padding-inline:var(--gut);display:grid;gap:18px}
+.go2 h1{font-size:clamp(38px,8vw,60px)}.go2 h1 span{display:block;color:var(--soft)}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 18px;align-items:center}
+.gcard img{width:64px;height:64px;border-radius:17px}.gcard h2{font-size:26px}.gcard p{color:var(--soft);font-size:15.5px}
+.gcard .btn{grid-column:1/-1;justify-content:center;margin-top:10px}
+.go2 .main{display:grid;gap:10px}.go2 .main .btn{justify-content:center}
+</style>
+<section class="go2"><div class="wrap">
+<h1>{{ T('Làm phim<span>từ chiếc điện thoại.</span>', 'Cinema<span>from your phone.</span>') }}</h1>
+{% if LAUNCH != 'live' %}<div class="main">{{ parts.launch('profile', None, source) }}<p class="muted">{{ parts.launch_note() }}</p></div>{% endif %}
+{% for k in ['raw','hue'] %}{% set a = APPS[k] %}
+<div class="gcard {{ a.cls }}"><img src="{{ ua('assets/img/' ~ a.icon) }}" alt="" width="64" height="64"><div><h2>{{ a.name }}</h2><p>{{ T(a.tagline[0], a.tagline[1]) }}</p></div>
+{% if LAUNCH == 'live' %}{{ parts.launch('profile', k, source) }}{% else %}<a class="btn" href="{{ u('apps/' ~ a.slug ~ '/index.html') }}">{{ T('Xem ', 'See ') }}{{ a.name }}</a>{% endif %}</div>
+{% endfor %}
+</div></section>
+{% endblock %}

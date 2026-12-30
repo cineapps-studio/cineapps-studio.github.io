@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CineApps – Làm phim từ chiếc điện thoại</title>
+<title>CineApps – App quay phim Log, RAW và chỉnh màu cho Android</title>
 <meta name="claude:search" content="Trang web của CineApps, bốn ứng dụng Android cho người làm phim bằng điện thoại: CineRAW, CineHue, CineOnset, CinePicture. Nền tối kiểu màn hình máy quay, có khung ngắm minh hoạ đổi được chế độ Log, LUT, false color và peaking. Giống trang giới thiệu sản phẩm phần mềm.">
 <meta name="description" content="Bốn ứng dụng Android cho người làm phim bằng điện thoại: quay RAW và Log, chỉnh màu bằng node, giám sát hiện trường, chỉnh ảnh RAW.">
 <meta name="theme-color" content="#0A0A0C">
@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/cineapps-icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CineApps">
-<meta property="og:title" content="CineApps – Làm phim từ chiếc điện thoại">
+<meta property="og:title" content="CineApps – App quay phim Log, RAW và chỉnh màu cho Android">
 <meta property="og:description" content="Bốn ứng dụng Android cho người làm phim bằng điện thoại: quay RAW và Log, chỉnh màu bằng node, giám sát hiện trường, chỉnh ảnh RAW.">
 <meta property="og:image" content="https://cineapps-studio.github.io/assets/img/og-home-vi.jpg">
 <meta property="og:image:width" content="1200">
@@ -49,6 +49,7 @@
 .hero-head h1 span{display:block;color:var(--soft)}
 .hero-side{display:grid;gap:18px}
 .hero-side .cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta-note{color:var(--soft);font-size:15px;margin-top:-4px}.cta-note a{color:var(--ink);white-space:nowrap}
 .fam{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fam img{width:40px;height:40px;border-radius:10px}
 .fam span{color:var(--dim);font-size:14px}
@@ -60,9 +61,10 @@
 <div class="hero-side">
 <p class="lead">Bốn ứng dụng Android cho người làm phim: quay RAW và Log, chỉnh màu bằng node, giám sát như ngoài phim trường, chỉnh ảnh RAW như phòng tối.</p>
 <div class="cta">
-<a class="btn rec" href="#crew"><span class="dot"></span>Nhận tin khi ra mắt</a>
-<a class="btn" href="#apps">Xem bốn app</a>
+<a class="btn rec" href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener"><span class="dot"></span>Báo tôi khi ra mắt</a>
+
 </div>
+<p class="cta-note">Theo dõi Trang Facebook CineApps. Ngày ra mắt đăng ở đó trước tiên. <a href="#apps">Xem bốn app</a></p>
 <div class="fam"><img src="assets/img/cineraw-icon.svg" alt="CineRAW" width="40" height="40"><img src="assets/img/cineonset-icon.svg" alt="CineOnset" width="40" height="40"><img src="assets/img/cinehue-icon.svg" alt="CineHue" width="40" height="40"><img src="assets/img/cinepicture-icon.svg" alt="CinePicture" width="40" height="40"><span>Không tài khoản · không quảng cáo</span></div>
 </div>
 </div>
@@ -592,7 +594,7 @@
 .join ol{margin:0;padding-left:20px;color:var(--soft);display:grid;gap:8px}
 .join .btn{justify-self:start}
 .join .mail{font:600 18px/1.3 var(--display);word-break:break-all}
-@media (max-width:900px){.crew{grid-template-columns:1fr}}
+@media (max-width:900px){.crew{grid-template-columns:1fr}.crew .join{order:-1}}
 @media (max-width:460px){.place{grid-template-columns:44px minmax(0,1fr)}.place .pill{grid-column:2;justify-self:start}}
 </style>
 <section class="band" id="crew" aria-labelledby="h-crew">
@@ -611,9 +613,9 @@
 </div>
 <div class="join">
 <h3>CineRAW và CineHue sắp ra mắt</h3>
-<p class="muted">Hai app sẽ có trên Google Play. Theo dõi Trang Facebook hoặc vào Discord để biết ngày ra mắt đầu tiên.</p>
-<a class="btn rec" href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener"><span class="dot"></span>Nhận tin khi ra mắt</a>
-<a class="btn" href="https://discord.gg/zWeCMemPWH" target="_blank" rel="noopener">Vào Discord</a>
+<p class="muted">Theo dõi Trang Facebook CineApps. Ngày ra mắt đăng ở đó trước tiên.</p>
+<a class="btn rec" href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener"><span class="dot"></span>Báo tôi khi ra mắt</a>
+
 <p class="mail">Hoặc email cineapps.studio@gmail.com</p>
 </div>
 </div>
@@ -634,8 +636,7 @@
 <div class="wrap faq">
 <div><h2 id="h-faq">Hỏi đáp</h2><p class="lead" style="margin-top:16px">Chưa thấy câu bạn cần? Gửi email cho chúng tôi.</p></div>
 <div class="qa">
-<details open><summary>Khi nào các app có trên Google Play?</summary><p>CineRAW và CineHue sắp ra mắt trước, rồi đến CinePicture. CineOnset đang được hoàn thiện. Tham gia CineApps Crew để biết ngày ra mắt đầu tiên.</p></details>
-<details><summary>Máy của tôi có quay RAW được không?</summary><p>Chạy tốt nhất trên máy cao cấp như Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5 và phần lớn máy chip Snapdragon 8 Gen 1 trở lên. Máy tầm trung thường quay được Log và DirectLog 8-bit. Một số máy giá rẻ và vài dòng Oppo, Realme, Vivo khoá camera với app bên ngoài. Cần Android 9 trở lên. Xem <a href="cineraw/index.html#supported-phones">danh sách đầy đủ</a>.</p></details>
+<details open><summary>Khi nào các app có trên Google Play?</summary><p>CineRAW và CineHue sắp ra mắt trước, rồi đến CinePicture. CineOnset đang được hoàn thiện. Tham gia CineApps Crew để biết ngày ra mắt đầu tiên.</p></details><details><summary>Máy của tôi có quay RAW được không?</summary><p>Chạy tốt nhất trên máy cao cấp như Pixel 6+, Galaxy S21+ (Snapdragon), Xiaomi 13/14/15, OnePlus 11+, Sony Xperia 1/5 và phần lớn máy chip Snapdragon 8 Gen 1 trở lên. Máy tầm trung thường quay được Log và DirectLog 8-bit. Một số máy giá rẻ và vài dòng Oppo, Realme, Vivo khoá camera với app bên ngoài. Cần Android 9 trở lên. Xem <a href="cineraw/index.html#supported-phones">danh sách đầy đủ</a>.</p></details>
 <details><summary>Có bản cho iPhone không?</summary><p>Chưa. CineApps hiện chỉ làm cho Android.</p></details>
 <details><summary>Mua Pro rồi đổi máy thì sao?</summary><p>Pro gắn với tài khoản Google. Cài app trên máy mới bằng cùng tài khoản là Pro được khôi phục; CineRAW (trong Cài đặt) và CinePicture (trong cửa sổ Pro) còn có nút khôi phục giao dịch để kiểm tra lại.</p></details>
 <details><summary>Tôi có được hoàn tiền không?</summary><p>Trong 48 giờ đầu, bạn có thể yêu cầu hoàn tiền ngay trên Google Play. Sau đó, nếu Pro không hoạt động trên máy của bạn, gửi email trong 14 ngày kể từ ngày mua. Chi tiết ở trang chính sách hoàn tiền.</p></details>
@@ -654,8 +655,9 @@
 <div class="wrap">
 <div class="fam" style="justify-content:center"><img src="assets/img/cineraw-icon.svg" alt="" width="40" height="40"><img src="assets/img/cineonset-icon.svg" alt="" width="40" height="40"><img src="assets/img/cinehue-icon.svg" alt="" width="40" height="40"><img src="assets/img/cinepicture-icon.svg" alt="" width="40" height="40"></div>
 <h2 id="h-end">Bấm REC. Phần còn lại để CineApps lo.</h2>
-<p class="lead">CineRAW và CineHue sắp có trên Google Play. Theo dõi để biết ngày ra mắt đầu tiên.</p>
-<div class="cta"><a class="btn rec" href="#crew"><span class="dot"></span>Nhận tin khi ra mắt</a><span class="btn" aria-disabled="true">Sắp có trên Google Play</span></div>
+<p class="lead">Theo dõi Trang Facebook CineApps. Ngày ra mắt đăng ở đó trước tiên.</p>
+<div class="cta"><a class="btn rec" href="https://www.facebook.com/cineapps.vn/" target="_blank" rel="noopener"><span class="dot"></span>Báo tôi khi ra mắt</a>
+</div>
 </div>
 </section>
 </main>

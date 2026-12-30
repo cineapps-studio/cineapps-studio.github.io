@@ -2,7 +2,8 @@
 
 APPS = {
     "raw": dict(
-        key="raw", name="CineRAW", cls="c-raw", icon="cineraw-icon.svg", slug="cineraw",
+        key="raw", seo_title=('CineRAW – App quay phim Log và RAW cho Android', 'CineRAW – Log and RAW Video Camera for Android'),
+        seo_desc=('Quay Log 8-bit hoặc 10-bit, RAW CinemaDNG, chỉnh tay ISO, màn trập, WB, false color và LUT trên điện thoại Android. Bản miễn phí có đủ tính năng.', 'Shoot 8-bit or 10-bit Log and CinemaDNG RAW with manual ISO, shutter and WB, false colour and LUTs on Android. The free version has every feature.'), name="CineRAW", cls="c-raw", icon="cineraw-icon.svg", slug="cineraw",
         status=("Sắp ra mắt", "Coming soon"), pill="soon",
         verb=("Quay", "Shoot"),
         tagline=("Biến điện thoại Android thành một chiếc máy quay điện ảnh.",
@@ -89,7 +90,8 @@ APPS = {
         ],
     ),
     "hue": dict(
-        key="hue", name="CineHue",
+        key="hue", seo_title=('CineHue – App chỉnh màu video bằng node, LUT cho Android', 'CineHue – Node-Based Video Colour Grading for Android'),
+        seo_desc=('Chỉnh màu clip Log ngay trên điện thoại Android bằng node, bánh xe màu, đường cong, qualifier và LUT. Bản miễn phí xuất không watermark.', 'Grade Log footage on your Android phone with nodes, colour wheels, curves, a qualifier and LUTs. Free exports carry no watermark.'), name="CineHue",
         shots_note=("Chụp màn hình CineHue trên Sony Xperia 1 II, chỉ cắt bỏ thanh trạng thái. Ảnh do người làm app tự chụp.",
                     "CineHue screenshots on a Sony Xperia 1 II, only the status bar cropped. Taken by the developer."),
         shots=[
@@ -190,7 +192,8 @@ APPS = {
         ],
     ),
     "mon": dict(
-        key="mon", name="CineOnset", cls="c-mon", icon="cineonset-icon.svg", slug="cineonset",
+        key="mon", seo_title=('CineOnset – Màn hình giám sát quay phim trên Android', 'CineOnset – On-Set Monitor for Android'),
+        seo_desc=('Biến điện thoại Android thành màn hình giám sát: LUT, false color, zebra, peaking, waveform. Đang phát triển.', 'Turn an Android phone into an on-set monitor: LUTs, false colour, zebra, peaking and waveform. In development.'), name="CineOnset", cls="c-mon", icon="cineonset-icon.svg", slug="cineonset",
         status=("Đang phát triển", "In development"), pill="dev",
         verb=("Giám sát", "Monitor"),
         tagline=("Màn hình giám sát hiện trường từ chiếc điện thoại hay máy tính bảng bạn đã có.",
@@ -241,7 +244,8 @@ APPS = {
         ],
     ),
     "pic": dict(
-        key="pic", name="CinePicture", cls="c-pic", icon="cinepicture-icon.svg", slug="cinepicture",
+        key="pic", seo_title=('CinePicture – App chỉnh ảnh RAW cho Android', 'CinePicture – RAW Photo Editor for Android'),
+        seo_desc=('Chỉnh ảnh DNG và Sony ARW 16-bit trên điện thoại Android: đường cong, HSL, mặt nạ, xuất LUT. Ra mắt sau.', 'Edit 16-bit DNG and Sony ARW photos on Android: curves, HSL, masks and LUT export. Coming later.'), name="CinePicture", cls="c-pic", icon="cinepicture-icon.svg", slug="cinepicture",
         status=("Ra mắt sau", "Coming later"), pill="dev",
         verb=("Chỉnh ảnh", "Develop"),
         tagline=("Chỉnh ảnh như phòng tối, có RAW 16-bit, trên điện thoại.",
