@@ -494,21 +494,63 @@
 </section>
 
 <style>
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
-.price{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:20px;align-content:start}
-.price .ph2{display:flex;align-items:center;gap:14px}
-.price .ph2 img{width:52px;height:52px;border-radius:14px}
-.price .amt{font:700 clamp(34px,4vw,46px)/1 var(--display);letter-spacing:-.02em}
-.price .amt small{font:500 15px/1 var(--text);color:var(--dim);margin-left:8px;letter-spacing:0}
-.tiers{display:grid;grid-template-columns:1fr;gap:16px}
-.tier{border-radius:16px;padding:18px;background:var(--card2);display:grid;gap:10px;align-content:start}
-.tier h4{margin:0;font:700 16px/1 var(--display)}
-.tier.pro{background:color-mix(in srgb,var(--accent) 14%,var(--card2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
-.tier.pro h4{color:var(--accent)}
-.tier ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px;display:grid;gap:6px}
+.plans{display:grid;gap:28px;margin-top:44px}
+.plan{background:var(--card);border-radius:28px;overflow:hidden}
+.plan-top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,3.2vw,44px) 0 clamp(24px,3.2vw,40px) clamp(20px,3.2vw,44px);align-items:center}
+.plan-id{display:flex;align-items:center;gap:14px}
+.plan-id img{width:52px;height:52px;border-radius:14px}
+.plan .amt{font:700 clamp(42px,5vw,60px)/1 var(--display);letter-spacing:-.03em;margin-top:24px}
+.plan .once{color:var(--soft);margin-top:10px}
+.plan .gist{font-size:18px;line-height:1.5;margin-top:20px;max-width:34ch}
+.plan .more{display:inline-block;margin-top:18px;font-weight:600;text-underline-offset:4px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.lane{display:grid;gap:8px}
+.lane+.lane{margin-top:22px}
+.lane-h{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:15px;color:var(--soft);padding-right:20px}
+.lane-h b{font:700 18px/1.3 var(--display);color:var(--ink)}
+.lane.go .lane-h b{color:var(--accent)}
+.film{aspect-ratio:20/3;background-size:20% 100%;background-repeat:repeat-x}
+.lane .film.cut{width:20%;aspect-ratio:4/3;background-size:100% 100%;box-shadow:inset -4px 0 0 var(--ink);border-radius:10px 0 0 10px}
+.lane.go .film{border-radius:10px 0 0 10px;box-shadow:inset 0 3px 0 var(--accent),inset 0 -3px 0 var(--accent)}
+.ruler{display:grid;grid-template-columns:repeat(5,1fr);margin-top:12px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.ruler span{border-left:1px solid #4a4a55;padding:0 0 0 6px;line-height:1.1}
+.chain{--nw:clamp(78px,8.2vw,104px);--gap:clamp(12px,1.4vw,18px);display:flex;overflow:hidden;padding:2px 0 0 2px}
+.nd{flex:0 0 var(--nw);margin-right:var(--gap);position:relative}
+.nd::after{content:"";position:absolute;left:100%;top:calc(var(--nw)*.28);width:var(--gap);height:2px;background:var(--accent)}
+.lane:not(.go) .nd:last-child::after{display:none}
+.nd i{display:block;aspect-ratio:16/9;border-radius:8px;position:relative;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 0 0 1.5px #4a4a55}
+.nd i::before,.nd i::after{content:"";position:absolute;inset:0;background-size:cover;background-position:center}
+.nd i::before{background-image:inherit;background-image:var(--done);opacity:var(--o,1)}
+.nd.fx i{box-shadow:0 0 0 2px var(--hue2)}
+.nd.vig i::after{background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.85))}
+.nd.mist i::after{background-image:var(--done);filter:blur(5px) brightness(1.25);mix-blend-mode:screen;opacity:.65}
+.nd.hal i::after{background-image:var(--done);filter:blur(4px) contrast(2.2) brightness(.8) sepia(1) saturate(6) hue-rotate(-35deg);mix-blend-mode:screen;opacity:.5}
+.nd.bw i::before{filter:contrast(1.25) saturate(1.5)}
+.nd span{display:block;font-size:13.5px;line-height:1.3;color:var(--soft);margin-top:8px;white-space:nowrap}
+.plan-low{border-top:1px solid var(--line);padding:clamp(22px,2.8vw,36px) clamp(20px,3.2vw,44px) clamp(24px,3.2vw,40px)}
+.plan-low h4{margin:0 0 20px;font:700 20px/1.25 var(--display)}
+.kit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,3vw,40px)}
+.kit b{display:block;font-size:17px;line-height:1.35}
+.kit span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.versus{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.versus th,.versus td{text-align:left;vertical-align:top;padding:14px 20px;border-top:1px solid var(--line);font-weight:400}
+.versus thead th{border:0;font:700 20px/1.2 var(--display);padding-block:14px}
+.versus tr th:first-child{padding-left:0}
+.versus tbody th{width:22%;font-weight:600}
+.versus td{width:34%;color:var(--soft)}
+.versus .p{background:color-mix(in srgb,var(--accent) 10%,var(--card));color:var(--ink);width:44%}
+.versus thead .p{color:var(--accent);border-radius:14px 14px 0 0}
+.versus tbody tr:last-child .p{border-radius:0 0 14px 14px}
+.versus .no{color:var(--dim)}
 .pnote{margin-top:24px;color:var(--dim);font-size:15px;max-width:80ch}
-@media (max-width:900px){.prices{grid-template-columns:1fr}.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:460px){.tiers{grid-template-columns:1fr}}
+@media (max-width:900px){.plan-top{grid-template-columns:minmax(0,1fr)}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.kit{grid-template-columns:1fr;gap:16px}.plan-low.t{padding-inline:20px}
+.versus,.versus tbody{display:block}.versus thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.versus tr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:8px 10px;padding:14px 0;border-top:1px solid var(--line)}
+.versus tbody tr:first-child{border-top:0;padding-top:0}
+.versus tbody th{grid-column:1/-1;width:auto;padding:0;border:0}
+.versus td,.versus .p{width:auto;border:0;padding:10px 12px;border-radius:10px!important;background:var(--card2);font-size:15px}
+.versus .p{background:color-mix(in srgb,var(--accent) 14%,var(--card))}
+.versus td::before{content:attr(data-l);display:block;font-weight:700;font-size:14px;color:var(--soft)}.versus .p::before{color:var(--accent)}}
 </style>
 <section class="band alt" id="video" aria-labelledby="h-vid">
 <style>
@@ -537,25 +579,70 @@
 <div class="wrap">
 <h2 id="h-price">Tải miễn phí. Mua Pro một lần, dùng mãi.</h2>
 <p class="lead" style="margin-top:16px">Không thuê bao, không quảng cáo. Bản miễn phí là một app hoàn chỉnh; Pro mở thêm cho người làm nghề.</p>
-<div class="prices">
-<div class="price c-raw">
-<div class="ph2"><img src="assets/img/cineraw-icon.svg" alt="" width="52" height="52"><div><h3>CineRAW Pro</h3><span class="muted" style="font-size:14px">Mua một lần trong app</span></div></div>
-<div class="amt">249.000đ<small>tại Việt Nam</small></div>
-<div class="tiers">
-<div class="tier"><h4>Miễn phí</h4><ul><li>Mọi tính năng</li><li>Mỗi clip tối đa 7 giây</li></ul></div>
-<div class="tier pro"><h4>Pro</h4><ul><li>Quay không giới hạn thời gian</li><li>Mua một lần, không gia hạn</li></ul></div>
+<div class="plans">
+<article class="plan c-raw">
+<div class="plan-top">
+<div>
+<div class="plan-id"><img src="assets/img/cineraw-icon.svg" alt="" width="52" height="52"><h3>CineRAW Pro</h3></div>
+<div class="amt">249.000đ</div>
+<p class="once">Mua một lần trong app, dùng mãi. Giá tại Việt Nam.</p>
+<p class="gist">Bản miễn phí có đủ mọi tính năng. Pro chỉ bỏ giới hạn 7 giây.</p>
+<a class="more" href="apps/cineraw/index.html">Xem chi tiết CineRAW</a>
+</div>
+
+<div>
+<div class="lane"><div class="lane-h"><b>Miễn phí</b> mỗi clip tối đa 7 giây</div><div class="film cut" style="background-image:url(assets/shots/vf-709.webp)"></div></div>
+<div class="lane go"><div class="lane-h"><b>Pro</b> quay không giới hạn thời gian</div><div class="film" style="background-image:url(assets/shots/vf-709.webp)"></div></div>
+<div class="ruler" aria-hidden="true"><span>0</span><span>7 giây</span><span>14</span><span>21</span><span>28</span></div>
 </div>
 </div>
-<div class="price c-hue">
-<div class="ph2"><img src="assets/img/cinehue-icon.svg" alt="" width="52" height="52"><div><h3>CineHue Pro</h3><span class="muted" style="font-size:14px">Mua một lần trong app</span></div></div>
-<div class="amt">249.000đ<small>tại Việt Nam</small></div>
-<div class="tiers">
-<div class="tier"><h4>Miễn phí</h4><ul><li>Timeline đầy đủ, chuyển cảnh, chữ</li><li>Tối đa 3 node chỉnh màu mỗi clip</li><li>Waveform và Histogram</li><li>Xuất sạch, không watermark, đến 1080p 8-bit, 20 Mbps</li></ul></div>
-<div class="tier pro"><h4>Pro</h4><ul><li>Node không giới hạn và 23 node hiệu ứng</li><li>Mặt nạ AI theo khuôn mặt, tách nền AI, chroma key</li><li>Phụ đề tự động, Vectorscope và Parade</li><li>LUT .cube và DCTL riêng</li><li>Chống rung, keyframe chuyển động</li><li>Xuất 4K, 10 / 16-bit, đến 200 Mbps</li><li>Mua một lần, không gia hạn</li></ul></div>
+<div class="plan-low">
+<h4>Có trong cả hai bản</h4>
+<ul class="kit">
+<li><b>DirectLog 8-bit, 10-bit</b><span>Log thật, xử lý từ RAW của cảm biến</span></li>
+<li><b>RAW CinemaDNG</b><span>Nén không mất dữ liệu, trên máy hỗ trợ</span></li>
+<li><b>Chỉnh tay toàn bộ</b><span>ISO, màn trập 180°, cân bằng trắng, lấy nét</span></li>
+<li><b>Đo sáng như máy quay</b><span>False color, zebra, peaking, waveform</span></li>
+<li><b>LUT khi quay</b><span>Ghi sạch hoặc ghi kèm LUT</span></li>
+<li><b>S&amp;Q và time-lapse</b><span>Quay chậm, tua nhanh ngay trong máy</span></li>
+</ul>
+</div>
+</article>
+
+<article class="plan c-hue" style="--done:url(assets/shots/slog3-1-done.webp)">
+<div class="plan-top">
+<div>
+<div class="plan-id"><img src="assets/img/cinehue-icon.svg" alt="" width="52" height="52"><h3>CineHue Pro</h3></div>
+<div class="amt">249.000đ</div>
+<p class="once">Mua một lần trong app, dùng mãi. Giá tại Việt Nam.</p>
+<p class="gist">Bản miễn phí dựng và lên màu trọn một video, không watermark. Pro mở hết node, hiệu ứng và AI.</p>
+<a class="more" href="apps/cinehue/index.html">Xem chi tiết CineHue</a>
+</div>
+
+<div>
+<div class="lane"><div class="lane-h"><b>Miễn phí</b> 3 node chỉnh màu mỗi clip</div>
+<div class="chain" aria-hidden="true"><div class="nd"><i style="--o:0.4;background-image:url(assets/shots/slog3-1-log.webp)"></i><span>Phơi sáng</span></div><div class="nd"><i style="--o:0.7;background-image:url(assets/shots/slog3-1-log.webp)"></i><span>Tương phản</span></div><div class="nd"><i style="--o:1;background-image:url(assets/shots/slog3-1-log.webp)"></i><span>Màu</span></div></div></div>
+<div class="lane go"><div class="lane-h"><b>Pro</b> không giới hạn, thêm 23 node hiệu ứng</div>
+<div class="chain" aria-hidden="true"><div class="nd "><i style="--o:0.4;background-image:url(assets/shots/slog3-1-log.webp)"></i><span>Phơi sáng</span></div><div class="nd "><i style="--o:0.7;background-image:url(assets/shots/slog3-1-log.webp)"></i><span>Tương phản</span></div><div class="nd "><i style="--o:1;background-image:url(assets/shots/slog3-1-log.webp)"></i><span>Màu</span></div><div class="nd fx vig"><i style="--o:1;background-image:url(assets/shots/slog3-1-log.webp)"></i><span>Vignette</span></div><div class="nd fx mist"><i style="--o:1;background-image:url(assets/shots/slog3-1-log.webp)"></i><span>Mist</span></div><div class="nd fx hal"><i style="--o:1;background-image:url(assets/shots/slog3-1-log.webp)"></i><span>Halation</span></div><div class="nd bw"><i style="--o:1;background-image:url(assets/shots/slog3-1-log.webp)"></i><span>LUT riêng</span></div></div></div>
 </div>
 </div>
+<div class="plan-low t">
+<table class="versus">
+<thead><tr><th scope="col">Tính năng</th><th scope="col">Miễn phí</th><th scope="col" class="p">Pro</th></tr></thead>
+<tbody>
+<tr><th scope="row">Node chỉnh màu</th><td data-l="Miễn phí">3 node mỗi clip</td><td class="p" data-l="Pro">Không giới hạn</td></tr>
+<tr><th scope="row">Node hiệu ứng</th><td data-l="Miễn phí" class="no">Không có</td><td class="p" data-l="Pro">23 node: Halation, Film Grain, Mist, Light Rays…</td></tr>
+<tr><th scope="row">AI và tách nền</th><td data-l="Miễn phí" class="no">Không có</td><td class="p" data-l="Pro">Mặt nạ khuôn mặt, tách nền AI, chroma key</td></tr>
+<tr><th scope="row">LUT và DCTL riêng</th><td data-l="Miễn phí" class="no">Không có</td><td class="p" data-l="Pro">Nhập file .cube và DCTL của bạn</td></tr>
+<tr><th scope="row">Dựng phim</th><td data-l="Miễn phí">Timeline đầy đủ, chuyển cảnh, chữ</td><td class="p" data-l="Pro">Thêm chống rung, keyframe chuyển động, phụ đề tự động</td></tr>
+<tr><th scope="row">Đo màu</th><td data-l="Miễn phí">Waveform, Histogram</td><td class="p" data-l="Pro">Thêm Vectorscope, Parade</td></tr>
+<tr><th scope="row">Xuất video</th><td data-l="Miễn phí">1080p, 8-bit, đến 20 Mbps</td><td class="p" data-l="Pro">4K, 10 hoặc 16-bit, đến 200 Mbps</td></tr>
+<tr><th scope="row">Watermark</th><td data-l="Miễn phí">Không chèn</td><td class="p" data-l="Pro">Không chèn</td></tr>
+</tbody></table>
 </div>
-<p class="pnote">Giá dự kiến khi ra mắt trên Google Play. Ở các nước khác, Google Play hiển thị giá theo tiền địa phương. Pro gắn với tài khoản Google của bạn và được khôi phục khi cài lại hay đổi máy. Xem <a href="refund/index.html">chính sách hoàn tiền</a>.</p>
+</article>
+</div>
+<p class="pnote">Dải phim và chuỗi node là hình minh hoạ. Giá dự kiến khi ra mắt trên Google Play. Ở các nước khác, Google Play hiển thị giá theo tiền địa phương. Pro gắn với tài khoản Google của bạn và được khôi phục khi cài lại hay đổi máy. Xem <a href="refund/index.html">chính sách hoàn tiền</a>.</p>
 </div>
 </section>
 
