@@ -211,21 +211,30 @@
 {% endmacro %}
 
 
-{% macro videos(title_vi, title_en) %}
+{% macro video(v) %}
+<figure class="vid{{ ' wide' if v[1] }}"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/{{ v[0] }}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="{{ v[2] }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://youtu.be/{{ v[0] }}" target="_blank" rel="noopener">{{ v[2] }}</a></figcaption></figure>
+{% endmacro %}
+{% macro video_css() %}
 <style>
-.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px;align-items:center}
+.vids.mix{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:28px}
 .vid{margin:0;display:flex;flex-direction:column;gap:10px}
 .vid .frame{position:relative;aspect-ratio:9/16;max-height:78vh;margin-inline:auto;width:100%;max-width:420px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vid.wide .frame{aspect-ratio:16/9;max-width:none}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid figcaption{color:var(--soft);font-size:15px;text-align:center}
-@media (max-width:640px){.vids{grid-template-columns:1fr}}
+@media (max-width:760px){.vids,.vids.mix{grid-template-columns:1fr}}
 </style>
+{% endmacro %}
+{% macro videos(title_vi, title_en, key) %}
+{% set list = VIDEOS[key] if lang == 'vi' else VIDEOS['en'] %}
+{{ video_css() }}
 <div class="wrap">
 <h2 id="h-vid">{{ T(title_vi, title_en) }}</h2>
-<p class="muted" style="margin-top:8px">{{ T('Quay bằng CineRAW và chỉnh màu bằng CineHue trên Sony Xperia 1 II. Video phát từ kênh YouTube @cineappsvn.', 'Shot with CineRAW and graded in CineHue on a Sony Xperia 1 II. Played from the @cineappsvn YouTube channel.') }}</p>
-<div class="vids">
-{% for v in VIDEOS %}<figure class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/{{ v }}?rel=0&amp;modestbranding=1&amp;playsinline=1" title="{{ T('Video CineApps trên YouTube', 'CineApps video on YouTube') }} {{ loop.index }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://youtu.be/{{ v }}" target="_blank" rel="noopener">{{ T('Xem trên YouTube', 'Watch on YouTube') }}</a></figcaption></figure>
-{% endfor %}</div>
+<p class="muted" style="margin-top:8px">{{ T('Video từ kênh YouTube @cineappsvn. Một số cảnh trong video là minh hoạ.', 'Shot with CineRAW and graded in CineHue on a Sony Xperia 1 II. Played from the @cineappsvn YouTube channel.') }}</p>
+<div class="vids{{ ' mix' if list[0][1] }}">
+{% for v in list %}{{ video(v) }}{% endfor %}
+</div>
 </div>
 {% endmacro %}
 

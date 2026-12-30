@@ -81,6 +81,19 @@
 </div>
 </div>
 </section>
+<style>
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px;align-items:center}
+.vids.mix{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:28px}
+.vid{margin:0;display:flex;flex-direction:column;gap:10px}
+.vid .frame{position:relative;aspect-ratio:9/16;max-height:78vh;margin-inline:auto;width:100%;max-width:420px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vid.wide .frame{aspect-ratio:16/9;max-width:none}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid figcaption{color:var(--soft);font-size:15px;text-align:center}
+@media (max-width:760px){.vids,.vids.mix{grid-template-columns:1fr}}
+</style>
+
+<section class="wrap" aria-label="Video hướng dẫn CineRAW" style="max-width:calc(var(--wrap) + 2 * var(--gut));padding:32px var(--gut) 0"><div style="max-width:960px"><figure class="vid wide"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/k64beYyVVMU?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Cách dùng CineRAW từ A đến Z, 4 phút" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://youtu.be/k64beYyVVMU" target="_blank" rel="noopener">Cách dùng CineRAW từ A đến Z, 4 phút</a></figcaption></figure>
+</div></section>
 <div class="glay wrap" style="max-width:calc(var(--wrap) + 2 * var(--gut))">
 <nav class="toc" aria-label="Mục lục"><b>Mục lục</b><ol>
 <li><a href="#supported-phones">Máy hỗ trợ</a></li><li><a href="#quick-start">Bắt đầu nhanh</a></li><li><a href="#the-recording-screen">Màn hình quay</a></li><li><a href="#touch-gestures">Chạm &amp; cử chỉ</a></li><li><a href="#recording-formats">Định dạng quay</a></li><li><a href="#modes-auto-manual-slow-motion-time-lapse">Chế độ: Tự động, Chỉnh tay, quay chậm, tua nhanh</a></li><li><a href="#exposure-for-log">Phơi sáng khi quay Log</a></li><li><a href="#focus">Lấy nét</a></li><li><a href="#white-balance">Cân bằng trắng</a></li><li><a href="#colour-input-output-lut">Màu: đầu vào → đầu ra → LUT</a></li><li><a href="#lenses-zoom">Ống kính &amp; zoom</a></li><li><a href="#sound">Âm thanh</a></li><li><a href="#storage-files-metadata">Lưu trữ, file &amp; thông số</a></li><li><a href="#grading-on-a-computer">Chỉnh màu trên máy tính</a></li><li><a href="#editing-on-a-computer">Dựng phim trên máy tính</a></li><li><a href="#before-an-important-take">Trước khi quay cảnh quan trọng</a></li><li><a href="#troubleshooting">Xử lý sự cố</a></li></ol></nav>

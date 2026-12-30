@@ -232,19 +232,22 @@
 
 <section class="band alt c-hue" aria-labelledby="h-vid">
 <style>
-.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px;align-items:center}
+.vids.mix{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:28px}
 .vid{margin:0;display:flex;flex-direction:column;gap:10px}
 .vid .frame{position:relative;aspect-ratio:9/16;max-height:78vh;margin-inline:auto;width:100%;max-width:420px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vid.wide .frame{aspect-ratio:16/9;max-width:none}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid figcaption{color:var(--soft);font-size:15px;text-align:center}
-@media (max-width:640px){.vids{grid-template-columns:1fr}}
+@media (max-width:760px){.vids,.vids.mix{grid-template-columns:1fr}}
 </style>
+
 <div class="wrap">
-<h2 id="h-vid">Video thật làm bằng CineHue</h2>
-<p class="muted" style="margin-top:8px">Quay bằng CineRAW và chỉnh màu bằng CineHue trên Sony Xperia 1 II. Video phát từ kênh YouTube @cineappsvn.</p>
-<div class="vids">
-<figure class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/aBfS3NBPFHE?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Video CineApps trên YouTube 1" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://youtu.be/aBfS3NBPFHE" target="_blank" rel="noopener">Xem trên YouTube</a></figcaption></figure>
-<figure class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/k4WjBSEOgw8?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Video CineApps trên YouTube 2" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://youtu.be/k4WjBSEOgw8" target="_blank" rel="noopener">Xem trên YouTube</a></figcaption></figure>
+<h2 id="h-vid">Xem CineHue làm việc</h2>
+<p class="muted" style="margin-top:8px">Video từ kênh YouTube @cineappsvn. Một số cảnh trong video là minh hoạ.</p>
+<div class="vids mix">
+<figure class="vid wide"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/39Ml647auqM?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Cách dùng CineHue từ A đến Z, 4 phút" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://youtu.be/39Ml647auqM" target="_blank" rel="noopener">Cách dùng CineHue từ A đến Z, 4 phút</a></figcaption></figure>
+<figure class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/YUpY2EiRUVo?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Clip Log xám thành nắng vàng, bật từng node" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://youtu.be/YUpY2EiRUVo" target="_blank" rel="noopener">Clip Log xám thành nắng vàng, bật từng node</a></figcaption></figure>
 </div>
 </div>
 

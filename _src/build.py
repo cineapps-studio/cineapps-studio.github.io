@@ -163,7 +163,13 @@ def main():
     env.globals.update(T=T, u=u, ua=ua, LAUNCH=LAUNCH, PLAY_ID=PLAY_ID, play=play)
     from apps import APPS  # noqa: E402  (data lives beside this script)
     env.globals["APPS"] = APPS
-    env.globals["VIDEOS"] = ["aBfS3NBPFHE", "k4WjBSEOgw8"]   # YouTube @cineappsvn, shot and graded with the apps
+    # YouTube @cineappsvn: (id, landscape?, caption). The English pages keep the two clips without speech.
+    env.globals["VIDEOS"] = {
+        "en": [("aBfS3NBPFHE", False, "Watch on YouTube"), ("k4WjBSEOgw8", False, "Watch on YouTube")],
+        "home": [("viI8OFrRvfI", False, "CineRAW trong 15 giây"), ("dYJWHsu6s1E", False, "CineHue trong 15 giây")],
+        "raw": [("k64beYyVVMU", True, "Cách dùng CineRAW từ A đến Z, 4 phút"), ("A4EP__CzkO0", False, "4 cảnh là đủ dựng một video")],
+        "hue": [("39Ml647auqM", True, "Cách dùng CineHue từ A đến Z, 4 phút"), ("YUpY2EiRUVo", False, "Clip Log xám thành nắng vàng, bật từng node")],
+        "guide": [("k64beYyVVMU", True, "Cách dùng CineRAW từ A đến Z, 4 phút")]}
     from guide import SECTIONS  # noqa: E402
     env.globals["SECTIONS"] = SECTIONS
 

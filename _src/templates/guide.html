@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "parts.html" as parts with context %}
 {% block title %}{{ T('Cách quay Log bằng điện thoại Android – Hướng dẫn CineRAW', 'How to Shoot Log on an Android Phone – CineRAW Guide') }}{% endblock %}
 {% block desc %}{{ T('Hướng dẫn sử dụng CineRAW: máy hỗ trợ, định dạng RAW, DirectLog và Log, phơi sáng, lấy nét, màu và LUT, chỉnh màu và dựng phim trên máy tính.', 'CineRAW user guide: supported phones, RAW, DirectLog and Log, exposure, focus, colour and LUTs, grading and editing on a computer.') }}{% endblock %}
 {% block search %}{{ T('Trang hướng dẫn sử dụng ứng dụng CineRAW của CineApps: 17 mục từ máy hỗ trợ, bắt đầu nhanh, định dạng quay, phơi sáng Log đến chỉnh màu trên máy tính và xử lý sự cố. Nền tối, mục lục bên trái. Giống một cẩm nang máy quay.', 'User guide for the CineRAW app by CineApps: 17 sections from supported phones, quick start, recording formats and Log exposure to grading on a computer and troubleshooting. Dark page with a contents list on the left, like a camera manual.') }}{% endblock %}
@@ -43,7 +44,9 @@
 </div>
 </div>
 </section>
-<div class="glay wrap" style="max-width:calc(var(--wrap) + 2 * var(--gut))">
+{% if lang == 'vi' %}{{ parts.video_css() }}
+<section class="wrap" aria-label="Video hướng dẫn CineRAW" style="max-width:calc(var(--wrap) + 2 * var(--gut));padding:32px var(--gut) 0"><div style="max-width:960px">{{ parts.video(VIDEOS['guide'][0]) }}</div></section>
+{% endif %}<div class="glay wrap" style="max-width:calc(var(--wrap) + 2 * var(--gut))">
 <nav class="toc" aria-label="{{ T('Mục lục', 'Contents') }}"><b>{{ T('Mục lục', 'Contents') }}</b><ol>
 {% for s in SECTIONS %}<li><a href="#{{ s[0] }}">{{ T(s[1][0], s[1][1]) }}</a></li>{% endfor %}
 </ol></nav>
