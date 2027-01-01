@@ -114,7 +114,7 @@
 <p class="intro">CineHue đưa quy trình chỉnh màu của phòng hậu kỳ lên điện thoại: dựng màu từng lớp bằng node, áp LUT, so sánh trước và sau, rồi xuất MP4 ngay trên máy. Video được xử lý hoàn toàn trên máy bạn.</p>
 <h2 id="h-feat" style="margin-top:56px">Tính năng</h2>
 <div class="groups">
-<div class="grp"><h3>Chỉnh màu</h3><ul><li>Chỉnh theo node: mỗi bước một node, bật tắt và sắp xếp tự do</li><li>Bánh xe màu Shadows, Midtones, Highlights và Global; đường cong tương phản, điểm trắng / đen</li><li>Xử lý màu 16-bit giữa các node, LUT và đường cong 16-bit, có dither chống sọc</li><li>8 đường cong (Luma, RGB, Hue vs Sat/Hue/Luma, Luma vs Sat); HSL cho 8 vùng màu</li><li>Qualifier HSL chọn vùng màu, làm mịn mặt nạ, xem vùng chọn tô đỏ</li><li>LUT chuyển S-Log3, LogC3, LogC4, V-Log, F-Log2 sang Rec.709; nhập LUT .cube riêng</li><li>23 node hiệu ứng: Halation, Film Grain, Mist, Glow, Lens Flare, Light Rays, Blur, Radial Blur, Chromatic Aberration, Sharpen, Deflicker, Color Space Transform…</li><li>Giảm nhiễu video</li><li>Masking: qualifier, window elip, chữ nhật, gradient, bút vẽ; track bám theo chủ thể</li><li>Mặt nạ khuôn mặt và tách nền bằng AI ngay trên máy</li></ul></div>
+<div class="grp"><h3>Chỉnh màu</h3><ul><li>Chỉnh theo node: mỗi bước một node, bật tắt và sắp xếp tự do</li><li>Bánh xe màu Shadows, Midtones, Highlights và Global; đường cong tương phản, điểm trắng / đen</li><li>Xử lý màu 16-bit giữa các node, LUT và đường cong 16-bit, có dither chống sọc</li><li>8 đường cong (Luma, RGB, Hue vs Sat/Hue/Luma, Luma vs Sat); HSL cho 8 vùng màu</li><li>Qualifier HSL chọn vùng màu, làm mịn mặt nạ, xem vùng chọn tô đỏ</li><li>LUT chuyển S-Log3, LogC3, LogC4, V-Log, F-Log2 sang Rec.709; nhập LUT .cube riêng</li><li>24 node hiệu ứng: Lens Look, Halation, Film Grain, Mist, Glow, Lens Flare, Light Rays, Blur, Radial Blur, Chromatic Aberration, Sharpen, Deflicker, Color Space Transform…</li><li>Giảm nhiễu video</li><li>Masking: qualifier, window elip, chữ nhật, gradient, bút vẽ; track bám theo chủ thể</li><li>Mặt nạ khuôn mặt và tách nền bằng AI ngay trên máy</li></ul></div>
 <div class="grp"><h3>Đo và so sánh</h3><ul><li>Waveform và Histogram</li><li>Vectorscope và Parade (Pro)</li><li>Xem chia đôi trước và sau; phóng to khung hình 10–800%</li></ul></div>
 <div class="grp"><h3>Dựng phim</h3><ul><li>Timeline nhiều track video và audio: cắt, tách, kéo thả, đường gióng bắt dính</li><li>Chuyển cảnh: Cross Dissolve, Blur Dissolve, Dip to Black / White / Color, Push, Slide, Wipe</li><li>Keyframe chuyển động có ease in/out và motion blur</li><li>Chữ có hiệu ứng</li><li>Nhận thẳng video chia sẻ từ CineRAW hoặc thư viện; có clip Log mẫu để thử ngay</li><li>Chống rung ngay trên máy: Mượt hoặc Khoá máy</li><li>Adjustment layer áp một màu cho nhiều clip</li></ul></div>
 <div class="grp"><h3>Xuất</h3><ul><li>MP4 H.264 hoặc H.265, lưu vào thư viện máy</li><li>Độ sâu màu 8-bit, 10-bit (HEVC, máy có bộ mã hoá) hoặc dãy ảnh TIFF 16-bit kèm WAV</li><li>Xuất xong so ngay trước và sau, chia sẻ hoặc lưu ảnh so sánh</li><li>Khung dự án 16:9, 9:16, 1:1, 4:5, 4:3, 3:4</li><li>Giao diện tiếng Anh và tiếng Việt</li></ul></div>
@@ -171,7 +171,7 @@
 </section>
 <section class="band alt c-hue" id="fx-node" aria-labelledby="h-fx">
 <div class="wrap">
-<h2 id="h-fx">FX node: 23 hiệu ứng, đặt ở đâu trong chuỗi cũng được</h2>
+<h2 id="h-fx">FX node: 24 hiệu ứng, đặt ở đâu trong chuỗi cũng được</h2>
 <p class="lead" style="margin-top:14px">Mỗi hiệu ứng là một node. Bật tắt, đổi thứ tự, hoặc giới hạn vùng áp dụng bằng mask.</p>
 <div class="fxp"><figure><img src="../../cinehue-pc/img/fx-rays.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Khung hình có hiệu ứng Light Rays"><figcaption>Light Rays</figcaption></figure>
 <figure><img src="../../cinehue-pc/img/fx-flare.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Khung hình có hiệu ứng Lens Flare"><figcaption>Lens Flare</figcaption></figure>
@@ -180,7 +180,7 @@
 <figure><img src="../../cinehue-pc/img/fx-mist.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Khung hình có hiệu ứng Mist"><figcaption>Mist</figcaption></figure>
 <figure><img src="../../cinehue-pc/img/fx-relight.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Khung hình có hiệu ứng Relight"><figcaption>Relight</figcaption></figure>
 </div>
-<div class="fxn"><div><h3>Phim và ống kính</h3><dl><div><dt>Film Look Creator</dt><dd>Trọn bộ chất phim: màu, halation, bloom, hạt, vignette, rung khung</dd></div><div><dt>Halation</dt><dd>Quầng đỏ cam quanh vùng sáng</dd></div><div><dt>Film Grain</dt><dd>Hạt phim động, chỉnh riêng vùng tối, trung, sáng</dd></div><div><dt>Glow / Soft Glow</dt><dd>Vùng sáng toả ra, đậm hoặc mềm</dd></div><div><dt>Mist / Diffusion</dt><dd>Ánh sáng loang như gắn kính mist</dd></div><div><dt>Chromatic Aberration</dt><dd>Viền màu ở rìa khung kiểu ống kính cổ</dd></div><div><dt>Vignette</dt><dd>Tối dần bốn góc</dd></div></dl></div>
+<div class="fxn"><div><h3>Phim và ống kính</h3><dl><div><dt>Film Look Creator</dt><dd>Trọn bộ chất phim: màu, halation, bloom, hạt, vignette, rung khung</dd></div><div><dt>Lens Look</dt><dd>Tám chất ống kính và phim, chọn một chạm: vệt anamorphic, quầng sáng, rìa mềm, hạt</dd></div><div><dt>Halation</dt><dd>Quầng đỏ cam quanh vùng sáng</dd></div><div><dt>Film Grain</dt><dd>Hạt phim động, chỉnh riêng vùng tối, trung, sáng</dd></div><div><dt>Glow / Soft Glow</dt><dd>Vùng sáng toả ra, đậm hoặc mềm</dd></div><div><dt>Mist / Diffusion</dt><dd>Ánh sáng loang như gắn kính mist</dd></div><div><dt>Chromatic Aberration</dt><dd>Viền màu ở rìa khung kiểu ống kính cổ</dd></div><div><dt>Vignette</dt><dd>Tối dần bốn góc</dd></div></dl></div>
 <div><h3>Ánh sáng</h3><dl><div><dt>Light Rays</dt><dd>Tia sáng toả ra từ vùng sáng của hình</dd></div><div><dt>Lens Flare</dt><dd>Loé sáng, ghost và vệt anamorphic</dd></div><div><dt>Relight</dt><dd>Đặt một nguồn sáng ảo vào cảnh</dd></div></dl></div>
 <div><h3>Da và chân dung</h3><dl><div><dt>Face Refinement</dt><dd>AI tự bám khuôn mặt: mịn da, sáng mắt, hồng môi</dd></div><div><dt>Beauty</dt><dd>Mịn da mà vẫn giữ kết cấu lỗ chân lông</dd></div></dl></div>
 <div><h3>Màu</h3><dl><div><dt>Color Space Transform</dt><dd>Đổi không gian màu và gamma, có tone mapping</dd></div><div><dt>Gamut Mapping</dt><dd>Kéo màu neon, LED quá rực về trong gamut</dd></div><div><dt>Color Compressor</dt><dd>Gom các màu gần nhau về một tông, hợp để đều màu da</dd></div><div><dt>DCTL</dt><dd>Chạy file .dctl của riêng bạn</dd></div></dl></div>
@@ -275,6 +275,7 @@
 <tr><th scope="row">LUT có sẵn</th><td>S-Log3 · LogC3 · LogC4 · V-Log · F-Log2 → Rec.709</td></tr>
 <tr><th scope="row">Scope</th><td>Waveform · Histogram · Vectorscope · Parade</td></tr>
 <tr><th scope="row">Xuất</th><td>MP4 H.264 / H.265, đến 4K</td></tr>
+<tr><th scope="row">Yêu cầu</th><td>Android 10 trở lên</td></tr>
 <tr><th scope="row">Mạng và tài khoản</th><td>Video không rời máy; mạng chỉ dùng để tải mô hình AI, mua Pro và cho số liệu kỹ thuật của Google ML Kit; không cần tài khoản</td></tr>
 </tbody>
 </table>
@@ -297,7 +298,7 @@
 <div class="pbox">
 <div class="tier"><span class="muted">CineHue Pro</span><div class="amt">249.000đ</div><p class="muted">Mua một lần trong app, không gia hạn. Giá dự kiến tại Việt Nam khi ra mắt.</p><a href="../../refund/index.html" style="font-weight:600">Chính sách hoàn tiền</a></div>
 <div class="tier"><h3>Miễn phí</h3><ul><li>Timeline đầy đủ, chuyển cảnh, chữ</li><li>Tối đa 3 node chỉnh màu mỗi clip</li><li>Waveform và Histogram</li><li>Xuất sạch, không watermark, đến 1080p 8-bit, 20 Mbps</li></ul></div>
-<div class="tier pro"><h3>Pro</h3><ul><li>Node không giới hạn và 23 node hiệu ứng</li><li>Mặt nạ AI theo khuôn mặt, tách nền AI, chroma key</li><li>Phụ đề tự động, Vectorscope và Parade</li><li>LUT .cube và DCTL riêng</li><li>Chống rung, keyframe chuyển động</li><li>Xuất 4K, 10 / 16-bit, đến 200 Mbps</li><li>Mua một lần, không gia hạn</li></ul></div>
+<div class="tier pro"><h3>Pro</h3><ul><li>Node không giới hạn và 24 node hiệu ứng</li><li>Mặt nạ AI theo khuôn mặt, tách nền AI, chroma key</li><li>Phụ đề tự động, Vectorscope và Parade</li><li>LUT .cube và DCTL riêng</li><li>Chống rung, keyframe, speed ramp, tự đổi khung theo khuôn mặt</li><li>Xuất 4K, 10 / 16-bit, đến 200 Mbps</li><li>Mua một lần, không gia hạn</li></ul></div>
 </div>
 </div>
 </section>

@@ -33,6 +33,7 @@ MASK_NOTE = ("Qualifier và window dùng chung được trong một node, và gi
 FX = [  # group, [(name, text)]
     (("Phim và ống kính", "Film and lens"), [
         ("Film Look Creator", ("Trọn bộ chất phim: màu, halation, bloom, hạt, vignette, rung khung", "A whole film look: colour, halation, bloom, grain, vignette, gate weave")),
+        ("Lens Look", ("Tám chất ống kính và phim, chọn một chạm: vệt anamorphic, quầng sáng, rìa mềm, hạt", "Eight lens and film looks in one tap: anamorphic streaks, halos, soft edges, grain")),
         ("Halation", ("Quầng đỏ cam quanh vùng sáng", "Red-orange halos around highlights")),
         ("Film Grain", ("Hạt phim động, chỉnh riêng vùng tối, trung, sáng", "Moving film grain, set for shadows, midtones and highlights")),
         ("Glow / Soft Glow", ("Vùng sáng toả ra, đậm hoặc mềm", "Highlights that glow, strong or soft")),

@@ -112,7 +112,7 @@
 <div class="row"><span>{{ T('Vùng ghi', 'Area') }}</span><div>FULL · DCI 4K · UHD · 2.7K · FHD · FHD·BIN</div></div>
 <div class="row"><span>{{ T('Chế độ', 'Mode') }}</span><div>{{ T('Tự động · Chỉnh tay · S&Q · Time-lapse', 'Auto · Manual · S&Q · Time-lapse') }}</div></div>
 <div class="row"><span>{{ T('Lưu', 'Save to') }}</span><div>{{ T('Máy · ổ SSD ngoài', 'Phone · external SSD') }}</div></div>
-<div class="mf">{{ T('RAW và DirectLog chạy tốt nhất trên máy cao cấp, như máy chip Snapdragon 8 Gen 1 trở lên. DirectLog ghi 8-bit hoặc 10-bit tuỳ máy; mục Kiểm tra máy trong app báo rõ máy bạn làm được gì.', 'RAW and DirectLog work best on flagships, such as phones with Snapdragon 8 Gen 1 or newer. Device check in the app shows exactly what yours can do.') }}</div>
+<div class="mf">{{ T('RAW và DirectLog chạy tốt nhất trên máy cao cấp, như máy chip Snapdragon 8 Gen 1 trở lên. DirectLog ghi 8-bit hoặc 10-bit tuỳ máy; mục “Máy này quay được gì” trong app báo rõ từng ống kính làm được gì.', 'RAW and DirectLog work best on flagships, such as phones with Snapdragon 8 Gen 1 or newer. “What this phone can record” in the app shows what each lens can do.') }}</div>
 </div>
 </div>
 </div>
@@ -343,7 +343,7 @@
 <div>
 <div class="lane"><div class="lane-h"><b>{{ T('Miễn phí', 'Free') }}</b> {{ T('3 node chỉnh màu mỗi clip', '3 grading nodes per clip') }}</div>
 <div class="chain" aria-hidden="true">{% for n, o in [(T('Phơi sáng','Exposure'),0.4),(T('Tương phản','Contrast'),0.7),(T('Màu','Colour'),1)] %}<div class="nd"><i style="--o:{{ o }};background-image:url({{ ua('assets/shots/slog3-1-log.webp') }})"></i><span>{{ n }}</span></div>{% endfor %}</div></div>
-<div class="lane go"><div class="lane-h"><b>Pro</b> {{ T('không giới hạn, thêm 23 node hiệu ứng', 'unlimited, plus 23 effect nodes') }}</div>
+<div class="lane go"><div class="lane-h"><b>Pro</b> {{ T('không giới hạn, thêm %d node hiệu ứng' % FX_COUNT, 'unlimited, plus %d effect nodes' % FX_COUNT) }}</div>
 <div class="chain" aria-hidden="true">{% for n, o, c in [(T('Phơi sáng','Exposure'),0.4,''),(T('Tương phản','Contrast'),0.7,''),(T('Màu','Colour'),1,''),('Vignette',1,'fx vig'),('Mist',1,'fx mist'),('Halation',1,'fx hal'),(T('LUT riêng','Your LUT'),1,'bw')] %}<div class="nd {{ c }}"><i style="--o:{{ o }};background-image:url({{ ua('assets/shots/slog3-1-log.webp') }})"></i><span>{{ n }}</span></div>{% endfor %}</div></div>
 </div>
 </div>
@@ -353,10 +353,10 @@
 <tbody>
 {% for f, x, y in [
  (T('Node chỉnh màu','Grading nodes'), T('3 node mỗi clip','3 per clip'), T('Không giới hạn','Unlimited')),
- (T('Node hiệu ứng','Effect nodes'), '', T('23 node: Halation, Film Grain, Mist, Light Rays…','23 nodes: Halation, Film Grain, Mist, Light Rays…')),
+ (T('Node hiệu ứng','Effect nodes'), '', T('%d node: Halation, Film Grain, Mist, Light Rays…' % FX_COUNT,'%d nodes: Halation, Film Grain, Mist, Light Rays…' % FX_COUNT)),
  (T('AI và tách nền','AI and keying'), '', T('Mặt nạ khuôn mặt, tách nền AI, chroma key','Face masks, AI background removal, chroma key')),
  (T('LUT và DCTL riêng','Your own LUTs and DCTL'), '', T('Nhập file .cube và DCTL của bạn','Import your .cube and DCTL files')),
- (T('Dựng phim','Editing'), T('Timeline đầy đủ, chuyển cảnh, chữ','Full timeline, transitions, text'), T('Thêm chống rung, keyframe chuyển động, phụ đề tự động','Adds stabilisation, motion keyframes, automatic captions')),
+ (T('Dựng phim','Editing'), T('Timeline đầy đủ, chuyển cảnh, chữ','Full timeline, transitions, text'), T('Thêm chống rung, keyframe, speed ramp, tự đổi khung, phụ đề tự động','Adds stabilisation, keyframes, speed ramps, auto reframe, automatic captions')),
  (T('Đo màu','Scopes'), T('Waveform, Histogram','Waveform, histogram'), T('Thêm Vectorscope, Parade','Adds vectorscope, parade')),
  (T('Xuất video','Export'), T('1080p, 8-bit, đến 20 Mbps','1080p, 8-bit, up to 20 Mbps'), T('4K, 10 hoặc 16-bit, đến 200 Mbps','4K, 10 or 16-bit, up to 200 Mbps')),
  ('Watermark', T('Không chèn','None'), T('Không chèn','None'))] %}
